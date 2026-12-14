@@ -20,7 +20,7 @@
   font-style: normal;
   color: var(--md-default-fg-color--light);
 }
-.lesson-flow {
+.md-typeset .lesson-flow {
   display: grid;
   gap: .33rem;
   text-align: center;

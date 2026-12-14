@@ -55,7 +55,7 @@ extra:
 extra_css:
   - assets/katex/katex.min.css
   - assets/site.css
-  - assets/lesson-visuals.css
+  - assets/lesson-visuals.css?v=2
 extra_javascript:
   - assets/katex/katex.min.js
   - assets/math.js
