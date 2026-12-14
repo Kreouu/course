@@ -18,6 +18,8 @@ python3 -m venv .venv
 
 在 `docs/` 下新建科目目录，Markdown 文件的头部写上 `course: 科目名`。知识页沿用默认类型，作业、历年题、专项页可分别填写 `kind: homework`、`exam`、`practice`。搜索根据渲染后的二、三级标题和正文生成，折叠的提示及答案不出现在结果摘要中。首页添加课程入口，`mkdocs.yml` 的 `nav` 中添加该科目的导航项。
 
-## GitHub
+## GitHub Pages
 
-源码可直接推到 GitHub。需要开通 GitHub Pages 时，把 `mkdocs build --strict` 生成的 `site/` 内容作为发布产物，例如放到 `gh-pages` 分支根目录。站内使用相对链接，可发布在仓库子路径下。原始对话、教材和扫描卷放在原资料目录，本项目保留整理正文和来源索引。
+在仓库的 **Settings → Pages** 中，将 **Source** 设置为 **GitHub Actions**。推送到 `main` 时，[Pages 工作流](.github/workflows/pages.yml) 会执行 `mkdocs build --strict`，并发布生成的 `site/`。也可以打开 **Actions → Publish course site → Run workflow** 手动重发。
+
+发布后可在 **Settings → Pages** 查看网址。原始对话、教材和扫描卷放在原资料目录，本项目保留整理正文、来源索引与必要的原题局部图。
