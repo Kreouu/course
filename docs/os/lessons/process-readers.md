@@ -473,25 +473,25 @@ V(rmutex);
 
 ??? note "展开讲解或参考解"
 
-<figure class="lesson-visual">
-  <svg viewBox="0 0 330 142" role="img" aria-label="需先读再写的进程，读完要先退出读者组，再申请独占写锁。">
-    <rect x="4" y="4" width="100" height="50" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
-    <text x="54" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P1</text>
-    <text x="54" y="41" font-size="11" text-anchor="middle" fill="currentColor">只读</text>
-    <path d="M54 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
-    <rect x="115" y="4" width="100" height="50" rx="5" fill="#C18845" fill-opacity=".14" stroke="#C18845"/>
-    <text x="165" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P2</text>
-    <text x="165" y="41" font-size="11" text-anchor="middle" fill="currentColor">只写</text>
-    <path d="M165 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
-    <rect x="226" y="4" width="100" height="50" rx="5" fill="#9270C2" fill-opacity=".14" stroke="#9270C2"/>
-    <text x="276" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P3</text>
-    <text x="276" y="41" font-size="11" text-anchor="middle" fill="currentColor">先读后写</text>
-    <path d="M276 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
-    <rect x="100" y="92" width="130" height="42" rx="5" fill="#888888" fill-opacity=".12" stroke="#888888"/>
-    <text x="165" y="118" font-size="12" text-anchor="middle" fill="currentColor">共享表格 F</text>
-  </svg>
-  <figcaption>需先读再写的进程，读完要先退出读者组，再申请独占写锁。</figcaption>
-</figure>
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 330 142" role="img" aria-label="需先读再写的进程，读完要先退出读者组，再申请独占写锁。">
+        <rect x="4" y="4" width="100" height="50" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+        <text x="54" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P1</text>
+        <text x="54" y="41" font-size="11" text-anchor="middle" fill="currentColor">只读</text>
+        <path d="M54 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
+        <rect x="115" y="4" width="100" height="50" rx="5" fill="#C18845" fill-opacity=".14" stroke="#C18845"/>
+        <text x="165" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P2</text>
+        <text x="165" y="41" font-size="11" text-anchor="middle" fill="currentColor">只写</text>
+        <path d="M165 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
+        <rect x="226" y="4" width="100" height="50" rx="5" fill="#9270C2" fill-opacity=".14" stroke="#9270C2"/>
+        <text x="276" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P3</text>
+        <text x="276" y="41" font-size="11" text-anchor="middle" fill="currentColor">先读后写</text>
+        <path d="M276 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
+        <rect x="100" y="92" width="130" height="42" rx="5" fill="#888888" fill-opacity=".12" stroke="#888888"/>
+        <text x="165" y="118" font-size="12" text-anchor="middle" fill="currentColor">共享表格 F</text>
+      </svg>
+      <figcaption>需先读再写的进程，读完要先退出读者组，再申请独占写锁。</figcaption>
+    </figure>
 
     仍采用标准读者—写者算法。将读者的进入和退出操作分别封装成两个过程。
 
@@ -556,7 +556,7 @@ V(rmutex);
 
     该方案允许其他进程在 P3 的读取和写入操作之间访问表格。如果题目额外要求整个读—修改—写过程不可分割，就需要不同的控制方案。
 
-这道变式最容易出现的错误是让 P3 在仍然属于读者群体时直接执行 P(wmutex)。由于读者群体尚未释放 wmutex，P3 可能阻塞在自己参与持有的信号量上，导致死锁。
+    这道变式最容易出现的错误是让 P3 在仍然属于读者群体时直接执行 P(wmutex)。由于读者群体尚未释放 wmutex，P3 可能阻塞在自己参与持有的信号量上，导致死锁。
 
 以上两道真题分别对应往年题汇编第 8 页和第 19、21 页。尤其需要能够独立完成第一道标准算法题。
 
