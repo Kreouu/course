@@ -70,17 +70,42 @@ C 执行结束后，重新比较就绪队列中各进程的优先级，依次执
 | C | 7 | 4 | 5 | 2 |
 | D | 12 | 12 | 8 | 8 |
 
-**非抢占式**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>非抢占式</strong>
+<small>
 平均周转时间
+</small>
+<strong>
 6.75
+</strong>
+<small>
 平均带权周转时间
+</small>
+<strong>
 2.625
-
-**抢占式**
+</strong>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>抢占式</strong>
+<small>
 平均周转时间
+</small>
+<strong>
 6.25
+</strong>
+<small>
 平均带权周转时间
+</small>
+<strong>
 2.167
+</strong>
+</div>
+</div>
+</figure>
 
 抢占式的关键不是重新执行被抢占的进程，而是**从其剩余服务时间继续执行**。例如 A 最初执行了1个时间单位，恢复执行时只剩4个时间单位。
 
@@ -126,7 +151,29 @@ $$
 
 问题在于 H 虽然优先级最高，但如果它需要的锁被 L 持有，H 就必须阻塞等待。此时 M 可以抢占 L，使 L 迟迟无法释放锁，进而间接延长 H 的等待时间。
 
-M 虽然优先级低于 H，却可以通过抢占 L 间接阻碍 H 执行。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 153" role="img" aria-label="M 虽然优先级低于 H，却可以通过抢占 L 间接阻碍 H 执行。">
+    <rect x="4" y="8" width="92" height="52" rx="5" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="50" y="29" font-weight="bold" font-size="14" text-anchor="middle" fill="currentColor">H</text>
+    <text x="50" y="45" font-size="10" text-anchor="middle" fill="currentColor">高优先级</text>
+    <rect x="124" y="8" width="92" height="52" rx="5" fill="#C18845" fill-opacity=".16" stroke="#C18845"/>
+    <text x="170" y="29" font-weight="bold" font-size="14" text-anchor="middle" fill="currentColor">M</text>
+    <text x="170" y="45" font-size="10" text-anchor="middle" fill="currentColor">中优先级</text>
+    <rect x="244" y="8" width="92" height="52" rx="5" fill="#29966D" fill-opacity=".16" stroke="#29966D"/>
+    <text x="290" y="29" font-weight="bold" font-size="14" text-anchor="middle" fill="currentColor">L</text>
+    <text x="290" y="45" font-size="10" text-anchor="middle" fill="currentColor">低优先级</text>
+    <path d="M216 33 H244 m-6 -4 l6 4 l-6 4" stroke="#C18845" stroke-width="1.8" fill="none"/>
+    <text x="230" y="22" font-size="10" text-anchor="middle" fill="#C18845">抢占</text>
+    <rect x="124" y="101" width="92" height="43" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="170" y="118" font-size="11" text-anchor="middle" fill="currentColor">临界资源</text>
+    <text x="170" y="134" font-size="10" text-anchor="middle" fill="currentColor">mutex</text>
+    <path d="M50 60 V122 H124 m-6 -4 l6 4 l-6 4" stroke="#4D85D4" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+    <path d="M290 60 V122 H216 m6 -4 l-6 4 l6 4" stroke="#29966D" stroke-width="1.6" fill="none"/>
+    <text x="86" y="111" font-size="10" text-anchor="middle" fill="#4D85D4">等待锁</text>
+    <text x="254" y="111" font-size="10" text-anchor="middle" fill="#29966D">持有锁</text>
+  </svg>
+  <figcaption>M 虽然优先级低于 H，却可以通过抢占 L 间接阻碍 H 执行。</figcaption>
+</figure>
 
 这就是优先级倒置：高优先级进程反而受到低优先级进程及中间优先级进程的影响。
 
@@ -207,9 +254,7 @@ L 正持锁时，H 尝试取得同一把锁而阻塞。若 M 抢占 L，释放�
 
 ## 动态优先数计算练习
 
-当前动态优先数
-
-相对于初始优先级
+例如 nice = 20、cpuTime = 7、waitTime = 3。取 k1 = k2 = 1 得到动态优先数 20 + 7 − 3 = 24，比初始值大 4，优先级因此降低。
 
 取 k1=k2=1，仅用于演示公式。按照原题的状态转换规则，cpuTime 和 waitTime 不会同时持续累积。
 

@@ -14,11 +14,89 @@ kind: knowledge
 
 老师将进程控制操作分为三组，共六种原语。
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<small>
 生命周期管理
-
+</small>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
+create()
+</span>
+<small>
+创建
+</small>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
+exit()
+</span>
+<small>
+撤销
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="lesson-flow-node">
+<small>
 运行条件管理
-
+</small>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
+block()
+</span>
+<small>
+阻塞
+</small>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
+wakeup()
+</span>
+<small>
+唤醒
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="lesson-flow-node">
+<small>
 活动状态管理
+</small>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
+suspend()
+</span>
+<small>
+挂起
+</small>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
+activate()
+</span>
+<small>
+激活
+</small>
+</div>
+</div>
+</div>
+</div>
+</figure>
 
 ### 什么是原语？
 
@@ -40,7 +118,29 @@ schedule();
 
 假设只修改了 PCB 中的进程状态，还没有将 PCB 加入阻塞队列，此时就发生了不受控制的并发访问。
 
-原语需要保证其他相关操作不会观察或破坏这种未完成的中间状态。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 189" role="img" aria-label="原语需要保证其他相关操作不会观察或破坏这种未完成的中间状态。">
+    <text x="8" y="21" font-size="10.5" fill="#29966D">正常状态</text>
+    <rect x="8" y="28" width="153" height="31" rx="4" fill="#29966D" fill-opacity=".11" stroke="#29966D"/>
+    <text x="84" y="48" font-size="10.5" text-anchor="middle" fill="currentColor">状态：RUNNING</text>
+    <rect x="177" y="28" width="155" height="31" rx="4" fill="#29966D" fill-opacity=".11" stroke="#29966D"/>
+    <text x="254" y="48" font-size="11" text-anchor="middle" fill="currentColor">执行指针</text>
+    <text x="325" y="21" font-size="10" text-anchor="end" fill="#29966D">一致</text>
+    <text x="8" y="83" font-size="10.5" fill="#C84646">中间状态</text>
+    <rect x="8" y="90" width="153" height="31" rx="4" fill="#C84646" fill-opacity=".11" stroke="#C84646"/>
+    <text x="84" y="110" font-size="10.5" text-anchor="middle" fill="currentColor">状态：BLOCKED</text>
+    <rect x="177" y="90" width="155" height="31" rx="4" fill="#C84646" fill-opacity=".11" stroke="#C84646"/>
+    <text x="254" y="110" font-size="11" text-anchor="middle" fill="currentColor">执行指针</text>
+    <text x="325" y="83" font-size="10" text-anchor="end" fill="#C84646">不一致</text>
+    <text x="8" y="145" font-size="10.5" fill="#29966D">转换完成</text>
+    <rect x="8" y="152" width="153" height="31" rx="4" fill="#29966D" fill-opacity=".11" stroke="#29966D"/>
+    <text x="84" y="172" font-size="10.5" text-anchor="middle" fill="currentColor">状态：BLOCKED</text>
+    <rect x="177" y="152" width="155" height="31" rx="4" fill="#29966D" fill-opacity=".11" stroke="#29966D"/>
+    <text x="254" y="172" font-size="11" text-anchor="middle" fill="currentColor">阻塞队列</text>
+    <text x="325" y="145" font-size="10" text-anchor="end" fill="#29966D">一致</text>
+  </svg>
+  <figcaption>原语需要保证其他相关操作不会观察或破坏这种未完成的中间状态。</figcaption>
+</figure>
 
 PCB 中记录的状态与操作系统中的队列关系出现了不一致，可能导致错误调度或唤醒失败。
 
@@ -79,7 +179,40 @@ PCB 中记录的状态与操作系统中的队列关系出现了不一致，可�
 
 进程创建原语为 `create()`。
 
-依据课件第82页创建流程图重绘。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 312" role="img" aria-label="依据课件第82页创建流程图重绘。">
+    <defs>
+      <marker id="process-primitives-0-createArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <rect x="78" y="4" width="140" height="28" rx="5" fill="#4D85D4" fill-opacity=".12" stroke="#7296CC"/>
+    <text x="148.0" y="22.0" font-size="11" text-anchor="middle" fill="currentColor">create()</text>
+    <rect x="48" y="51" width="200" height="34" rx="5" fill="#4D85D4" fill-opacity=".12" stroke="#7296CC"/>
+    <text x="148.0" y="72.0" font-size="11" text-anchor="middle" fill="currentColor">申请空白 PCB</text>
+    <rect x="48" y="184" width="200" height="43" rx="5" fill="#4D85D4" fill-opacity=".12" stroke="#7296CC"/>
+    <text x="148.0" y="209.5" font-size="11" text-anchor="middle" fill="currentColor">初始化 PCB、分配资源</text>
+    <rect x="48" y="246" width="200" height="34" rx="5" fill="#4D85D4" fill-opacity=".12" stroke="#7296CC"/>
+    <text x="148.0" y="267.0" font-size="11" text-anchor="middle" fill="currentColor">置就绪态，加入就绪队列</text>
+    <rect x="78" y="291" width="140" height="20" rx="5" fill="#4D85D4" fill-opacity=".12" stroke="#7296CC"/>
+    <text x="148.0" y="305.0" font-size="11" text-anchor="middle" fill="currentColor">返回</text>
+    <path d="M148 103 L218 139 L148 175 L78 139 Z" fill="#C18845" fill-opacity=".13" stroke="#C18845"/>
+    <text x="148" y="143" font-size="11" text-anchor="middle" fill="currentColor">有空闲 PCB？</text>
+    <rect x="249" y="123" width="85" height="32" rx="4" fill="#C84646" fill-opacity=".1" stroke="#C84646"/>
+    <text x="291" y="143" font-size="11" text-anchor="middle" fill="currentColor">创建失败</text>
+    <g stroke="#8191A3" stroke-width="1.5" fill="none" marker-end="url(#process-primitives-0-createArr)">
+      <path d="M148 32 V51"/>
+      <path d="M148 85 V103"/>
+      <path d="M218 139 H249"/>
+      <path d="M148 175 V184"/>
+      <path d="M148 227 V246"/>
+      <path d="M148 280 V291"/>
+    </g>
+    <text x="229" y="131" font-size="10" fill="#C84646">否</text>
+    <text x="160" y="182" font-size="10" fill="#29966D">是</text>
+  </svg>
+  <figcaption>依据课件第82页创建流程图重绘。</figcaption>
+</figure>
 
 考试简答题可以概括为四步：申请空白 PCB，分配必要资源，初始化 PCB，加入就绪队列。
 
@@ -91,7 +224,29 @@ PCB 中记录的状态与操作系统中的队列关系出现了不一致，可�
 
 创建其他进程的进程称为父进程，被创建的进程称为子进程。根据进程之间的创建关系，可以建立一棵进程家族树。
 
-进程树描述的是创建关系，而不是程序的执行先后关系。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 190" role="img" aria-label="进程树描述的是创建关系，而不是程序的执行先后关系。">
+    <circle cx="170" cy="23" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="170" y="27" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">P0</text>
+    <circle cx="90" cy="94" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="90" y="98" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">P1</text>
+    <circle cx="254" cy="94" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="254" y="98" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">P2</text>
+    <circle cx="42" cy="163" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="42" y="167" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">P3</text>
+    <circle cx="138" cy="163" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="138" y="167" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">P4</text>
+    <circle cx="254" cy="163" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="254" y="167" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">P5</text>
+    <g stroke="#8191A3" stroke-width="1.5" fill="none">
+      <path d="M155 39 L105 78 M185 39 L239 78 M78 111 L54 146 M102 111 L126 146 M254 115 V142"/>
+    </g>
+    <text x="170" y="59" font-size="10" text-anchor="middle" fill="currentColor">根进程</text>
+    <text x="46" y="94" font-size="10" text-anchor="end" fill="currentColor">父进程</text>
+    <text x="181" y="164" font-size="10" fill="currentColor">子进程</text>
+  </svg>
+  <figcaption>进程树描述的是创建关系，而不是程序的执行先后关系。</figcaption>
+</figure>
 
 例如 P1 是 P3、P4 的父进程，同时也是 P0 的子进程。
 
@@ -225,19 +380,21 @@ wakeup()：事件发生
 
 假设进程 A 请求读取磁盘，而进程 B 已经处于就绪态。
 
-阻塞与唤醒过程演示
-
-当前占用 CPU
-
-**进程 **
-态
-
-**进程 **
-态
-
-磁盘：
-
-步骤 /5
+<div class="lesson-lab" data-lesson-steps aria-label="阻塞与唤醒过程演示">
+  <p><strong>阻塞与唤醒过程演示</strong></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p>A 正在使用 CPU，B 在就绪队列等待。</p></div>
+  <div class="lesson-step" data-step><p>A 发出磁盘读请求，进入该设备的阻塞队列。</p></div>
+  <div class="lesson-step" data-step><p>调度 B 执行，磁盘继续服务 A 的 I/O。</p></div>
+  <div class="lesson-step" data-step><p>磁盘完成读取并发出中断。内核把 A 移到就绪队列，B 继续执行。</p></div>
+  <div class="lesson-step" data-step><p>后续调度选中 A，A 恢复运行。</p></div>
+</div>
 
 采用唤醒后不立即抢占 B 的示例调度策略。
 

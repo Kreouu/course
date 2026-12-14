@@ -90,7 +90,37 @@ UNIX将原来的FCB拆分为两部分：
 - 文件目录项：文件名＋索引结点编号。
 - 索引结点：除文件名之外的其他文件属性。
 
-PPT第455页原例：目录项通过inode编号定位文件属性。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 212" role="img" aria-label="PPT第455页原例：目录项通过inode编号定位文件属性。">
+    <text x="76" y="18" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">文件目录</text>
+    <text x="259" y="18" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">索引结点区</text>
+    <rect x="5" y="32" width="100" height="38" stroke="#8191A3" fill="#6489B6" fill-opacity=".12"/>
+    <rect x="105" y="32" width="40" height="38" stroke="#8191A3" fill="#6489B6" fill-opacity=".2"/>
+    <text x="55" y="55" font-size="11" text-anchor="middle" fill="currentColor">test</text>
+    <text x="125" y="55" font-size="11" text-anchor="middle" fill="currentColor">289</text>
+    <rect x="5" y="71" width="100" height="38" stroke="#8191A3" fill="#6489B6" fill-opacity=".12"/>
+    <rect x="105" y="71" width="40" height="38" stroke="#8191A3" fill="#6489B6" fill-opacity=".2"/>
+    <text x="55" y="94" font-size="11" text-anchor="middle" fill="currentColor">passwd.txt</text>
+    <text x="125" y="94" font-size="11" text-anchor="middle" fill="currentColor">14</text>
+    <rect x="5" y="110" width="100" height="38" stroke="#8191A3" fill="#6489B6" fill-opacity=".12"/>
+    <rect x="105" y="110" width="40" height="38" stroke="#8191A3" fill="#6489B6" fill-opacity=".2"/>
+    <text x="55" y="133" font-size="11" text-anchor="middle" fill="currentColor">a.zip</text>
+    <text x="125" y="133" font-size="11" text-anchor="middle" fill="currentColor">34</text>
+    <rect x="205" y="29" width="130" height="49" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".12"/>
+    <text x="270" y="47" font-size="11" text-anchor="middle" fill="currentColor">inode 14</text>
+    <text x="270" y="64" font-size="9" text-anchor="middle" fill="currentColor">权限、大小、块地址等</text>
+    <rect x="205" y="88" width="130" height="49" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".12"/>
+    <text x="270" y="106" font-size="11" text-anchor="middle" fill="currentColor">inode 34</text>
+    <text x="270" y="123" font-size="9" text-anchor="middle" fill="currentColor">权限、大小、块地址等</text>
+    <rect x="205" y="147" width="130" height="49" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".12"/>
+    <text x="270" y="165" font-size="11" text-anchor="middle" fill="currentColor">inode 289</text>
+    <text x="270" y="182" font-size="9" text-anchor="middle" fill="currentColor">权限、大小、块地址等</text>
+    <path d="M145 51 C175 51 175 171 205 171 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <path d="M145 90 C175 90 175 53 205 53 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <path d="M145 129 C175 129 175 112 205 112 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+  </svg>
+  <figcaption>PPT第455页原例：目录项通过inode编号定位文件属性。</figcaption>
+</figure>
 
 查找 `passwd.txt` 时，先搜索文件目录，得到inode编号14，然后读取14号inode，取得文件的权限、大小、磁盘块地址等信息。
 
@@ -130,16 +160,30 @@ PPT第455页原例：目录项通过inode编号定位文件属性。
 
 磁盘inode长期保存在磁盘上。当文件被使用时，系统可以将inode读入内存，并增加一些运行期间需要的管理信息。
 
-**磁盘索引结点**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<strong>磁盘索引结点</strong>
+<small>
 持久化文件属性
+</small>
 文件大小、访问权限、时间、物理块地址等
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<small>
 读入内存并补充信息
-
-**内存索引结点**
+</small>
+</div>
+<div class="lesson-flow-node">
+<strong>内存索引结点</strong>
+<div class="lesson-flow-node">
 磁盘索引结点的内容
-
+</div>
+<div class="lesson-flow-node lesson-flow-focus">
 索引结点编号、状态、访问计数、逻辑设备号、链接指针
+</div>
+</div>
+</figure>
 
 二者管理的是同一个文件，区别在于存放位置和所包含的信息。
 
@@ -220,19 +264,11 @@ PPT第455页原例：目录项通过inode编号定位文件属性。
 
 ### PPT第464页原例
 
-检索 /usr/ast/mbox
-
-usr
-
-ast
-
-mbox
-
-**根目录**
-
-**usr目录**
-
-**ast目录**
+| 所在目录 | 当前分量 | 找到以后 |
+| --- | --- | --- |
+| 根目录 / | usr | 进入 /usr |
+| /usr | ast | 进入 /usr/ast |
+| /usr/ast | mbox | 取得目标目录项或 inode |
 
 有两个细节需要注意：
 
@@ -250,7 +286,32 @@ PPT第450～464页没有详细展开打开文件表，但2022年B卷考查了这
 
 操作系统将每次打开操作的信息与文件本身的属性分开管理。
 
-两个进程分别独立打开同一文件的经典UNIX模型。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 266" role="img" aria-label="两个进程分别独立打开同一文件的经典UNIX模型。">
+    <rect x="7" y="7" width="152" height="45" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".1"/>
+    <text x="83" y="24" font-size="12" text-anchor="middle" fill="currentColor">进程A</text>
+    <text x="83" y="40" font-size="10" text-anchor="middle" fill="currentColor">用户打开文件表：fd=3</text>
+    <path d="M83 52 V82 m-4 -6 l4 6 l4 -6" stroke="#8191A3" fill="none"/>
+    <rect x="7" y="82" width="152" height="66" rx="4" stroke="#C18845" fill="#C18845" fill-opacity=".13"/>
+    <text x="83" y="100" font-size="11" text-anchor="middle" fill="currentColor">系统打开文件表项</text>
+    <text x="83" y="119" font-size="11" text-anchor="middle" fill="currentColor">读写偏移：100B</text>
+    <text x="83" y="136" font-size="10" text-anchor="middle" fill="currentColor">打开方式等信息</text>
+    <rect x="181" y="7" width="152" height="45" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".1"/>
+    <text x="257" y="24" font-size="12" text-anchor="middle" fill="currentColor">进程B</text>
+    <text x="257" y="40" font-size="10" text-anchor="middle" fill="currentColor">用户打开文件表：fd=3</text>
+    <path d="M257 52 V82 m-4 -6 l4 6 l4 -6" stroke="#8191A3" fill="none"/>
+    <rect x="181" y="82" width="152" height="66" rx="4" stroke="#C18845" fill="#C18845" fill-opacity=".13"/>
+    <text x="257" y="100" font-size="11" text-anchor="middle" fill="currentColor">系统打开文件表项</text>
+    <text x="257" y="119" font-size="11" text-anchor="middle" fill="currentColor">读写偏移：400B</text>
+    <text x="257" y="136" font-size="10" text-anchor="middle" fill="currentColor">打开方式等信息</text>
+    <path d="M83 148 V172 H170 V194 M257 148 V172 H170" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="85" y="194" width="170" height="63" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".14"/>
+    <text x="170" y="215" font-size="12" text-anchor="middle" fill="currentColor">共享的内存 inode</text>
+    <text x="170" y="235" font-size="11" text-anchor="middle" fill="currentColor">文件大小、权限、块地址</text>
+    <text x="170" y="249" font-size="10" text-anchor="middle" fill="currentColor">同一个文件</text>
+  </svg>
+  <figcaption>两个进程分别独立打开同一文件的经典UNIX模型。</figcaption>
+</figure>
 
 | 数据结构 | 管理的信息 |
 |---|---|

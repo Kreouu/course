@@ -14,19 +14,53 @@ kind: knowledge
 
 死锁避免允许四个必要条件存在，也允许进程动态申请和释放资源，但每次分配资源前，都要检查分配后系统是否仍处于安全状态。
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
 进程提出资源申请
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 检查请求是否合法、资源是否充足
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 试分配资源
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 执行安全性算法
-
+</div>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span>
 安全
+</span>
+<div class="lesson-flow-node">
 正式分配
-
+</div>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span>
 不安全
+</span>
+<div class="lesson-flow-node">
 撤销试分配，进程等待
+</div>
+</div>
+</div>
+</div>
+</figure>
 
 **资源数量足够，不代表一定可以分配。** 这就是银行家算法与普通资源分配方法最重要的区别。
 
@@ -194,7 +228,22 @@ $$
 
 ### （1）T0 时刻是否安全？
 
-从 Work=(3,3,2) 出发，P1 和 P3 都符合条件。以下先选 P1，模拟它完成后把 Allocation 加回，再继续检查。
+从 Work=(3,3,2) 出发。点击满足 Need ≤ Work 的进程，模拟它完成并把 Allocation 加回 Work。可以试着找出不同的安全序列。
+
+<div class="lesson-lab" data-safety="3 3 2">
+  <p>Work：<output data-work>(3, 3, 2)</output> · 顺序：<output data-sequence>尚未选择</output></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-need="7 4 3" data-allocation="0 1 0">P0</button>
+    <button type="button" data-need="1 2 2" data-allocation="2 0 0">P1</button>
+    <button type="button" data-need="6 0 0" data-allocation="3 0 2">P2</button>
+    <button type="button" data-need="0 1 1" data-allocation="2 1 1">P3</button>
+    <button type="button" data-need="4 3 1" data-allocation="0 0 2">P4</button>
+    <button type="button" data-reset>重置</button>
+  </div>
+  <p role="status" data-message></p>
+</div>
+
+下表先从 P1 开始，记录每次完成前后的 Work。
 
 | 进程 | 完成前 Work | Need | 完成后 Work |
 |---|---|---|---|

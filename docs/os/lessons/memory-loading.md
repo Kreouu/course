@@ -10,7 +10,23 @@ kind: knowledge
 
 ## 存储体系概述
 
-PPT第262页：存储器层次结构。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 188" role="img" aria-label="PPT第262页：存储器层次结构。">
+    <rect x="140.0" y="8" width="60" height="36" rx="3" fill="#3266A0"/>
+    <text x="170" y="30" text-anchor="middle" font-size="13" fill="white">寄存器</text>
+    <rect x="115.0" y="51" width="110" height="36" rx="3" fill="#4D85D4"/>
+    <text x="170" y="73" text-anchor="middle" font-size="13" fill="white">Cache</text>
+    <rect x="90.0" y="94" width="160" height="36" rx="3" fill="#699CC8"/>
+    <text x="170" y="116" text-anchor="middle" font-size="13" fill="white">主存</text>
+    <rect x="65.0" y="137" width="210" height="36" rx="3" fill="#8191A3"/>
+    <text x="170" y="159" text-anchor="middle" font-size="13" fill="white">磁盘</text>
+    <path d="M23 166 V15 m-5 8 l5 -8 l5 8" stroke="currentColor" stroke-width="1.4" fill="none"/>
+    <text x="13" y="90" transform="rotate(-90 13 90)" font-size="11" text-anchor="middle" fill="currentColor">速度、单位容量价格</text>
+    <path d="M316 15 V166 m-5 -8 l5 8 l5 -8" stroke="currentColor" stroke-width="1.4" fill="none"/>
+    <text x="330" y="90" transform="rotate(90 330 90)" font-size="11" text-anchor="middle" fill="currentColor">存储容量</text>
+  </svg>
+  <figcaption>PPT第262页：存储器层次结构。</figcaption>
+</figure>
 
 存储管理主要关注主存空间的分配、回收、地址转换和存储保护。主存用于存放当前正在运行的程序的代码与数据，是计算机系统中的重要资源。
 
@@ -20,17 +36,50 @@ PPT第262页：存储器层次结构。
 
 对应 PPT 第263页。
 
-**源程序**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<strong>源程序</strong>
+<small>
 .c / .cpp / .asm
-
-**目标模块**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span>
+编译（Compile）
+</span>
+</div>
+<div class="lesson-flow-node">
+<strong>目标模块</strong>
+<small>
 .obj / .o
-
-**装入模块**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span>
+链接（Link）
+</span>
+</div>
+<div class="lesson-flow-node">
+<strong>装入模块</strong>
+<small>
 .exe / ELF可执行文件
-
-**内存中的程序**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span>
+装入（Load）
+</span>
+</div>
+<div class="lesson-flow-node">
+<strong>内存中的程序</strong>
+<small>
 由CPU执行
+</small>
+</div>
+</figure>
 
 结合你已经学习过的编译原理：
 
@@ -48,7 +97,31 @@ PPT第262页：存储器层次结构。
 | 含义 | 程序所使用的地址 | 实际内存单元的地址 |
 | 地址空间 | 各进程可以独立拥有 | 实际物理存储空间 |
 
-依据PPT第267页的基址示例重绘：相同逻辑地址可以映射到不同的物理地址。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 217" role="img" aria-label="依据PPT第267页的基址示例重绘：相同逻辑地址可以映射到不同的物理地址。">
+    <text x="49" y="15" font-size="11" text-anchor="middle" fill="currentColor">程序A逻辑空间</text>
+    <rect x="10" y="27" width="78" height="120" rx="3" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="49" y="43" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="17" y="65" width="64" height="23" rx="2" fill="#4D85D4" fill-opacity=".65"/>
+    <text x="49" y="80" font-size="11" text-anchor="middle" fill="white">地址200</text>
+    <text x="291" y="15" font-size="11" text-anchor="middle" fill="currentColor">程序B逻辑空间</text>
+    <rect x="252" y="27" width="78" height="120" rx="3" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="291" y="43" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="259" y="65" width="64" height="23" rx="2" fill="#29966D" fill-opacity=".65"/>
+    <text x="291" y="80" font-size="11" text-anchor="middle" fill="white">地址200</text>
+    <text x="170" y="15" text-anchor="middle" font-size="11" fill="currentColor">物理内存</text>
+    <rect x="121" y="27" width="98" height="172" rx="3" fill="#888888" fill-opacity=".05" stroke="#888888"/>
+    <rect x="121" y="50" width="98" height="55" fill="#29966D" fill-opacity=".22" stroke="#29966D"/>
+    <rect x="121" y="130" width="98" height="55" fill="#4D85D4" fill-opacity=".22" stroke="#4D85D4"/>
+    <text x="170" y="64" font-size="10" text-anchor="middle" fill="currentColor">B：基址1000</text>
+    <text x="170" y="86" font-size="11" text-anchor="middle" fill="currentColor">1200</text>
+    <text x="170" y="144" font-size="10" text-anchor="middle" fill="currentColor">A：基址9000</text>
+    <text x="170" y="166" font-size="11" text-anchor="middle" fill="currentColor">9200</text>
+    <path d="M88 77 H101 V162 H121 m-6 -4 l6 4 l-6 4" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <path d="M252 77 H230 V82 H219 m6 -4 l-6 4 l6 4" stroke="#29966D" stroke-width="1.5" fill="none"/>
+  </svg>
+  <figcaption>依据PPT第267页的基址示例重绘：相同逻辑地址可以映射到不同的物理地址。</figcaption>
+</figure>
 
 地址重定位（地址映射）：将程序中的逻辑地址转换为机器能够直接寻址的物理地址。
 
@@ -78,26 +151,48 @@ $$
 
 假设程序中有一条指令 `LOAD A, 200`，程序装入内存的起始地址为1000。
 
-**静态重定位：装入时修改地址**
-
+<figure class="lesson-visual lesson-layout">
+<strong>静态重定位：装入时修改地址</strong>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
+<span>
 装入前
-`LOAD A, 200`
-
+</span>
+<code>LOAD A, 200</code>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<span>
 装入后
-`LOAD A, 1200`
-
+</span>
+<code>LOAD A, 1200</code>
+</div>
+</div>
+<small>
 一次性完成地址转换，以后执行指令时不再转换。
-
-**动态重定位：执行时转换地址**
-
-`LOAD A, 200`
-
+</small>
+<hr>
+<strong>动态重定位：执行时转换地址</strong>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
+<code>LOAD A, 200</code>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<span>
 地址转换硬件
+</span>
 200 + 1000
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 1200
-
+</div>
+</div>
+<small>
 程序中的逻辑地址保持不变，每次访问时由硬件完成地址转换。
+</small>
+</figure>
 
 动态重定位的基本公式：
 

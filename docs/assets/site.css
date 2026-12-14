@@ -14,7 +14,6 @@
 .md-tabs__link { font-weight: 600; }
 .md-grid { max-width: 68rem; }
 .md-main__inner { margin-top: 1.35rem; }
-.md-content__inner { margin-inline: .85rem; }
 .md-typeset { line-height: 1.8; }
 .md-typeset h1 {
   color: var(--md-default-fg-color);
@@ -188,6 +187,5 @@
 .course-scan { font-size: .72rem; }
 @media (max-width: 44rem) {
   .course-search-toggle kbd { display: none; }
-  .md-content__inner { margin-inline: .65rem; }
   .course-hero { border-radius: .62rem; }
 }

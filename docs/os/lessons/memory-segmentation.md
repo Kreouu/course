@@ -12,7 +12,38 @@ kind: knowledge
 
 分页是按照固定大小划分程序，而分段是按照程序的逻辑结构划分，例如主程序段、子程序段、数据段。
 
-依据PPT第318、321页重绘，内存地址间距未按实际比例绘制。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 218" role="img" aria-label="依据PPT第318、321页重绘，内存地址间距未按实际比例绘制。">
+    <text x="59" y="15" font-size="12" text-anchor="middle" fill="currentColor">程序逻辑结构</text>
+    <text x="277" y="15" font-size="12" text-anchor="middle" fill="currentColor">物理内存</text>
+    <rect x="237" y="25" width="80" height="184" fill="#888888" fill-opacity=".05" stroke="#888888"/>
+    <rect x="12" y="29" width="95" height="36.4" rx="2" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="59" y="51.2" text-anchor="middle" font-size="11" fill="white">Main：26K</text>
+    <rect x="237" y="28" width="80" height="36" fill="#4D85D4" fill-opacity=".7"/>
+    <text x="277" y="50.0" text-anchor="middle" font-size="11" fill="white">Main</text>
+    <path d="M107 47.2 L237 46.0" stroke="#4D85D4" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="232" y="31" font-size="9" text-anchor="end" fill="currentColor">10K</text>
+    <rect x="12" y="75" width="95" height="18.2" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="59" y="88.1" text-anchor="middle" font-size="11" fill="white">D：13K</text>
+    <rect x="237" y="80" width="80" height="24" fill="#29966D" fill-opacity=".7"/>
+    <text x="277" y="96.0" text-anchor="middle" font-size="11" fill="white">D</text>
+    <path d="M107 84.1 L237 92.0" stroke="#29966D" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="232" y="83" font-size="9" text-anchor="end" fill="currentColor">40K</text>
+    <rect x="12" y="121" width="95" height="23.799999999999997" rx="2" fill="#9270C2" fill-opacity=".8"/>
+    <text x="59" y="136.9" text-anchor="middle" font-size="11" fill="white">Sub2：17K</text>
+    <rect x="237" y="122" width="80" height="25" fill="#9270C2" fill-opacity=".7"/>
+    <text x="277" y="138.5" text-anchor="middle" font-size="11" fill="white">Sub2</text>
+    <path d="M107 132.9 L237 134.5" stroke="#9270C2" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="232" y="125" font-size="9" text-anchor="end" fill="currentColor">120K</text>
+    <rect x="12" y="167" width="95" height="30.799999999999997" rx="2" fill="#C18845" fill-opacity=".8"/>
+    <text x="59" y="186.4" text-anchor="middle" font-size="11" fill="white">Sub1：22K</text>
+    <rect x="237" y="167" width="80" height="35" fill="#C18845" fill-opacity=".7"/>
+    <text x="277" y="188.5" text-anchor="middle" font-size="11" fill="white">Sub1</text>
+    <path d="M107 182.4 L237 184.5" stroke="#C18845" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <text x="232" y="170" font-size="9" text-anchor="end" fill="currentColor">230K</text>
+  </svg>
+  <figcaption>依据PPT第318、321页重绘，内存地址间距未按实际比例绘制。</figcaption>
+</figure>
 
 分段的特点是段长不固定，每段占用连续的物理内存，但各段之间可以不连续。按课件模型，段由程序员按照逻辑意义划分，指令不存在跨段情况。
 
@@ -94,7 +125,29 @@ $$
 
 ### 为什么分段更容易实现共享？
 
-两个进程的段表项可以指向同一个物理段。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 133" role="img" aria-label="两个进程的段表项可以指向同一个物理段。">
+    <text x="57" y="15" font-size="11" text-anchor="middle" fill="currentColor">进程A段表</text>
+    <rect x="7" y="25" width="100" height="27" rx="2" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="57" y="42" font-size="10" text-anchor="middle" fill="currentColor">私有代码</text>
+    <rect x="7" y="54" width="100" height="27" rx="2" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="57" y="71" font-size="10" text-anchor="middle" fill="currentColor">私有数据</text>
+    <rect x="7" y="83" width="100" height="27" rx="2" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="57" y="100" font-size="10" text-anchor="middle" fill="currentColor">共享代码</text>
+    <text x="283" y="15" font-size="11" text-anchor="middle" fill="currentColor">进程B段表</text>
+    <rect x="233" y="25" width="100" height="27" rx="2" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="283" y="42" font-size="10" text-anchor="middle" fill="currentColor">私有代码</text>
+    <rect x="233" y="54" width="100" height="27" rx="2" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="283" y="71" font-size="10" text-anchor="middle" fill="currentColor">私有数据</text>
+    <rect x="233" y="83" width="100" height="27" rx="2" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="283" y="100" font-size="10" text-anchor="middle" fill="currentColor">共享代码</text>
+    <rect x="123" y="65" width="94" height="45" rx="4" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="170" y="84" font-size="11" text-anchor="middle" fill="currentColor">物理内存</text>
+    <text x="170" y="99" font-size="11" text-anchor="middle" fill="currentColor">同一代码段</text>
+    <path d="M107 97 H123 M233 97 H217" stroke="#29966D" stroke-width="2"/>
+  </svg>
+  <figcaption>两个进程的段表项可以指向同一个物理段。</figcaption>
+</figure>
 
 分页也可以实现共享，但一个逻辑模块可能跨越多个页面，或者一个页面包含多个逻辑模块，因此不如分段方便。
 
@@ -197,19 +250,13 @@ $$
 
     计算题必须写出越界判断，不能直接将段基址与偏移相加。
 
-## 考前速记与进度
+## 考前速记
 
 | 管理方式 | 地址转换 | 访存次数（无快表） |
 |---|---|---:|
 | 基本分页 | 页框号×页大小＋偏移 | 2 |
 | 基本分段 | 段基址＋偏移 | 2 |
 | 段页式 | 查段表→查页表→组合地址 | 3 |
-
-67.8%
-
-原课后作业
-
-第四章专项均分
 
 本节已核对PPT第317～335页（包括段页式原图）、原作业汇编第5页及往年题汇编第2、4、16、22～23页。课堂笔记没有独立的分段授课记录。段页式数值例题为补充题，具体地址位数以考试题目为准。
 

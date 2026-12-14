@@ -18,7 +18,22 @@ kind: knowledge
 
 多个进程因为竞争同一种临界资源而产生的制约关系。
 
-两个进程没有直接合作关系，但因为竞争打印机而相互制约。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 128" role="img" aria-label="两个进程没有直接合作关系，但因为竞争打印机而相互制约。">
+    <rect x="9" y="9" width="91" height="39" rx="5" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="54.5" y="33" font-size="12" text-anchor="middle" fill="currentColor">进程 A</text>
+    <rect x="9" y="79" width="91" height="39" rx="5" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="54.5" y="103" font-size="12" text-anchor="middle" fill="currentColor">进程 B</text>
+    <path d="M100 28 L217 56 m-8 -6 l8 6 l-9 2" stroke="#29966D" stroke-width="2" fill="none"/>
+    <path d="M100 98 L217 71" stroke="#888888" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <rect x="219" y="39" width="103" height="53" rx="5" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="270" y="60" font-size="12" text-anchor="middle" fill="currentColor">打印机</text>
+    <text x="270" y="78" font-size="10" text-anchor="middle" fill="#29966D">A 正在使用</text>
+    <text x="153" y="25" font-size="10" fill="#29966D">获得资源</text>
+    <text x="153" y="103" font-size="10" fill="currentColor">等待资源</text>
+  </svg>
+  <figcaption>两个进程没有直接合作关系，但因为竞争打印机而相互制约。</figcaption>
+</figure>
 
 例如两个进程都要使用打印机，一个进程正在打印时，另一个进程必须等待。
 
@@ -28,16 +43,33 @@ kind: knowledge
 
 多个进程因为合作完成某项任务，需要按照一定次序执行而产生的制约关系。
 
-**进程 A**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
+<strong>进程 A</strong>
+<small>
 生产数据
-
-**缓冲区**
+</small>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<strong>缓冲区</strong>
+<small>
 传递数据
-
-**进程 B**
+</small>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<strong>进程 B</strong>
+<small>
 消费数据
-
+</small>
+</div>
+</div>
+<small>
 进程 B 必须等待进程 A 生产相应数据之后，才能消费这些数据。
+</small>
+</figure>
 
 同步强调的是：**必须按照一定的先后关系做。**
 
@@ -79,19 +111,21 @@ stack[top] = y;
 
 然而，如果进程 A 修改 `top` 后被切换出去，进程 B 恰好执行了自己的入栈操作，就可能产生数据错误。
 
-共享栈并发执行模拟器
-
-stack[2]
-
-stack[1]
-
-stack[0]
-
-栈顶指针
-
-执行记录（/4）
-
-依据课件原例及课堂错误推演构造，假定每条语句不可分割且栈容量充足。
+<div class="lesson-lab" data-lesson-steps aria-label="共享栈竞态逐步推演">
+  <p><strong>共享栈竞态逐步推演</strong>。假定每条语句不可分割，且栈容量充足。</p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>初始状态</strong>。top = −1，栈为空。</p></div>
+  <div class="lesson-step" data-step><p><strong>A 修改 top</strong>。top = 0。A 尚未写入 x，接着被切走。</p></div>
+  <div class="lesson-step" data-step><p><strong>B 修改 top</strong>。top = 1。stack[0] 和 stack[1] 都还未写入。</p></div>
+  <div class="lesson-step" data-step><p><strong>B 写入 y</strong>。top 仍等于 1，stack[1] = y。</p></div>
+  <div class="lesson-step" data-step><p><strong>A 恢复后写入 x</strong>。它读取共享 top = 1，于是 stack[1] = x，覆盖了 y。stack[0] 未写入。</p></div>
+</div>
 
 错误执行顺序如下：
 
@@ -116,7 +150,27 @@ stack[0]
 
 **临界区（Critical Section）：**进程中访问临界资源的代码段。
 
-多个进程具有各自的临界区，但它们访问的是同一个临界资源。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 180" role="img" aria-label="多个进程具有各自的临界区，但它们访问的是同一个临界资源。">
+    <rect x="6" y="5" width="154" height="99" rx="5" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-opacity=".5"/>
+    <text x="83" y="23" font-size="12" text-anchor="middle" fill="currentColor">进程 A</text>
+    <rect x="15" y="36" width="136" height="55" rx="4" fill="#4D85D4" fill-opacity=".17" stroke="#4D85D4"/>
+    <text x="83" y="54" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">临界区（代码）</text>
+    <text x="83" y="70" font-size="10" text-anchor="middle" fill="currentColor">top++</text>
+    <text x="83" y="83" font-size="10" text-anchor="middle" fill="currentColor">stack[top] = x</text>
+    <rect x="180" y="5" width="154" height="99" rx="5" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-opacity=".5"/>
+    <text x="257" y="23" font-size="12" text-anchor="middle" fill="currentColor">进程 B</text>
+    <rect x="189" y="36" width="136" height="55" rx="4" fill="#4D85D4" fill-opacity=".17" stroke="#4D85D4"/>
+    <text x="257" y="54" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">临界区（代码）</text>
+    <text x="257" y="70" font-size="10" text-anchor="middle" fill="currentColor">top++</text>
+    <text x="257" y="83" font-size="10" text-anchor="middle" fill="currentColor">stack[top] = y</text>
+    <path d="M83 104 L139 134 M257 104 L201 134" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="91" y="134" width="158" height="42" rx="5" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="170" y="151" font-size="12" text-anchor="middle" fill="currentColor">临界资源</text>
+    <text x="170" y="167" font-size="10" text-anchor="middle" fill="currentColor">共享栈及 top</text>
+  </svg>
+  <figcaption>多个进程具有各自的临界区，但它们访问的是同一个临界资源。</figcaption>
+</figure>
 
 | 比较项 | 临界资源 | 临界区 |
 |---|---|---|
@@ -182,21 +236,40 @@ while (true) {
 
 ### 空闲让进与忙则等待
 
-**空闲让进**
-
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>空闲让进</strong>
+<div class="lesson-flow-node">
+<small>
 临界区
-
+</small>
+<span>
 空闲
-
+</span>
+</div>
+<span>
 进程 A 提出申请，应允许进入。
-
-**忙则等待**
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>忙则等待</strong>
+<div class="lesson-flow-node">
+<small>
 临界区
-
+</small>
+<span>
 A 正在使用
-
+</span>
+</div>
+<span>
 进程 B 提出申请，必须等待。
+</span>
+</div>
+</div>
+</figure>
 
 空闲让进保证资源不会无故闲置，忙则等待保证互斥正确性。
 
@@ -300,16 +373,21 @@ while (true) {
 
 但它存在严重错误，因为检查 `busy` 与设置 `busy = true` 是两个独立操作，不具有原子性。
 
-按需访问算法错误推演
-
-共享变量
-busy =
-
-**P**
-
-**P**
-
-步骤 /5
+<div class="lesson-lab" data-lesson-steps aria-label="单标志位失效过程">
+  <p><strong>单标志位失效过程</strong></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p>初始 busy = false。P1 检查 busy，判断可以进入，还没有写 true。</p></div>
+  <div class="lesson-step" data-step><p>P1 被调度出去。P2 检查同一个 busy，也看到 false。</p></div>
+  <div class="lesson-step" data-step><p>P2 将 busy 置为 true，进入临界区。</p></div>
+  <div class="lesson-step" data-step><p>P1 恢复执行，沿着已通过的检查将 busy 再次置 true。</p></div>
+  <div class="lesson-step" data-step><p>P1 也进入了临界区。P2 尚未退出，互斥已经被破坏。</p></div>
+</div>
 
 注意，“同时处于临界区”不要求两个进程在物理上同时执行指令。在单核 CPU 中，P2 尚未退出临界区，P1 就进入自己的临界区，同样破坏了互斥。
 
@@ -357,20 +435,45 @@ while (true) {
 
 它可以保证同一时刻只有一个进程进入临界区。但是要求两个进程必须严格交替访问资源。
 
+<figure class="lesson-visual lesson-layout">
+<small>
 假设 P1 需要连续访问两次，而 P2 暂时不需要访问
-
-**P1**
+</small>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
+<strong>P1</strong>
+<small>
 第一次访问完成
-
-**turn = 2**
-
-**P1**
+</small>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<strong>turn = 2</strong>
+</div>
+</div>
+<hr>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>P1</strong>
+<span>
 想访问，但必须等待
-
-**P2**
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>P2</strong>
+<small>
 正在执行剩余区
-
-**临界区明明空闲，却不允许 P1 进入**
+</small>
+</div>
+</div>
+</div>
+<div class="lesson-flow-node">
+<strong>临界区明明空闲，却不允许 P1 进入</strong>
+</div>
+</figure>
 
 P1 必须等待 P2 使用完临界资源并将 `turn` 修改为 1。
 
@@ -511,23 +614,12 @@ while (turn == process &&
 
 如果双方都想访问，就利用 `turn` 决定谁先进入。
 
-Peterson 等待条件分析器
+| 进程 | 根据本课件变量约定的等待条件 |
+| --- | --- |
+| P0 | <code>turn == 0 &amp;&amp; interested[1]</code> |
+| P1 | <code>turn == 1 &amp;&amp; interested[0]</code> |
 
-interested[0]
-
-interested[1]
-
-turn
-
-**进程 P0**
-等待条件
-turn == 0 && interested[{1-i}]
-
-**进程 P1**
-等待条件
-turn == 1 && interested[{1-i}]
-
-根据老师 PPT 的变量定义判断进入区条件，假定相应意愿设置操作已完成。这是条件分析器，不是完整的并发指令模拟器。
+先完成意愿设置，再按等待条件判断能否进入。
 
 ### 双方同时申请的例子
 

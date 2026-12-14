@@ -274,7 +274,30 @@ think()
 - 如果理发师忙，但还有空闲等候椅，则坐下等待。
 - 如果理发师忙且所有等候椅均已占用，则顾客直接离开。
 
-理发椅不计入 n 把等候椅，所以店内最多可接纳 n+1 位尚未完成理发的顾客。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 220" role="img" aria-label="理发椅不计入 n 把等候椅，所以店内最多可接纳 n+1 位尚未完成理发的顾客。">
+    <rect x="7" y="5" width="326" height="210" rx="6" fill="#888888" fill-opacity=".04" stroke="#888888" stroke-opacity=".5"/>
+    <rect x="17" y="19" width="306" height="88" rx="5" fill="#4D85D4" fill-opacity=".06" stroke="#4D85D4" stroke-opacity=".5"/>
+    <text x="170" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">理发区</text>
+    <circle cx="104" cy="55" r="9" fill="#4D85D4"/>
+    <path d="M104 66 V87 M90 74 H118 M104 87 L94 99 M104 87 L114 99" stroke="#4D85D4" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="142" y="55" width="62" height="36" rx="5" fill="#C18845" fill-opacity=".25" stroke="#C18845"/>
+    <text x="173" y="76" font-size="11" text-anchor="middle" fill="currentColor">顾客 A</text>
+    <text x="104" y="51" text-anchor="end" font-size="10" fill="currentColor">理发师</text>
+    <text x="254" y="77" text-anchor="middle" font-size="10" fill="currentColor">1 把理发椅</text>
+    <rect x="17" y="121" width="220" height="82" rx="5" fill="#888888" fill-opacity=".05" stroke="#888888" stroke-opacity=".5"/>
+    <text x="127" y="138" font-size="11" text-anchor="middle" fill="currentColor">等候区（n = 3）</text>
+    <rect x="26" y="148" width="61" height="44" rx="5" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="56" y="174" font-size="11" text-anchor="middle" fill="currentColor">顾客 B</text>
+    <rect x="95" y="148" width="61" height="44" rx="5" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="125" y="174" font-size="11" text-anchor="middle" fill="currentColor">顾客 C</text>
+    <rect x="164" y="148" width="61" height="44" rx="5" fill="#888888" fill-opacity=".05" stroke="#888888"/>
+    <text x="194" y="174" font-size="11" text-anchor="middle" fill="currentColor">空椅</text>
+    <path d="M328 165 H246 m7 -4 l-7 4 l7 4" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <text x="286" y="153" font-size="10" text-anchor="middle" fill="currentColor">新顾客</text>
+  </svg>
+  <figcaption>理发椅不计入 n 把等候椅，所以店内最多可接纳 n+1 位尚未完成理发的顾客。</figcaption>
+</figure>
 
 ### 分析同步与互斥关系
 

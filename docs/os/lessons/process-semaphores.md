@@ -18,17 +18,34 @@ kind: knowledge
 
 对信号量有两种基本操作：
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 P(S)
-**Wait 操作**
-
+</strong>
+<strong>Wait 操作</strong>
+<hr>
 申请一个单位的资源。
+<small>
 进入临界区或等待某个同步条件。
-
+</small>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 V(S)
-**Signal 操作**
-
+</strong>
+<strong>Signal 操作</strong>
+<hr>
 释放一个单位的资源或发出同步信号。
+<small>
 退出临界区或通知其他进程继续执行。
+</small>
+</div>
+</div>
+</figure>
 
 P、V 操作与 Wait、Signal 操作分别等价，只是命名方式不同。
 
@@ -103,16 +120,7 @@ typedef struct {
 } semaphore;
 ```
 
-S.value
--3
-
-**S.L 阻塞队列**
-
-P2
-
-P3
-
-P4
+**S.value = −3**，队首到队尾依次为 **P2 → P3 → P4**。
 
 示例：当前没有空闲资源，3 个进程因申请该资源而阻塞。
 
@@ -156,7 +164,37 @@ void signal(semaphore &S) {
 3. 如果满足条件，从 S.L 中唤醒一个等待进程。
 4. 被唤醒的进程进入就绪态，等待调度。
 
-记录型信号量的两个原语流程，判断条件必须准确区分。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 242" role="img" aria-label="记录型信号量的两个原语流程，判断条件必须准确区分。">
+    <text x="84" y="15" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Wait（P）</text>
+    <rect x="22" y="25" width="124" height="35" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="84" y="47" text-anchor="middle" font-size="12" fill="currentColor">S.value --</text>
+    <path d="M84 60 V80 m-4 -5 l4 5 l4 -5" stroke="#8191A3" fill="none"/>
+    <path d="M84 80 L162 116 L84 152 L6 116 Z" fill="#C18845" fill-opacity=".10" stroke="#C18845"/>
+    <text x="84" y="120" text-anchor="middle" font-size="11" fill="currentColor">S.value &lt; 0 ?</text>
+    <path d="M44 134 V187 m-4 -5 l4 5 l4 -5 M124 134 V187 m-4 -5 l4 5 l4 -5" stroke="#8191A3" fill="none"/>
+    <text x="33" y="167" font-size="10" fill="currentColor">是</text>
+    <text x="133" y="167" font-size="10" fill="currentColor">否</text>
+    <rect x="5" y="187" width="77" height="40" rx="4" fill="#C18845" fill-opacity=".12" stroke="#C18845"/>
+    <text x="43.5" y="211" text-anchor="middle" font-size="10.5" fill="currentColor">阻塞进程</text>
+    <rect x="85" y="187" width="77" height="40" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888"/>
+    <text x="123.5" y="211" text-anchor="middle" font-size="10.5" fill="currentColor">继续执行</text>
+    <text x="255" y="15" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Signal（V）</text>
+    <rect x="193" y="25" width="124" height="35" rx="4" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="255" y="47" text-anchor="middle" font-size="12" fill="currentColor">S.value ++</text>
+    <path d="M255 60 V80 m-4 -5 l4 5 l4 -5" stroke="#8191A3" fill="none"/>
+    <path d="M255 80 L333 116 L255 152 L177 116 Z" fill="#C18845" fill-opacity=".10" stroke="#C18845"/>
+    <text x="255" y="120" text-anchor="middle" font-size="11" fill="currentColor">S.value ≤ 0 ?</text>
+    <path d="M215 134 V187 m-4 -5 l4 5 l4 -5 M295 134 V187 m-4 -5 l4 5 l4 -5" stroke="#8191A3" fill="none"/>
+    <text x="204" y="167" font-size="10" fill="currentColor">是</text>
+    <text x="304" y="167" font-size="10" fill="currentColor">否</text>
+    <rect x="176" y="187" width="77" height="40" rx="4" fill="#C18845" fill-opacity=".12" stroke="#C18845"/>
+    <text x="214.5" y="211" text-anchor="middle" font-size="10.5" fill="currentColor">唤醒一个进程</text>
+    <rect x="256" y="187" width="77" height="40" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888"/>
+    <text x="294.5" y="211" text-anchor="middle" font-size="10.5" fill="currentColor">直接返回</text>
+  </svg>
+  <figcaption>记录型信号量的两个原语流程，判断条件必须准确区分。</figcaption>
+</figure>
 
 **必记：P 操作是先减后判断小于 0；V 操作是先加后判断小于等于 0。**
 
@@ -179,16 +217,6 @@ $$
 对应课件第 104 页。
 
 记录型信号量的数值可以为正数、零或者负数。
-
-当前 S.value
-
-空闲资源数
-
-阻塞进程数
-
-可供分配的资源
-
-独立的数值含义演示，不限定信号量的初始资源总数。
 
 | S.value | 空闲资源数 | 阻塞进程数 |
 |---:|---:|---:|
@@ -220,6 +248,23 @@ $$
 | -3 | 1 | 3 |
 
 上述表格假设所有进程正确配对执行 P、V 操作，且只在持有资源时释放资源。持有访问权不等于此刻一定正在 CPU 上执行。
+
+## 记录型信号量交互模拟 { #pv-demo }
+
+把初值设为 1，让 P1、P2、P3 依次执行 P，再由 P1、P2、P3 依次执行 V。观察 S.value 为 0 时，最后一个等待进程仍会被唤醒。
+
+<div class="lesson-lab" data-semaphore>
+  <div class="lesson-controls" hidden>
+    <label for="pv-capacity">信号量初值</label>
+    <select id="pv-capacity"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    <button type="button" data-reset>重置</button>
+  </div>
+  <p role="status">S.value：<output data-value>2</output> · 空闲资源数：<output data-free>2</output> · FIFO 阻塞队列：<output data-message>空</output></p>
+  <div class="lesson-processes" data-processes></div>
+  <ul data-log aria-label="最近的 P/V 操作"></ul>
+</div>
+
+V 唤醒的队首进程取得资源的访问权，进入就绪态，并等待 CPU 调度。它可以从阻塞前的 P 操作继续执行。
 
 ## 本校往年信号量计算题
 
@@ -419,7 +464,25 @@ $$
 X\rightarrow Y
 $$
 
-同步信号量 S 初值为 0：A 完成 X 后发出信号，B 收到信号后执行 Y。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 142" role="img" aria-label="同步信号量 S 初值为 0：A 完成 X 后发出信号，B 收到信号后执行 Y。">
+    <rect x="9" y="7" width="140" height="126" rx="6" fill="#4D85D4" fill-opacity=".06" stroke="#4D85D4"/>
+    <rect x="181" y="7" width="140" height="126" rx="6" fill="#29966D" fill-opacity=".06" stroke="#29966D"/>
+    <text x="79" y="24" text-anchor="middle" font-size="12" fill="currentColor">进程 A</text>
+    <text x="251" y="24" text-anchor="middle" font-size="12" fill="currentColor">进程 B</text>
+    <rect x="20" y="36" width="118" height="30" rx="4" fill="#888888" fill-opacity=".13"/>
+    <text x="79" y="55" font-size="12" text-anchor="middle" fill="currentColor">执行 X</text>
+    <rect x="20" y="86" width="118" height="30" rx="4" fill="#888888" fill-opacity=".13"/>
+    <text x="79" y="105" font-size="12" text-anchor="middle" fill="currentColor">V(S)</text>
+    <rect x="192" y="36" width="118" height="30" rx="4" fill="#888888" fill-opacity=".13"/>
+    <text x="251" y="55" font-size="12" text-anchor="middle" fill="currentColor">P(S)</text>
+    <rect x="192" y="86" width="118" height="30" rx="4" fill="#888888" fill-opacity=".13"/>
+    <text x="251" y="105" font-size="12" text-anchor="middle" fill="currentColor">执行 Y</text>
+    <path d="M79 66 V86 m-4 -6 l4 6 l4 -6 M251 66 V86 m-4 -6 l4 6 l4 -6" stroke="currentColor" opacity=".6" fill="none"/>
+    <path d="M138 101 L192 51 m-8 2 l8 -2 l-3 8" stroke="#4D85D4" stroke-dasharray="4 3" stroke-width="1.6" fill="none"/>
+  </svg>
+  <figcaption>同步信号量 S 初值为 0：A 完成 X 后发出信号，B 收到信号后执行 Y。</figcaption>
+</figure>
 
 代码：
 
@@ -554,7 +617,35 @@ PI、PE、PO 三个进程共享缓冲区 B。
 
 PI 负责产生随机整数并存入 B；PE 负责打印偶数；PO 负责打印奇数。要求每个数必须且只打印一次，不得漏打或重复打印。
 
-生产者需要根据数据类型，通知正确的消费者读取缓冲区。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 169" role="img" aria-label="生产者需要根据数据类型，通知正确的消费者读取缓冲区。">
+    <defs>
+      <marker id="process-semaphores-5da7-oddEvenArrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <rect x="3" y="61" width="80" height="46" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="43.0" y="79" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">PI</text>
+    <text x="43.0" y="95" text-anchor="middle" font-size="10" fill="currentColor">产生数据</text>
+    <rect x="118" y="61" width="88" height="46" rx="5" fill="#C18845" fill-opacity=".14" stroke="#C18845"/>
+    <text x="162.0" y="79" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">缓冲区 B</text>
+    <text x="162.0" y="95" text-anchor="middle" font-size="10" fill="currentColor">容量为1</text>
+    <rect x="251" y="8" width="86" height="46" rx="5" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="294.0" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">PE</text>
+    <text x="294.0" y="42" text-anchor="middle" font-size="10" fill="currentColor">打印偶数</text>
+    <rect x="251" y="115" width="86" height="46" rx="5" fill="#9270C2" fill-opacity=".14" stroke="#9270C2"/>
+    <text x="294.0" y="133" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">PO</text>
+    <text x="294.0" y="149" text-anchor="middle" font-size="10" fill="currentColor">打印奇数</text>
+    <g stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-semaphores-5da7-oddEvenArrow)" fill="none">
+      <path d="M83 84 H118"/>
+      <path d="M206 84 L251 31"/>
+      <path d="M206 84 L251 138"/>
+    </g>
+    <text x="222" y="46" font-size="11" fill="#29966D">偶数</text>
+    <text x="222" y="134" font-size="11" fill="#9270C2">奇数</text>
+  </svg>
+  <figcaption>生产者需要根据数据类型，通知正确的消费者读取缓冲区。</figcaption>
+</figure>
 
 ### 分析信号量
 

@@ -53,21 +53,62 @@ for (int i = 0; i < 1000; i++) {
 
 ### 页表结构（原作业第6题）
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 页号
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 页框号
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 存取控制
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 状态位P
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 访问字段A
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 修改位M
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 外存地址
-
+</span>
+</div>
+</div>
+</div>
+<small>
 蓝色部分为请求分页相对于基本分页增加的主要信息。
+</small>
+</figure>
 
 | 字段 | 作用 |
 |---|---|
@@ -89,21 +130,49 @@ PPT 第345页还展示了 x86 页表结构，其有效位、访问位、修改�
 
 访问合法页面时，如果发现该页面尚未装入内存，就会产生缺页中断。
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
 CPU访问某个页面
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 检查页面状态位 P
-
-**P = 1**
+</div>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<strong>P = 1</strong>
+<div class="lesson-flow-node">
 正常地址转换
-
-**P = 0**
+</div>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<strong>P = 0</strong>
+<div class="lesson-flow-node">
 产生缺页中断
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<div class="lesson-flow-node">
 申请页框，必要时置换
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<div class="lesson-flow-node">
 调入页面，更新页表
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<div class="lesson-flow-node">
 重新执行原指令
+</div>
+</div>
+</div>
+</div>
+</figure>
 
 缺页中断有两个重要特点：
 

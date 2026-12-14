@@ -20,7 +20,37 @@ $$
 \text{进程实体}=\text{程序段}+\text{数据段}+\text{PCB}
 $$
 
-根据课件第77页简化重绘，操作系统通过PCB管理各个进程。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 245" role="img" aria-label="根据课件第77页简化重绘，操作系统通过PCB管理各个进程。">
+    <text x="170" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">内存中的进程与 PCB</text>
+    <rect x="5" y="27" width="330" height="110" rx="5" fill="#4D85D4" fill-opacity=".06" stroke="#4D85D4" stroke-opacity=".5"/>
+    <text x="15" y="42" font-size="10" fill="currentColor">用户空间</text>
+    <rect x="15" y="54" width="98" height="71" rx="4" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="64" y="72" text-anchor="middle" font-size="12" fill="currentColor">进程 1</text>
+    <text x="64" y="93" text-anchor="middle" font-size="11" fill="currentColor">程序段</text>
+    <text x="64" y="111" text-anchor="middle" font-size="11" fill="currentColor">数据段</text>
+    <path d="M64 125 V181" stroke="#7790AC" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="121" y="54" width="98" height="71" rx="4" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="170" y="72" text-anchor="middle" font-size="12" fill="currentColor">进程 2</text>
+    <text x="170" y="93" text-anchor="middle" font-size="11" fill="currentColor">程序段</text>
+    <text x="170" y="111" text-anchor="middle" font-size="11" fill="currentColor">数据段</text>
+    <path d="M170 125 V181" stroke="#7790AC" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="227" y="54" width="98" height="71" rx="4" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="276" y="72" text-anchor="middle" font-size="12" fill="currentColor">进程 3</text>
+    <text x="276" y="93" text-anchor="middle" font-size="11" fill="currentColor">程序段</text>
+    <text x="276" y="111" text-anchor="middle" font-size="11" fill="currentColor">数据段</text>
+    <path d="M276 125 V181" stroke="#7790AC" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="5" y="153" width="330" height="87" rx="5" fill="#9270C2" fill-opacity=".08" stroke="#9270C2" stroke-opacity=".6"/>
+    <text x="15" y="169" font-size="10" fill="currentColor">操作系统内核空间</text>
+    <rect x="15" y="181" width="98" height="43" rx="4" fill="#9270C2" fill-opacity=".22" stroke="#9270C2"/>
+    <text x="64" y="207" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">PCB 1</text>
+    <rect x="121" y="181" width="98" height="43" rx="4" fill="#9270C2" fill-opacity=".22" stroke="#9270C2"/>
+    <text x="170" y="207" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">PCB 2</text>
+    <rect x="227" y="181" width="98" height="43" rx="4" fill="#9270C2" fill-opacity=".22" stroke="#9270C2"/>
+    <text x="276" y="207" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">PCB 3</text>
+  </svg>
+  <figcaption>根据课件第77页简化重绘，操作系统通过PCB管理各个进程。</figcaption>
+</figure>
 
 PCB 有三个必须记住的结论：
 
@@ -119,9 +149,21 @@ Process Control Block
 
 假设 CPU 正在执行进程 A，时间片用完后切换到进程 B。
 
-进程上下文切换演示
-
-步骤 /5
+<div class="lesson-lab" data-lesson-steps aria-label="进程上下文切换演示">
+  <p><strong>进程上下文切换演示</strong></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p>A 正在运行。CPU 的 PC = 0x1040，R1 = 15。</p></div>
+  <div class="lesson-step" data-step><p>A 用完时间片。内核把 PC = 0x1040、R1 = 15 保存到与 A 的 PCB 关联的现场记录。</p></div>
+  <div class="lesson-step" data-step><p>A 回到就绪队列，调度器选择 B。</p></div>
+  <div class="lesson-step" data-step><p>内核加载 B 保存的现场。CPU 的 PC 变为 0x2080，R1 变为 32。</p></div>
+  <div class="lesson-step" data-step><p>B 从保存的 PC 继续运行。之后 A 被再次选中时，也可以从自己保存的位置继续。</p></div>
+</div>
 
 寄存器数值为自编示例。实际系统的现场可能保存在内核栈等与PCB关联的结构中。
 
@@ -167,41 +209,11 @@ Process Control Block
 
 将所有 PCB 集中存放在一张线性表中，操作系统记录该表的首地址。
 
-PCB 表首址
+PCB 表首址指向 PCB[0]。该示例线性表中的状态按下标连续排列。
 
-PCB[0]
-
-PCB[0]
-
-执行
-
-PCB[1]
-
-就绪
-
-PCB[2]
-
-空闲
-
-PCB[3]
-
-阻塞
-
-PCB[4]
-
-就绪
-
-PCB[5]
-
-空闲
-
-PCB[6]
-
-阻塞
-
-PCB[7]
-
-空闲
+| 下标 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 状态 | 执行 | 就绪 | 空闲 | 阻塞 | 就绪 | 空闲 | 阻塞 | 空闲 |
 
 不同状态的PCB混合存放，需要逐项检查才能找出所有就绪进程。
 
@@ -226,40 +238,12 @@ $$
 
 链接方式在 PCB 中增加链接指针，将处于相同状态或等待同类事件的进程组织成不同队列，并设置相应的队列头指针。
 
-执行指针
-
-PCB5
-next:
-
-就绪队列
-
-PCB1
-next:
-
-PCB4
-next:
-
-PCB8
-next:
-
-阻塞队列
-
-PCB2
-next:
-
-PCB3
-next:
-
-空闲队列
-
-PCB6
-next:
-
-PCB7
-next:
-
-PCB9
-next:
+| 入口或队头 | 指针与后继 PCB |
+| --- | --- |
+| 执行指针 | PCB5 |
+| 就绪队列 | PCB1 → PCB4 → PCB8 → 空 |
+| 阻塞队列 | PCB2 → PCB3 → 空 |
+| 空闲队列 | PCB6 → PCB7 → PCB9 → 空 |
 
 根据课件第80页的链接队列结构简化绘制，队列编号仅用于说明组织方式。
 
@@ -281,7 +265,55 @@ next:
 
 与链接方式不同，它不依赖每个 PCB 中的 next 指针将同状态进程串起来，而是通过独立索引表定位 PCB。
 
-依据课件第81页的索引组织思想重绘，索引表项记录相应PCB的位置。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 270" role="img" aria-label="依据课件第81页的索引组织思想重绘，索引表项记录相应PCB的位置。">
+    <defs>
+      <marker id="process-pcb-0-idxArrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <text x="77" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">索引表</text>
+    <text x="275" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">PCB 表</text>
+    <rect x="222" y="29" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="46" font-size="11" text-anchor="middle" fill="currentColor">PCB 1</text>
+    <rect x="222" y="57" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="74" font-size="11" text-anchor="middle" fill="currentColor">PCB 2</text>
+    <rect x="222" y="85" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="102" font-size="11" text-anchor="middle" fill="currentColor">PCB 3</text>
+    <rect x="222" y="113" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="130" font-size="11" text-anchor="middle" fill="currentColor">PCB 4</text>
+    <rect x="222" y="141" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="158" font-size="11" text-anchor="middle" fill="currentColor">PCB 5</text>
+    <rect x="222" y="169" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="186" font-size="11" text-anchor="middle" fill="currentColor">PCB 6</text>
+    <rect x="222" y="197" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="214" font-size="11" text-anchor="middle" fill="currentColor">PCB 7</text>
+    <rect x="222" y="225" width="108" height="26" rx="3" fill="#888888" fill-opacity=".09" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="242" font-size="11" text-anchor="middle" fill="currentColor">PCB 8</text>
+    <text x="10" y="38" font-size="11" fill="currentColor">就绪索引表</text>
+    <rect x="10" y="46" width="105" height="24" rx="3" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="62" y="62" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+    <line x1="115" y1="58" x2="220" y2="42" stroke="#4D85D4" stroke-width="1.3" marker-end="url(#process-pcb-0-idxArrow)" opacity=".7"/>
+    <rect x="10" y="71" width="105" height="24" rx="3" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="62" y="87" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+    <line x1="115" y1="83" x2="220" y2="126" stroke="#4D85D4" stroke-width="1.3" marker-end="url(#process-pcb-0-idxArrow)" opacity=".7"/>
+    <rect x="10" y="96" width="105" height="24" rx="3" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="62" y="112" text-anchor="middle" font-size="11" fill="currentColor">8</text>
+    <line x1="115" y1="108" x2="220" y2="238" stroke="#4D85D4" stroke-width="1.3" marker-end="url(#process-pcb-0-idxArrow)" opacity=".7"/>
+    <text x="10" y="146" font-size="11" fill="currentColor">阻塞索引表 1</text>
+    <rect x="10" y="154" width="105" height="24" rx="3" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="62" y="170" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+    <line x1="115" y1="166" x2="220" y2="70" stroke="#C18845" stroke-width="1.3" marker-end="url(#process-pcb-0-idxArrow)" opacity=".7"/>
+    <rect x="10" y="179" width="105" height="24" rx="3" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="62" y="195" text-anchor="middle" font-size="11" fill="currentColor">6</text>
+    <line x1="115" y1="191" x2="220" y2="182" stroke="#C18845" stroke-width="1.3" marker-end="url(#process-pcb-0-idxArrow)" opacity=".7"/>
+    <text x="10" y="225" font-size="11" fill="currentColor">阻塞索引表 2</text>
+    <rect x="10" y="233" width="105" height="24" rx="3" fill="#9270C2" fill-opacity=".15" stroke="#9270C2"/>
+    <text x="62" y="249" font-size="11" text-anchor="middle" fill="currentColor">7</text>
+    <line x1="115" y1="245" x2="220" y2="210" stroke="#9270C2" stroke-width="1.3" marker-end="url(#process-pcb-0-idxArrow)" opacity=".7"/>
+  </svg>
+  <figcaption>依据课件第81页的索引组织思想重绘，索引表项记录相应PCB的位置。</figcaption>
+</figure>
 
 例如，就绪索引表中存放编号 1、4、8，操作系统便可以根据这些编号直接找到相应的 PCB。
 

@@ -16,22 +16,57 @@ kind: knowledge
 
 因此，操作系统采用分层设计，将不同层次的工作分离。
 
-**用户层软件**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node lesson-flow-focus">
+<strong>用户层软件</strong>
+<small>
 产生I/O请求、格式化I/O、SPOOLing
-
-**设备独立性软件**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span class="lesson-layout-arrow" aria-hidden="true">↑</span>
+</div>
+<div class="lesson-flow-node lesson-flow-focus">
+<strong>设备独立性软件</strong>
+<small>
 映射、保护、分块、缓冲、分配
-
-**设备驱动程序**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span class="lesson-layout-arrow" aria-hidden="true">↑</span>
+</div>
+<div class="lesson-flow-node lesson-flow-focus">
+<strong>设备驱动程序</strong>
+<small>
 设置设备寄存器、检查设备状态
-
-**中断处理程序**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span class="lesson-layout-arrow" aria-hidden="true">↑</span>
+</div>
+<div class="lesson-flow-node lesson-flow-focus">
+<strong>中断处理程序</strong>
+<small>
 响应并处理设备中断
-
-**硬件**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<span class="lesson-layout-arrow" aria-hidden="true">↑</span>
+</div>
+<div class="lesson-flow-node">
+<strong>硬件</strong>
+<small>
 执行实际I/O操作
-
+</small>
+</div>
+<small>
 PPT第372页层次结构重绘：I/O请求向下传递，处理结果向上传递。
+</small>
+</figure>
 
 以一个应用程序读取磁盘文件为例：
 
@@ -51,7 +86,32 @@ PPT第372页层次结构重绘：I/O请求向下传递，处理结果向上传�
 
 ### 硬件结构
 
-PPT第373页总线式硬件结构简化图。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 220" role="img" aria-label="PPT第373页总线式硬件结构简化图。">
+    <rect x="15" y="10" width="90" height="38" rx="4" fill="#6489B6" fill-opacity=".14" stroke="#6489B6"/>
+    <text x="60" y="34" font-size="12" text-anchor="middle" fill="currentColor">CPU</text>
+    <rect x="125" y="10" width="90" height="38" rx="4" fill="#6489B6" fill-opacity=".14" stroke="#6489B6"/>
+    <text x="170" y="34" font-size="12" text-anchor="middle" fill="currentColor">主存</text>
+    <rect x="235" y="10" width="90" height="38" rx="4" fill="#6489B6" fill-opacity=".14" stroke="#6489B6"/>
+    <text x="280" y="34" font-size="12" text-anchor="middle" fill="currentColor">设备控制器</text>
+    <path d="M10 76 H330" stroke="#4D85D4" stroke-width="2.5"/>
+    <rect x="125" y="66" width="90" height="20" rx="3" fill="#4D85D4"/>
+    <text x="170" y="80" font-size="11" text-anchor="middle" fill="white">数据总线</text>
+    <path d="M10 105 H330" stroke="#29966D" stroke-width="2.5"/>
+    <rect x="125" y="95" width="90" height="20" rx="3" fill="#29966D"/>
+    <text x="170" y="109" font-size="11" text-anchor="middle" fill="white">地址总线</text>
+    <path d="M10 134 H330" stroke="#C18845" stroke-width="2.5"/>
+    <rect x="125" y="124" width="90" height="20" rx="3" fill="#C18845"/>
+    <text x="170" y="138" font-size="11" text-anchor="middle" fill="white">控制总线</text>
+    <path d="M60 48 V134" stroke="#8191A3" stroke-width="1.2" fill="none"/>
+    <path d="M170 48 V134" stroke="#8191A3" stroke-width="1.2" fill="none"/>
+    <path d="M280 48 V134" stroke="#8191A3" stroke-width="1.2" fill="none"/>
+    <path d="M280 134 V163" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="235" y="163" width="90" height="38" rx="4" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="280" y="187" font-size="12" text-anchor="middle" fill="currentColor">I/O设备</text>
+  </svg>
+  <figcaption>PPT第373页总线式硬件结构简化图。</figcaption>
+</figure>
 
 CPU、内存、I/O设备之间通过总线交换信息。
 
@@ -84,7 +144,24 @@ CPU不需要自己按照波特率逐位产生串行信号，只需把数据写�
 
 设备控制器通常具有以下几类寄存器：
 
-设备控制器寄存器的辅助理解示意。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 160" role="img" aria-label="设备控制器寄存器的辅助理解示意。">
+    <rect x="8" y="51" width="65" height="50" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="40" y="81" font-size="14" text-anchor="middle" fill="currentColor">CPU</text>
+    <rect x="100" y="8" width="139" height="144" rx="4" stroke="#8191A3" fill="#888888" fill-opacity=".04"/>
+    <text x="169" y="25" font-size="12" text-anchor="middle" fill="currentColor">设备控制器</text>
+    <rect x="111" y="35" width="117" height="29" rx="3" fill="#6489B6" fill-opacity=".16" stroke="#6489B6"/>
+    <text x="170" y="53" font-size="11" text-anchor="middle" fill="currentColor">控制寄存器</text>
+    <rect x="111" y="72" width="117" height="29" rx="3" fill="#6489B6" fill-opacity=".16" stroke="#6489B6"/>
+    <text x="170" y="90" font-size="11" text-anchor="middle" fill="currentColor">状态寄存器</text>
+    <rect x="111" y="109" width="117" height="29" rx="3" fill="#6489B6" fill-opacity=".16" stroke="#6489B6"/>
+    <text x="170" y="127" font-size="11" text-anchor="middle" fill="currentColor">数据寄存器</text>
+    <path d="M73 65 H100 m-6 -4 l6 4 l-6 4 M100 85 H73 m6 -4 l-6 4 l6 4 M239 76 H263" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="263" y="51" width="69" height="50" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="297" y="81" font-size="12" text-anchor="middle" fill="currentColor">设备</text>
+  </svg>
+  <figcaption>设备控制器寄存器的辅助理解示意。</figcaption>
+</figure>
 
 控制寄存器用于接收CPU命令，状态寄存器用于报告设备是否忙碌、是否出错，数据寄存器用于交换数据。
 
@@ -100,19 +177,14 @@ CPU通过相应的I/O端口访问这些寄存器。
 
 I/O通道本质上是一个专门负责输入输出的处理器，拥有自己的简单指令系统，能够执行由CPU安排的通道程序。
 
-CPU：安排I/O任务
-
-I/O通道：执行通道程序
-
-控制器1
-
-设备
-设备
-
-控制器2
-
-设备
-设备
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-node">CPU · 安排 I/O 任务</div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-node lesson-flow-focus"><strong>I/O 通道</strong><small>执行通道程序</small></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>两条控制支路</div>
+<div class="lesson-flow-row"><div class="lesson-flow-node"><strong>控制器 1</strong><small>设备 1、设备 2</small></div><div class="lesson-flow-node"><strong>控制器 2</strong><small>设备 3、设备 4</small></div></div>
+<figcaption>CPU 将 I/O 工作交给通道。不同控制器再指挥各自连接的设备。</figcaption>
+</figure>
 
 理解这三个层次：
 
@@ -347,9 +419,10 @@ M
 
 所以 T 和 C 可以并行。
 
-单缓冲的稳定运行周期
-
-图中从上一块数据已复制到工作区的时刻开始计时。
+| 从上一块复制结束开始 | 设备或内存 | CPU |
+| --- | --- | --- |
+| 输入、处理重叠 | 设备把下一块写入缓冲区，耗时 T | 处理工作区中的上一块，耗时 C |
+| 两项都完成后 | 把下一块复制到工作区，耗时 M | 下一块就绪后，开始新一轮 |
 
 因此，T 和 C 取较大值，再加上数据复制时间 M：
 
@@ -419,7 +492,32 @@ PPT第387页中，缓冲区具有三种状态：
 - Nextg：指向下一个可供进程提取数据的满缓冲区。
 - current：指向进程当前正在使用的缓冲区。
 
-依据PPT第387页的状态与指针机制绘制的独立示例。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 252" role="img" aria-label="依据PPT第387页的状态与指针机制绘制的独立示例。">
+    <circle cx="170" cy="126" r="82" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="146" y="27" width="48" height="34" rx="4" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="170" y="49" font-size="13" text-anchor="middle" fill="currentColor">1:R</text>
+    <rect x="217" y="68" width="48" height="34" rx="4" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="241" y="90" font-size="13" text-anchor="middle" fill="currentColor">2:R</text>
+    <rect x="217" y="150" width="48" height="34" rx="4" fill="#C18845" fill-opacity=".18" stroke="#C18845"/>
+    <text x="241" y="172" font-size="13" text-anchor="middle" fill="currentColor">3:C</text>
+    <rect x="146" y="191" width="48" height="34" rx="4" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="170" y="213" font-size="13" text-anchor="middle" fill="currentColor">4:G</text>
+    <rect x="75" y="150" width="48" height="34" rx="4" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="99" y="172" font-size="13" text-anchor="middle" fill="currentColor">5:G</text>
+    <rect x="75" y="68" width="48" height="34" rx="4" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="99" y="90" font-size="13" text-anchor="middle" fill="currentColor">6:G</text>
+    <text x="170" y="11" font-size="11" text-anchor="middle" fill="currentColor">Nextg</text>
+    <path d="M170 14 V25" stroke="#4D85D4" stroke-width="1.5"/>
+    <text x="170" y="248" font-size="11" text-anchor="middle" fill="currentColor">Nexti</text>
+    <path d="M170 237 V225" stroke="#29966D" stroke-width="1.5"/>
+    <text x="268" y="154" font-size="10" fill="currentColor">current</text>
+    <path d="M290 157 L266 167" stroke="#C18845" stroke-width="1.5"/>
+    <text x="170" y="123" font-size="12" text-anchor="middle" fill="currentColor">循环缓冲</text>
+    <text x="170" y="139" font-size="10" text-anchor="middle" fill="currentColor">循环使用</text>
+  </svg>
+  <figcaption>依据PPT第387页的状态与指针机制绘制的独立示例。</figcaption>
+</figure>
 
 设备不断向空缓冲区输入数据，输入完成后将其变为满缓冲区。用户进程从满缓冲区中读取数据，用完后再将其变为空缓冲区。
 

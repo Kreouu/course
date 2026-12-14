@@ -16,7 +16,58 @@ kind: knowledge
 
 根据调度对象和调度目的，可以分为三个层次。
 
-依据课件第178、188页重绘，省略交互型作业入口及进程完成出口。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 270" role="img" aria-label="依据课件第178、188页重绘，省略交互型作业入口及进程完成出口。">
+    <defs>
+      <marker id="schedule-basics-b32-schedArrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8492A4"/>
+      </marker>
+    </defs>
+    <rect x="3" y="26" width="91" height="210" rx="6" fill="#888888" fill-opacity=".05" stroke="#888888" stroke-opacity=".5"/>
+    <rect x="142" y="26" width="195" height="210" rx="6" fill="#4D85D4" fill-opacity=".04" stroke="#4D85D4" stroke-opacity=".5"/>
+    <text x="48" y="17" font-size="12" text-anchor="middle" fill="currentColor">外存</text>
+    <text x="239" y="17" font-size="12" text-anchor="middle" fill="currentColor">内存及 CPU</text>
+    <rect x="10" y="48" width="77" height="43" rx="4" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="48.5" y="65" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">后备队列</text>
+    <text x="48.5" y="80" font-size="10" text-anchor="middle" fill="currentColor">作业</text>
+    <rect x="149" y="48" width="101" height="43" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="199.5" y="65" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">就绪队列</text>
+    <text x="199.5" y="80" font-size="10" text-anchor="middle" fill="currentColor">就绪进程</text>
+    <rect x="274" y="48" width="55" height="43" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="301.5" y="65" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">CPU</text>
+    <text x="301.5" y="80" font-size="10" text-anchor="middle" fill="currentColor">执行</text>
+    <rect x="149" y="173" width="101" height="43" rx="4" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="199.5" y="190" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">阻塞队列</text>
+    <text x="199.5" y="205" font-size="10" text-anchor="middle" fill="currentColor">阻塞进程</text>
+    <rect x="10" y="113" width="77" height="43" rx="4" fill="#9270C2" fill-opacity=".15" stroke="#9270C2"/>
+    <text x="48.5" y="130" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">就绪挂起</text>
+    <text x="48.5" y="145" font-size="10" text-anchor="middle" fill="currentColor">进程</text>
+    <rect x="10" y="173" width="77" height="43" rx="4" fill="#9270C2" fill-opacity=".15" stroke="#9270C2"/>
+    <text x="48.5" y="190" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">阻塞挂起</text>
+    <text x="48.5" y="205" font-size="10" text-anchor="middle" fill="currentColor">进程</text>
+    <g stroke="#8492A4" stroke-width="1.5" fill="none" marker-end="url(#schedule-basics-b32-schedArrow)">
+      <path d="M87 70 H149"/>
+      <path d="M250 70 H274"/>
+      <path d="M301 48 V37 H200 V48"/>
+      <path d="M301 91 V194 H250"/>
+      <path d="M199 173 V91"/>
+      <path d="M87 126 H127 V82 H149"/>
+      <path d="M149 88 H135 V146 H87"/>
+      <path d="M87 184 H149"/>
+      <path d="M149 205 H87"/>
+      <path d="M48 173 V156"/>
+    </g>
+    <text x="118" y="61" font-size="10" text-anchor="middle" fill="#4D85D4">高级</text>
+    <text x="263" y="61" font-size="9" text-anchor="middle" fill="#29966D">低级</text>
+    <text x="116" y="118" font-size="10" text-anchor="middle" fill="#9270C2">中级</text>
+    <text x="118" y="169" font-size="10" text-anchor="middle" fill="#9270C2">中级</text>
+    <text x="212" y="155" font-size="10" fill="currentColor">事件发生</text>
+    <text x="306" y="130" font-size="10" fill="currentColor">等待</text>
+    <text x="245" y="34" font-size="10" text-anchor="middle" fill="currentColor">时间片完</text>
+    <text x="170" y="258" font-size="10" text-anchor="middle" fill="currentColor">三级调度队列模型（简化）</text>
+  </svg>
+  <figcaption>依据课件第178、188页重绘，省略交互型作业入口及进程完成出口。</figcaption>
+</figure>
 
 三个层次实际上分别回答三个问题：
 
@@ -153,7 +204,29 @@ $$
 
 假设有一个作业：
 
-周转时间为10，累计CPU执行时间为4，首次获得CPU的时刻为3。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 100" role="img" aria-label="周转时间为10，累计CPU执行时间为4，首次获得CPU的时刻为3。">
+    <rect x="20" y="27" width="30" height="32" rx="2" fill="#888888" fill-opacity=".85"/>
+    <text x="35" y="47" font-size="10" fill="white" text-anchor="middle">后备</text>
+    <rect x="50" y="27" width="60" height="32" rx="2" fill="#C18845" fill-opacity=".85"/>
+    <text x="80" y="47" font-size="10" fill="white" text-anchor="middle">就绪</text>
+    <rect x="110" y="27" width="60" height="32" rx="2" fill="#4D85D4" fill-opacity=".85"/>
+    <text x="140" y="47" font-size="10" fill="white" text-anchor="middle">执行</text>
+    <rect x="170" y="27" width="90" height="32" rx="2" fill="#9270C2" fill-opacity=".85"/>
+    <text x="215" y="47" font-size="10" fill="white" text-anchor="middle">I/O</text>
+    <rect x="260" y="27" width="60" height="32" rx="2" fill="#4D85D4" fill-opacity=".85"/>
+    <text x="290" y="47" font-size="10" fill="white" text-anchor="middle">执行</text>
+    <text x="20" y="75" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+    <text x="50" y="75" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <text x="110" y="75" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <text x="170" y="75" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <text x="260" y="75" font-size="11" text-anchor="middle" fill="currentColor">8</text>
+    <text x="320" y="75" font-size="11" text-anchor="middle" fill="currentColor">10</text>
+    <text x="20" y="16" font-size="10" fill="currentColor">提交</text>
+    <text x="320" y="16" font-size="10" text-anchor="end" fill="currentColor">完成</text>
+  </svg>
+  <figcaption>周转时间为10，累计CPU执行时间为4，首次获得CPU的时刻为3。</figcaption>
+</figure>
 
 周转时间为 $10-0=10$。若题目将累计CPU执行时间4作为要求服务时间，则带权周转时间为 $10/4=2.5$。
 

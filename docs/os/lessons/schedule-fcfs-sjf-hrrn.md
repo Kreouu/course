@@ -16,18 +16,32 @@ First Come First Served，对应 PPT 第192～193页。
 
 既可以用于高级调度，也可以用于低级调度。
 
+<figure class="lesson-visual lesson-layout">
+<small>
 就绪队列
-
+</small>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
 进程 D
-
+</div>
+<div class="lesson-flow-node">
 进程 C
-
+</div>
+<div class="lesson-flow-node">
 进程 B
-
-**CPU**
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
+<strong>CPU</strong>
+<small>
 进程 A
-
+</small>
+</div>
+</div>
+<small>
 执行顺序：A → B → C → D
+</small>
+</figure>
 
 特点：
 
@@ -122,13 +136,21 @@ $$
 
 不能直接按照服务时间排序，需要在每一次调度时重新检查就绪队列。
 
-SPF 调度推演
-
-步骤 /5
-
-当前时刻 t =
-
-选择进程 ，执行至时刻 。
+<div class="lesson-lab" data-lesson-steps aria-label="SPF 调度推演">
+  <p><strong>SPF 调度推演</strong></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>时刻 0</strong>。已到达且未完成的进程及服务时间：A（4）。选 A 执行至时刻 4。</p></div>
+  <div class="lesson-step" data-step><p><strong>时刻 4</strong>。已到达且未完成的进程及服务时间：B（3）、C（5）、D（2）、E（4）。选 D 执行至时刻 6。</p></div>
+  <div class="lesson-step" data-step><p><strong>时刻 6</strong>。已到达且未完成的进程及服务时间：B（3）、C（5）、E（4）。选 B 执行至时刻 9。</p></div>
+  <div class="lesson-step" data-step><p><strong>时刻 9</strong>。已到达且未完成的进程及服务时间：C（5）、E（4）。选 E 执行至时刻 13。</p></div>
+  <div class="lesson-step" data-step><p><strong>时刻 13</strong>。已到达且未完成的进程及服务时间：C（5）。选 C 执行至时刻 18。</p></div>
+</div>
 
 最关键的是时刻0，虽然 D 的服务时间最短，但只有 A 已经到达，因此必须先执行 A。
 
@@ -177,12 +199,13 @@ $$
 
 等待时间越长，响应比越高；在等待时间相同的情况下，服务时间越短，响应比越高（等待时间为0时响应比均为1）。
 
-响应比计算器
-等待时间****
-
-要求服务时间****
-
-当前响应比
+<div class="lesson-lab" data-calculator="ratio">
+  <div class="lesson-inputs" hidden>
+    <label>等待时间<input type="number" value="3" min="0" step="0.01" required></label>
+    <label>服务时间<input type="number" value="3" min="0.01" step="0.01" required></label>
+  </div>
+  <p><output aria-live="polite">响应比 R = (3 + 3) ÷ 3 = 2.00。</output></p>
+</div>
 
 注意区分响应比与带权周转时间：响应比是在调度前根据当前等待时间计算的，带权周转时间是在作业完成后计算的。
 
@@ -205,13 +228,20 @@ $$
 
 因此选择 B，而不是服务时间最短的 D。
 
-HRRN 调度推演
-
-步骤 /4
-
-**当前时刻 t = **
-
-选择响应比最高的 ，执行至时刻 。
+<div class="lesson-lab" data-lesson-steps aria-label="HRRN 调度推演">
+  <p><strong>HRRN 调度推演</strong></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>时刻 4</strong>。重新计算就绪进程的响应比：B（2.00）、C（1.40）、D（1.50）、E（1.00）。选 B 执行至时刻 7。</p></div>
+  <div class="lesson-step" data-step><p><strong>时刻 7</strong>。重新计算就绪进程的响应比：C（2.00）、D（3.00）、E（1.75）。选 D 执行至时刻 9。</p></div>
+  <div class="lesson-step" data-step><p><strong>时刻 9</strong>。重新计算就绪进程的响应比：C（2.40）、E（2.25）。选 C 执行至时刻 14。</p></div>
+  <div class="lesson-step" data-step><p><strong>时刻 14</strong>。重新计算就绪进程的响应比：E（3.50）。选 E 执行至时刻 18。</p></div>
+</div>
 
 最终执行顺序：A → B → D → C → E。
 
@@ -233,29 +263,11 @@ $$
 
 ## 三种算法的比较
 
-同一组进程的调度结果
-
-平均周转时间（越短越好）
-
-FCFS
-
-9
-
-SPF
-
-8
-
-HRRN
-
-8.4
-
-平均带权周转时间（越小越好）
-
-FCFS
-
-SPF
-
-HRRN
+| 算法 | 平均周转时间 | 平均带权周转时间 |
+| --- | --- | --- |
+| FCFS | 9 | 2.80 |
+| SPF | 8 | 2.12 |
+| HRRN | 8.4 | 2.38 |
 
 仅比较本例中的结果，并不代表 SPF 在所有到达条件下都能获得全局最优结果。
 

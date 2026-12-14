@@ -50,7 +50,33 @@ int fd = open("test.txt", O_RDONLY);
 
 而打开文件涉及文件系统及设备资源，需要通过系统调用请求操作系统提供服务。
 
-根据课件第51页重绘。应用程序通过受控入口请求内核服务。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 236" role="img" aria-label="根据课件第51页重绘。应用程序通过受控入口请求内核服务。">
+    <text x="82" y="14" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">用户程序</text>
+    <text x="259" y="14" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">OS 内核</text>
+    <rect x="5" y="25" width="154" height="196" rx="5" fill="#4D85D4" fill-opacity=".07" stroke="#4D85D4"/>
+    <rect x="189" y="25" width="146" height="196" rx="5" fill="#29966D" fill-opacity=".07" stroke="#29966D"/>
+    <line x1="174" x2="174" y1="20" y2="225" stroke="currentColor" opacity=".4" stroke-dasharray="5 4"/>
+    <rect x="16" y="44" width="132" height="26" rx="3" fill="#4D85D4" fill-opacity=".17"/>
+    <text x="82" y="61" text-anchor="middle" font-size="11" fill="currentColor">MOV AX,BX</text>
+    <rect x="16" y="79" width="132" height="26" rx="3" fill="#4D85D4" fill-opacity=".17"/>
+    <text x="82" y="96" text-anchor="middle" font-size="11" fill="currentColor">普通运算</text>
+    <rect x="16" y="117" width="132" height="26" rx="3" fill="#4D85D4" fill-opacity=".17"/>
+    <text x="82" y="134" text-anchor="middle" font-size="11" fill="currentColor">open(file)</text>
+    <rect x="16" y="193" width="132" height="26" rx="3" fill="#4D85D4" fill-opacity=".17"/>
+    <text x="82" y="210" text-anchor="middle" font-size="11" fill="currentColor">继续执行</text>
+    <path d="M82 70 v9 m-3 -4 l3 4 l3 -4" stroke="currentColor" fill="none" opacity=".5"/>
+    <path d="M82 105 v9 m-3 -4 l3 4 l3 -4" stroke="currentColor" fill="none" opacity=".5"/>
+    <rect x="200" y="113" width="124" height="61" rx="4" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="262" y="136" text-anchor="middle" font-size="11" fill="currentColor">内核服务程序</text>
+    <text x="262" y="153" text-anchor="middle" font-size="11" fill="currentColor">处理 open 请求</text>
+    <path d="M148 130 H200 m-6 -4 l6 4 l-6 4" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <path d="M200 163 L148 205 m4 -8 l-4 8 l9 -1" stroke="#29966D" stroke-width="2" fill="none"/>
+    <text x="82" y="157" text-anchor="middle" font-size="10" fill="currentColor">陷入内核</text>
+    <text x="262" y="192" text-anchor="middle" font-size="10" fill="currentColor">返回结果</text>
+  </svg>
+  <figcaption>根据课件第51页重绘。应用程序通过受控入口请求内核服务。</figcaption>
+</figure>
 
 课件第 51 页使用 `call open(file)` 示意调用操作系统服务的过程，第 52 页进一步引出陷入（Trap）。
 
@@ -90,7 +116,23 @@ Non-privileged Instruction，指普通应用程序也能够执行的指令。
 
 例如数据传送、加减运算、逻辑运算、普通跳转和函数调用。
 
-依据课件第54页的指令权限分类整理。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 145" role="img" aria-label="依据课件第54页的指令权限分类整理。">
+    <rect x="5" y="8" width="320" height="126" rx="10" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="165" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">完整指令集</text>
+    <rect x="15" y="36" width="121" height="87" rx="5" fill="#C07855" fill-opacity=".14" stroke="#C07855"/>
+    <rect x="146" y="36" width="169" height="87" rx="5" fill="#7296CC" fill-opacity=".17" stroke="#7296CC"/>
+    <text x="75" y="55" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">特权指令</text>
+    <text x="75" y="78" font-size="11" text-anchor="middle" fill="currentColor">开关中断</text>
+    <text x="75" y="96" font-size="11" text-anchor="middle" fill="currentColor">控制设备</text>
+    <text x="75" y="114" font-size="11" text-anchor="middle" fill="currentColor">修改页表基址</text>
+    <text x="230" y="55" font-size="12" text-anchor="middle" fill="currentColor" font-weight="bold">非特权指令</text>
+    <text x="230" y="78" font-size="11" text-anchor="middle" fill="currentColor">普通数据传送</text>
+    <text x="230" y="96" font-size="11" text-anchor="middle" fill="currentColor">算术逻辑运算</text>
+    <text x="230" y="114" font-size="11" text-anchor="middle" fill="currentColor">普通跳转与调用</text>
+  </svg>
+  <figcaption>依据课件第54页的指令权限分类整理。</figcaption>
+</figure>
 
 | 指令或操作 | 权限类别 |
 |---|---|
@@ -116,19 +158,56 @@ Non-privileged Instruction，指普通应用程序也能够执行的指令。
 
 ### 两种处理机状态
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 系统态
+</strong>
+<small>
 Kernel Mode
+</small>
+<span>
 权限较高
-
+</span>
+<hr>
+<div class="lesson-layout-row">
+<span>
 特权指令
+</span>
+</div>
+<div class="lesson-layout-row">
+<span>
 非特权指令
-
+</span>
+</div>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 用户态
+</strong>
+<small>
 User Mode
+</small>
+<span>
 权限较低
-
+</span>
+<hr>
+<div class="lesson-layout-row">
+<span>
 特权指令
+</span>
+</div>
+<div class="lesson-layout-row">
+<span>
 非特权指令
+</span>
+</div>
+</div>
+</div>
+</figure>
 
 课件中出现了多个不同名称，实际指的是同一类状态。
 
@@ -154,7 +233,21 @@ User Mode
 
 这是本节最重要的考试内容。
 
-课件第56页强调访管指令与异常，外部中断属于相关机制补充。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 203" role="img" aria-label="课件第56页强调访管指令与异常，外部中断属于相关机制补充。">
+    <rect x="5" y="10" width="330" height="43" rx="6" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="170" y="36" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">用户态（目态）</text>
+    <rect x="5" y="151" width="330" height="43" rx="6" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="170" y="177" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">内核态（管态）</text>
+    <path d="M37 53 V151 m-5 -8 l5 8 l5 -8" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <text x="48" y="76" font-size="11" fill="currentColor">系统调用（主动陷入）</text>
+    <text x="48" y="95" font-size="11" fill="currentColor">异常（如非法指令）</text>
+    <text x="48" y="114" font-size="11" fill="currentColor">外部硬件中断</text>
+    <path d="M303 151 V53 m-5 8 l5 -8 l5 8" stroke="#29966D" stroke-width="2" fill="none"/>
+    <text x="292" y="129" text-anchor="end" font-size="11" fill="currentColor">执行返回指令</text>
+  </svg>
+  <figcaption>课件第56页强调访管指令与异常，外部中断属于相关机制补充。</figcaption>
+</figure>
 
 ### 用户态 → 内核态
 
@@ -190,7 +283,26 @@ CPU 检测到权限不满足后，会产生异常并进入内核态，由操作�
 
 Intel x86 处理器提供四个特权级别，分别称为 Ring 0、Ring 1、Ring 2 和 Ring 3。
 
-根据课件第57页的环保护机制图重绘。环号越小，特权级越高。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 254" role="img" aria-label="根据课件第57页的环保护机制图重绘。环号越小，特权级越高。">
+    <circle cx="127" cy="127" r="120" fill="#DEE5ED" stroke="#6584A8"/>
+    <text x="127" y="22" font-size="12" font-weight="medium" text-anchor="middle" fill="#253957">Ring 3</text>
+    <circle cx="127" cy="127" r="92" fill="#B7C9E2" stroke="#6584A8"/>
+    <text x="127" y="49" font-size="12" font-weight="medium" text-anchor="middle" fill="#253957">Ring 2</text>
+    <circle cx="127" cy="127" r="64" fill="#8DAAD1" stroke="#6584A8"/>
+    <text x="127" y="77" font-size="12" font-weight="medium" text-anchor="middle" fill="#253957">Ring 1</text>
+    <circle cx="127" cy="127" r="35" fill="#557EBA" stroke="#6584A8"/>
+    <text x="127" y="127" font-size="12" font-weight="medium" text-anchor="middle" fill="white">Ring 0</text>
+    <text x="127" y="143" font-size="10" text-anchor="middle" fill="white">内核态</text>
+    <text x="127" y="239" font-size="11" text-anchor="middle" fill="#253957">用户态</text>
+    <path d="M162 127 H260 V55" stroke="currentColor" stroke-width="1.4" opacity=".5" fill="none"/>
+    <path d="M247 160 H310 V55" stroke="currentColor" stroke-width="1.4" opacity=".5" fill="none"/>
+    <text x="275" y="39" text-anchor="middle" font-size="11" fill="currentColor">最高权限</text>
+    <text x="295" y="181" text-anchor="middle" font-size="11" fill="currentColor">最低权限</text>
+    <path d="M310 174 V162" stroke="currentColor" opacity=".5"/>
+  </svg>
+  <figcaption>根据课件第57页的环保护机制图重绘。环号越小，特权级越高。</figcaption>
+</figure>
 
 课件给出的典型功能划分如下。
 

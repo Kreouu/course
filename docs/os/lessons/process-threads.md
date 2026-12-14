@@ -271,7 +271,40 @@ $$
 
 老师 PPT 展示了早期 Solaris 系统中用户级线程、轻型线程（LWP）、内核级线程与处理器之间的映射关系。
 
-依据课件第174页简化为一个多对多映射示例，并非固定线程绑定关系。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 224" role="img" aria-label="依据课件第174页简化为一个多对多映射示例，并非固定线程绑定关系。">
+    <rect x="28" y="7" width="56" height="28" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="56" y="25" font-size="11" text-anchor="middle" fill="currentColor">ULT 1</text>
+    <path d="M56 35 L105 68" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="104" y="7" width="56" height="28" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="132" y="25" font-size="11" text-anchor="middle" fill="currentColor">ULT 2</text>
+    <path d="M132 35 L105 68" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="180" y="7" width="56" height="28" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="208" y="25" font-size="11" text-anchor="middle" fill="currentColor">ULT 3</text>
+    <path d="M208 35 L235 68" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="256" y="7" width="56" height="28" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="284" y="25" font-size="11" text-anchor="middle" fill="currentColor">ULT 4</text>
+    <path d="M284 35 L235 68" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="67" y="68" width="76" height="30" rx="4" fill="#C18845" fill-opacity=".14" stroke="#C18845"/>
+    <text x="105" y="87" text-anchor="middle" font-size="11" fill="currentColor">LWP 1</text>
+    <path d="M105 98 V125" stroke="#8191A3"/>
+    <rect x="67" y="125" width="76" height="30" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="105" y="144" text-anchor="middle" font-size="11" fill="currentColor">KST 1</text>
+    <path d="M105 155 V186" stroke="#8191A3"/>
+    <rect x="67" y="186" width="76" height="30" rx="4" fill="#888888" fill-opacity=".09" stroke="#888888"/>
+    <text x="105" y="205" text-anchor="middle" font-size="11" fill="currentColor">CPU 1</text>
+    <rect x="197" y="68" width="76" height="30" rx="4" fill="#C18845" fill-opacity=".14" stroke="#C18845"/>
+    <text x="235" y="87" text-anchor="middle" font-size="11" fill="currentColor">LWP 2</text>
+    <path d="M235 98 V125" stroke="#8191A3"/>
+    <rect x="197" y="125" width="76" height="30" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="235" y="144" text-anchor="middle" font-size="11" fill="currentColor">KST 2</text>
+    <path d="M235 155 V186" stroke="#8191A3"/>
+    <rect x="197" y="186" width="76" height="30" rx="4" fill="#888888" fill-opacity=".09" stroke="#888888"/>
+    <text x="235" y="205" text-anchor="middle" font-size="11" fill="currentColor">CPU 2</text>
+    <path d="M0 112 H340 M0 173 H340" stroke="#888888" stroke-dasharray="4 3" opacity=".5"/>
+  </svg>
+  <figcaption>依据课件第174页简化为一个多对多映射示例，并非固定线程绑定关系。</figcaption>
+</figure>
 
 其基本思想是将多个用户级线程映射到若干内核可调度实体上，兼顾用户空间线程管理的灵活性与多处理器并行能力。
 

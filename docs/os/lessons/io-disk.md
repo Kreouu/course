@@ -116,16 +116,14 @@ $$
 
 也可以这样理解：b/N 表示需要读取一圈磁道的多少比例，而 1/r 是旋转一圈的时间。
 
-磁盘访问时间计算
-
-磁盘转速
-
-寻道时间** ms**
-
-读取磁道的比例**/128**
-
-总访问时间
-ms
+<div class="lesson-lab" data-calculator="disk">
+  <div class="lesson-inputs" hidden>
+    <label>转速（RPM）<select><option>5400</option><option selected>7200</option><option>10000</option></select></label>
+    <label>寻道时间（ms）<input type="number" value="9" min="0" step="0.01" required></label>
+    <label>读取扇区数（每圈 128）<input type="number" value="1" min="1" step="1" max="128" required></label>
+  </div>
+  <p><output aria-live="polite">平均旋转等待 4.17 ms，传输 0.065 ms，总访问时间 13.23 ms。</output></p>
+</div>
 
 PPT第403页假设每次只读一条磁道的1/128，得出的结论是：
 
@@ -201,14 +199,21 @@ CSCAN只在一个方向上处理请求。
 
 ### 四种算法的完整计算
 
-PPT原例：磁头移动过程
+<div class="lesson-lab" data-lesson-steps aria-label="PPT 原例：比较四种磁头移动路线">
+  <p><strong>PPT 原例：比较四种磁头移动路线</strong>。依次查看各算法的访问顺序和移动距离。</p>
 
-横轴为磁道号，纵向为访问先后顺序，并非实际时间。
-
-总移动距离
-磁道
-
-平均移动距离
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>FCFS</strong>。完全按照请求到达的顺序访问。</p><p>磁道顺序：100 → 55 → 58 → 39 → 18 → 90 → 160 → 150 → 38 → 184</p><p>总移动 <strong>498</strong> 个磁道，平均 55.33 个。</p></div>
+  <div class="lesson-step" data-step><p><strong>SSTF</strong>。每次选择距离当前磁头最近的磁道。</p><p>磁道顺序：100 → 90 → 58 → 55 → 39 → 38 → 18 → 150 → 160 → 184</p><p>总移动 <strong>248</strong> 个磁道，平均 27.56 个。</p></div>
+  <div class="lesson-step" data-step><p><strong>SCAN</strong>。先沿磁道号增加方向处理，再反向处理。</p><p>磁道顺序：100 → 150 → 160 → 184 → 90 → 58 → 55 → 39 → 38 → 18</p><p>总移动 <strong>250</strong> 个磁道，平均 27.78 个。</p></div>
+  <div class="lesson-step" data-step><p><strong>CSCAN</strong>。只沿增加方向提供服务，返回低磁道时不处理请求。</p><p>磁道顺序：100 → 150 → 160 → 184 → 18 → 38 → 39 → 55 → 58 → 90</p><p>总移动 <strong>322</strong> 个磁道，平均 35.78 个。</p></div>
+</div>
 
 计算公式非常简单：每次用目标磁道号减去当前磁道号，再取绝对值。
 
@@ -217,24 +222,6 @@ D=\sum_{i=1}^{n}|x_i-x_{i-1}|
 $$
 
 平均移动距离就是总移动距离除以请求数量。本例有9个请求，初始位置100不算请求。
-
-四种算法的总移动距离比较
-
-FCFS
-
-498
-
-SSTF
-
-248
-
-SCAN
-
-250
-
-CSCAN
-
-322
 
 注意，本例SSTF的移动距离最短，但不代表它在任何情况下都最优，也不代表它最公平。
 
@@ -260,17 +247,43 @@ CSCAN
 
 这就是磁盘高速缓存（Disk Cache）。
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
 进程请求访问磁盘块
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 检查主存中的磁盘高速缓存
-
-**命中**
+</div>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<strong>命中</strong>
+<div class="lesson-flow-node">
 直接从内存读取
+</div>
+<small>
 避免磁盘I/O
-
-**未命中**
+</small>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<strong>未命中</strong>
+<div class="lesson-flow-node">
 读取磁盘并缓存
+</div>
+<small>
 下次访问可直接命中
+</small>
+</div>
+</div>
+</div>
+</figure>
 
 这里同样利用了程序访问的局部性原理，与第四章请求分页的基本思想存在联系。
 

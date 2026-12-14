@@ -89,17 +89,14 @@ $$
 | 5 | 9 | X |
 | 6 | 3 | RW |
 
-逻辑地址（十六进制，可修改）
+<div class="lesson-lab" data-address-map="4 2 10 5 8 9 3">
+  <label hidden>逻辑地址（十六进制）
+    <input type="text" class="lesson-address" value="0x00005064" maxlength="10" spellcheck="false" autocomplete="off" autocapitalize="characters">
+  </label>
+  <p><output aria-live="polite">页号 5 → 页框号 9。页内偏移 0x064 保持不变，物理地址为 0x00009064。</output></p>
+</div>
 
-{hex(pg,5)}页号
-{hex(off,3)}页内偏移
-
-查页表：页号 页框号
-
-转换后的物理地址
-0x
-
-本演示仅进行地址转换，实际内存访问还需要检查访问权限。
+本演示按上表转换地址。实际访问还要按访问类型检查权限。
 
 对于4KB页面，十六进制地址的最后3位正好是页内偏移，因此可以直接拆分：
 
@@ -129,19 +126,16 @@ $$
 
 快表（Translation Lookaside Buffer）是 CPU 内部具有高速查找能力的联想存储器，用于缓存近期使用的页表项。
 
-CPU产生逻辑地址
-
-查询TLB
-
-命中
-直接得到页框号
-1次主存访问
-
-未命中
-查主存页表并更新TLB
-2次主存访问
-
-访问目标内存单元
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-node">CPU 产生逻辑地址</div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-node lesson-flow-focus"><strong>查询 TLB</strong></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-row"><div class="lesson-flow-node"><strong>命中</strong><small>直接取得页框号</small></div><div class="lesson-flow-node"><strong>未命中</strong><small>查主存页表并更新 TLB</small></div></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-row"><div class="lesson-flow-node">访问目标单元，主存访问共 1 次</div><div class="lesson-flow-node">访问目标单元，主存访问共 2 次</div></div>
+<figcaption>图中按串行查询、单级页表、目标页已在主存的课件模型计数。</figcaption>
+</figure>
 
 | 比较项 | 慢表（页表） | 快表（TLB） |
 |---|---|---|
@@ -241,12 +235,6 @@ $$
 | 页表 | 存在主存 |
 | 快表 | CPU内部，缓存页表项 |
 | 两级页表 | 对页表再分页、建立外层索引 |
-
-64.0%
-
-原课后作业
-
-第四章专项均分
 
 本节依据PPT第297～316页、原作业汇编第5页及往年题汇编第3、9、11、13、23页整理。课堂笔记未检索到独立的分页管理授课记录；TLB有效访问时间公式为补充考点，两级页表示意图为简化重绘。
 

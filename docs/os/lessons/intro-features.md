@@ -12,21 +12,60 @@ kind: knowledge
 
 对应课件第 32 页。
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 并发
+</strong>
+<small>
 Concurrency
+</small>
+<span>
 多个任务在同一时间段内运行
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 共享
+</strong>
+<small>
 Sharing
+</small>
+<span>
 多个任务共同使用系统资源
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 虚拟
+</strong>
+<small>
 Virtual
+</small>
+<span>
 物理资源转换为逻辑资源
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<strong>
 异步
+</strong>
+<small>
 Asynchronism
+</small>
+<span>
 进程以不可预知的速度推进
+</span>
+</div>
+</div>
+</figure>
 
 其中，**并发和共享是操作系统两个最基本的特征，二者互为存在条件。**
 
@@ -138,7 +177,44 @@ Asynchronism
 
 程序使用的地址通常并不是实际物理内存地址，而是逻辑地址（虚拟地址）。
 
-不同进程可以使用相同的逻辑地址，但映射到不同的物理内存区域。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 190" role="img" aria-label="不同进程可以使用相同的逻辑地址，但映射到不同的物理内存区域。">
+    <text x="61" y="13" font-size="11" text-anchor="middle" fill="currentColor">进程 A 逻辑空间</text>
+    <text x="61" y="109" font-size="11" text-anchor="middle" fill="currentColor">进程 B 逻辑空间</text>
+    <rect x="10" y="22" width="102" height="18" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="61" y="35" font-size="9" text-anchor="middle" fill="currentColor">0x0000</text>
+    <rect x="10" y="41" width="102" height="18" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="61" y="54" font-size="9" text-anchor="middle" fill="currentColor">0x1000</text>
+    <rect x="10" y="60" width="102" height="18" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="61" y="73" font-size="9" text-anchor="middle" fill="currentColor">0x2000</text>
+    <rect x="10" y="118" width="102" height="18" rx="2" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="61" y="131" font-size="9" text-anchor="middle" fill="currentColor">0x0000</text>
+    <rect x="10" y="137" width="102" height="18" rx="2" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="61" y="150" font-size="9" text-anchor="middle" fill="currentColor">0x1000</text>
+    <rect x="10" y="156" width="102" height="18" rx="2" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="61" y="169" font-size="9" text-anchor="middle" fill="currentColor">0x2000</text>
+    <rect x="139" y="67" width="55" height="51" rx="5" fill="#888888" fill-opacity=".15"/>
+    <text x="166" y="87" text-anchor="middle" font-size="10" fill="currentColor">地址</text>
+    <text x="166" y="102" text-anchor="middle" font-size="10" fill="currentColor">映射</text>
+    <path d="M112 30 L139 79 M112 126 L139 106 M194 79 L230 54 M194 106 L230 123" stroke="currentColor" stroke-width="1.3" opacity=".5" fill="none"/>
+    <text x="276" y="13" text-anchor="middle" font-size="11" fill="currentColor">物理内存</text>
+    <rect x="230" y="22" width="92" height="22" rx="2" fill="#888888" fill-opacity=".2" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="37" font-size="10" text-anchor="middle" fill="currentColor">OS</text>
+    <rect x="230" y="45" width="92" height="22" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="60" font-size="10" text-anchor="middle" fill="currentColor">A</text>
+    <rect x="230" y="68" width="92" height="22" rx="2" fill="#888888" fill-opacity=".2" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="83" font-size="10" text-anchor="middle" fill="currentColor">空闲</text>
+    <rect x="230" y="91" width="92" height="22" rx="2" fill="#29966D" fill-opacity=".2" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="106" font-size="10" text-anchor="middle" fill="currentColor">B</text>
+    <rect x="230" y="114" width="92" height="22" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="129" font-size="10" text-anchor="middle" fill="currentColor">A</text>
+    <rect x="230" y="137" width="92" height="22" rx="2" fill="#29966D" fill-opacity=".2" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="152" font-size="10" text-anchor="middle" fill="currentColor">B</text>
+    <rect x="230" y="160" width="92" height="22" rx="2" fill="#888888" fill-opacity=".2" stroke="#888888" stroke-opacity=".5"/>
+    <text x="276" y="175" font-size="10" text-anchor="middle" fill="currentColor">空闲</text>
+  </svg>
+  <figcaption>不同进程可以使用相同的逻辑地址，但映射到不同的物理内存区域。</figcaption>
+</figure>
 
 程序员不必关心变量实际存放在哪个物理内存单元，操作系统与硬件负责完成地址映射及访问保护。
 
@@ -200,48 +276,92 @@ $$
 
 从资源管理的角度来看，操作系统主要负责四类资源，同时为用户提供使用接口。
 
-**操作系统**
-
-**用户接口**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node lesson-flow-focus">
+<strong>操作系统</strong>
+</div>
+<div class="lesson-flow-node">
+<strong>用户接口</strong>
+<small>
 命令接口 · 图形接口 · 程序接口
-
-**处理机管理**
-
+</small>
+</div>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<div class="lesson-layout-row">
+<strong>处理机管理</strong>
+</div>
+<span>
 进程控制
-
+</span>
+<span>
 进程同步
-
+</span>
+<span>
 进程通信
-
+</span>
+<span>
 调度
-
-**存储器管理**
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<div class="lesson-layout-row">
+<strong>存储器管理</strong>
+</div>
+<span>
 内存分配
-
+</span>
+<span>
 内存保护
-
+</span>
+<span>
 地址映射
-
+</span>
+<span>
 内存扩充
-
-**文件管理**
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<div class="lesson-layout-row">
+<strong>文件管理</strong>
+</div>
+<span>
 文件存储空间管理
-
+</span>
+<span>
 目录管理
-
+</span>
+<span>
 文件读写管理和保护
-
-**设备管理**
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<div class="lesson-layout-row">
+<strong>设备管理</strong>
+</div>
+<span>
 缓冲管理
-
+</span>
+<span>
 设备分配
-
+</span>
+<span>
 设备处理
-
+</span>
+</div>
+</div>
+</div>
+<small>
 根据课件第37页的功能划分重新整理，也是后续各章的知识框架。
+</small>
+</figure>
 
 ### 处理机管理
 
@@ -317,7 +437,22 @@ $$
 
 使用结构化程序设计思想，根据功能将操作系统划分为若干模块，模块之间通过规定的接口直接调用。
 
-模块之间可以根据功能需求直接相互调用。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 160" role="img" aria-label="模块之间可以根据功能需求直接相互调用。">
+    <g stroke="currentColor" opacity=".45" stroke-width="1.4" fill="none">
+      <path d="M120 37 H210 M68 59 V101 M262 59 V101 M120 123 H210 M108 59 L222 101 M222 59 L108 101"/>
+    </g>
+    <rect x="16" y="15" width="104" height="44" rx="5" fill="#7296CC" fill-opacity=".18" stroke="#7296CC"/>
+    <text x="68" y="41" text-anchor="middle" font-size="12" fill="currentColor">进程管理</text>
+    <rect x="210" y="15" width="104" height="44" rx="5" fill="#7296CC" fill-opacity=".18" stroke="#7296CC"/>
+    <text x="262" y="41" text-anchor="middle" font-size="12" fill="currentColor">内存管理</text>
+    <rect x="16" y="101" width="104" height="44" rx="5" fill="#7296CC" fill-opacity=".18" stroke="#7296CC"/>
+    <text x="68" y="127" text-anchor="middle" font-size="12" fill="currentColor">文件管理</text>
+    <rect x="210" y="101" width="104" height="44" rx="5" fill="#7296CC" fill-opacity=".18" stroke="#7296CC"/>
+    <text x="262" y="127" text-anchor="middle" font-size="12" fill="currentColor">设备管理</text>
+  </svg>
+  <figcaption>模块之间可以根据功能需求直接相互调用。</figcaption>
+</figure>
 
 优点是提高系统设计的正确性、可理解性、可维护性和可移植性，加快系统开发过程。
 
@@ -334,7 +469,52 @@ $$
 - 同一层内的模块可以相互调用。
 - 不同层之间遵循单向调用原则，高层可以调用低层，低层不能反向调用高层。
 
-分层结构限制层间调用方向，降低模块耦合度。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 226" role="img" aria-label="分层结构限制层间调用方向，降低模块耦合度。">
+    <rect x="6" y="8" width="244" height="35" rx="4" fill="#7296CC" fill-opacity="0.08" stroke="#7296CC" stroke-opacity=".7"/>
+    <text x="21" y="30" font-size="11" fill="currentColor">第 3 层</text>
+    <rect x="80" y="16" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="101" y="29" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="133" y="16" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="154" y="29" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="186" y="16" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="207" y="29" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <path d="M127 43 v12 m-4 -6 l4 6 l4 -6" fill="none" stroke="#29966D" stroke-width="1.5"/>
+    <rect x="6" y="55" width="244" height="35" rx="4" fill="#7296CC" fill-opacity="0.15000000000000002" stroke="#7296CC" stroke-opacity=".7"/>
+    <text x="21" y="77" font-size="11" fill="currentColor">第 2 层</text>
+    <rect x="80" y="63" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="101" y="76" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="133" y="63" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="154" y="76" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="186" y="63" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="207" y="76" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <path d="M127 90 v12 m-4 -6 l4 6 l4 -6" fill="none" stroke="#29966D" stroke-width="1.5"/>
+    <rect x="6" y="102" width="244" height="35" rx="4" fill="#7296CC" fill-opacity="0.22000000000000003" stroke="#7296CC" stroke-opacity=".7"/>
+    <text x="21" y="124" font-size="11" fill="currentColor">第 1 层</text>
+    <rect x="80" y="110" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="101" y="123" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="133" y="110" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="154" y="123" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="186" y="110" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="207" y="123" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <path d="M127 137 v12 m-4 -6 l4 6 l4 -6" fill="none" stroke="#29966D" stroke-width="1.5"/>
+    <rect x="6" y="149" width="244" height="35" rx="4" fill="#7296CC" fill-opacity="0.29000000000000004" stroke="#7296CC" stroke-opacity=".7"/>
+    <text x="21" y="171" font-size="11" fill="currentColor">第 0 层</text>
+    <rect x="80" y="157" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="101" y="170" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="133" y="157" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="154" y="170" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="186" y="157" width="42" height="19" rx="3" fill="#7296CC" fill-opacity=".25" stroke="#7296CC"/>
+    <text x="207" y="170" font-size="9" text-anchor="middle" fill="currentColor">模块</text>
+    <rect x="6" y="196" width="244" height="25" rx="4" fill="#888888" fill-opacity=".2" stroke="#888888"/>
+    <text x="128" y="213" text-anchor="middle" font-size="12" fill="currentColor">硬件</text>
+    <path d="M269 12 V185 m-5 -8 l5 8 l5 -8" stroke="#29966D" fill="none" stroke-width="1.6"/>
+    <text x="281" y="95" font-size="10" fill="#29966D">允许</text>
+    <path d="M310 185 V12 m-5 8 l5 -8 l5 8" stroke="#C84646" fill="none" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="283" y="113" font-size="10" fill="#C84646">禁止</text>
+  </svg>
+  <figcaption>分层结构限制层间调用方向，降低模块耦合度。</figcaption>
+</figure>
 
 课件第 42 页给出了四个层次划分原则：
 
@@ -380,7 +560,41 @@ Kernel（内核）是操作系统中最接近硬件的核心部分，通常常�
 
 操作系统被划分为两个部分：微内核和一组提供各类服务的服务器进程。
 
-依据课件第45页的微内核结构图重新绘制。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 248" role="img" aria-label="依据课件第45页的微内核结构图重新绘制。">
+    <rect x="1" y="3" width="338" height="152" rx="5" fill="#888888" fill-opacity=".055"/>
+    <text x="10" y="17" font-size="10" fill="currentColor">用户态（独立地址空间）</text>
+    <rect x="6" y="27" width="105" height="32" rx="4" fill="#7296CC" fill-opacity=".19" stroke="#7296CC"/>
+    <text x="58.5" y="47" text-anchor="middle" font-size="11" fill="currentColor">用户进程 A</text>
+    <rect x="117" y="27" width="105" height="32" rx="4" fill="#7296CC" fill-opacity=".19" stroke="#7296CC"/>
+    <text x="169.5" y="47" text-anchor="middle" font-size="11" fill="currentColor">用户进程 B</text>
+    <rect x="228" y="27" width="105" height="32" rx="4" fill="#7296CC" fill-opacity=".19" stroke="#7296CC"/>
+    <text x="280.5" y="47" text-anchor="middle" font-size="11" fill="currentColor">用户进程 C</text>
+    <rect x="6" y="83" width="105" height="32" rx="4" fill="#29966D" fill-opacity=".12" stroke="#29966D"/>
+    <text x="58.5" y="103" text-anchor="middle" font-size="11" fill="currentColor">文件服务进程</text>
+    <rect x="117" y="83" width="105" height="32" rx="4" fill="#29966D" fill-opacity=".12" stroke="#29966D"/>
+    <text x="169.5" y="103" text-anchor="middle" font-size="11" fill="currentColor">打印服务进程</text>
+    <rect x="228" y="83" width="105" height="32" rx="4" fill="#29966D" fill-opacity=".12" stroke="#29966D"/>
+    <text x="280.5" y="103" text-anchor="middle" font-size="11" fill="currentColor">时钟服务进程</text>
+    <path d="M59 59 V70 H3 V194 H63" stroke="#4D85D4" stroke-width="1.6" fill="none"/>
+    <path d="M58 190 L64 194 L58 198" stroke="#4D85D4" fill="none"/>
+    <path d="M58.5 115 V176 m-4 -7 l4 7 l4 -7" stroke="#29966D" stroke-width="1.3" fill="none"/>
+    <path d="M68.5 176 V115 m-4 7 l4 -7 l4 7" stroke="#29966D" stroke-width="1.3" fill="none"/>
+    <path d="M169.5 115 V176 m-4 -7 l4 7 l4 -7" stroke="#29966D" stroke-width="1.3" fill="none"/>
+    <path d="M179.5 176 V115 m-4 7 l4 -7 l4 7" stroke="#29966D" stroke-width="1.3" fill="none"/>
+    <path d="M280.5 115 V176 m-4 -7 l4 7 l4 -7" stroke="#29966D" stroke-width="1.3" fill="none"/>
+    <path d="M290.5 176 V115 m-4 7 l4 -7 l4 7" stroke="#29966D" stroke-width="1.3" fill="none"/>
+    <text x="170" y="140" text-anchor="middle" font-size="10" fill="currentColor">进程间通信 IPC</text>
+    <line x1="0" y1="155" x2="340" y2="155" stroke="currentColor" stroke-dasharray="5 4" opacity=".5"/>
+    <text x="10" y="168" font-size="10" fill="currentColor">内核态</text>
+    <rect x="6" y="177" width="328" height="36" rx="4" fill="#7296CC" fill-opacity=".28" stroke="#7296CC"/>
+    <text x="170" y="191" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">OS 微内核</text>
+    <text x="170" y="204" text-anchor="middle" font-size="10" fill="currentColor">通信机制 · 基本调度 · 基础硬件管理</text>
+    <rect x="6" y="222" width="328" height="24" rx="3" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="170" y="238" text-anchor="middle" font-size="11" fill="currentColor">硬件</text>
+  </svg>
+  <figcaption>依据课件第45页的微内核结构图重新绘制。</figcaption>
+</figure>
 
 微内核运行在核心态，开机后常驻内存，不会因为内存紧张而被换出。
 
@@ -396,9 +610,21 @@ Kernel（内核）是操作系统中最接近硬件的核心部分，通常常�
 
 假设用户进程需要读取文件。
 
-微内核中的文件服务请求
-
-步骤 /5
+<div class="lesson-lab" data-lesson-steps aria-label="微内核中的文件服务请求">
+  <p><strong>微内核中的文件服务请求</strong></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p>用户进程准备读文件的请求，并通过系统接口发出消息。</p></div>
+  <div class="lesson-step" data-step><p>微内核验证并转交消息，调度文件服务进程处理请求。</p></div>
+  <div class="lesson-step" data-step><p>文件服务进程在用户态执行文件操作，必要时通过微内核访问其他服务。</p></div>
+  <div class="lesson-step" data-step><p>文件服务进程把数据或结果以消息交回微内核。</p></div>
+  <div class="lesson-step" data-step><p>微内核把结果交给请求进程，进程继续执行。</p></div>
+</div>
 
 在传统内核结构中，内核中的不同功能模块通常可以直接通过函数调用协作。
 

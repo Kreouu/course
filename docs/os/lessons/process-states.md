@@ -16,7 +16,36 @@ kind: knowledge
 
 例如，在磁盘中只有一个 `A.exe` 文件，但可以同时启动它的多个运行实例。
 
-根据课件第69、72页重绘。同一个程序可以对应多个进程。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 238" role="img" aria-label="根据课件第69、72页重绘。同一个程序可以对应多个进程。">
+    <text x="57" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">磁盘</text>
+    <text x="250" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">内存中的进程</text>
+    <rect x="7" y="27" width="101" height="195" rx="5" fill="#888888" fill-opacity=".08" stroke="#888888" stroke-opacity=".5"/>
+    <rect x="165" y="27" width="168" height="195" rx="5" fill="#888888" fill-opacity=".05" stroke="#888888" stroke-opacity=".5"/>
+    <rect x="17" y="53" width="81" height="36" rx="4" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="57" y="75" font-size="12" text-anchor="middle" fill="currentColor">A.exe</text>
+    <rect x="17" y="167" width="81" height="36" rx="4" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="57" y="189" font-size="12" text-anchor="middle" fill="currentColor">B.exe</text>
+    <path d="M98 71 L176 51" stroke="#4D85D4" stroke-width="1.4" opacity=".65"/>
+    <rect x="176" y="33" width="146" height="36" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="249" y="47" font-size="11" text-anchor="middle" fill="currentColor">进程 1（A）</text>
+    <text x="249" y="61" font-size="9" text-anchor="middle" fill="currentColor">PID: 1001</text>
+    <path d="M98 71 L176 95" stroke="#4D85D4" stroke-width="1.4" opacity=".65"/>
+    <rect x="176" y="77" width="146" height="36" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="249" y="91" font-size="11" text-anchor="middle" fill="currentColor">进程 2（A）</text>
+    <text x="249" y="105" font-size="9" text-anchor="middle" fill="currentColor">PID: 1002</text>
+    <path d="M98 71 L176 139" stroke="#4D85D4" stroke-width="1.4" opacity=".65"/>
+    <rect x="176" y="121" width="146" height="36" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="249" y="135" font-size="11" text-anchor="middle" fill="currentColor">进程 3（A）</text>
+    <text x="249" y="149" font-size="9" text-anchor="middle" fill="currentColor">PID: 1003</text>
+    <path d="M98 185 L176 183" stroke="#29966D" stroke-width="1.4" opacity=".65"/>
+    <rect x="176" y="165" width="146" height="36" rx="4" fill="#29966D" fill-opacity=".16" stroke="#29966D"/>
+    <text x="249" y="179" font-size="11" text-anchor="middle" fill="currentColor">进程 4（B）</text>
+    <text x="249" y="193" font-size="9" text-anchor="middle" fill="currentColor">PID: 1004</text>
+    <rect x="176" y="211" width="146" height="11" fill="#888888" fill-opacity=".25"/>
+  </svg>
+  <figcaption>根据课件第69、72页重绘。同一个程序可以对应多个进程。</figcaption>
+</figure>
 
 虽然进程 1、2、3 来自同一个程序，但它们可能具有不同的运行进度、变量值、CPU 寄存器状态和资源占用情况。
 
@@ -63,7 +92,31 @@ $$
 \boxed{\text{进程实体}=\text{程序段}+\text{数据段}+\text{PCB}}
 $$
 
-进程实体的逻辑组成及典型存储位置，依据课堂讲解整理。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 248" role="img" aria-label="进程实体的逻辑组成及典型存储位置，依据课堂讲解整理。">
+    <text x="90" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">进程实体</text>
+    <text x="256" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">存储位置</text>
+    <rect x="8" y="28" width="163" height="60" rx="5" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="89" y="52" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">程序段</text>
+    <text x="89" y="71" font-size="10" text-anchor="middle" fill="currentColor">存放程序指令</text>
+    <rect x="8" y="100" width="163" height="60" rx="5" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="89" y="124" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">数据段</text>
+    <text x="89" y="143" font-size="10" text-anchor="middle" fill="currentColor">存放运行所需数据</text>
+    <rect x="8" y="172" width="163" height="60" rx="5" fill="#9270C2" fill-opacity=".15" stroke="#9270C2"/>
+    <text x="89" y="196" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">PCB</text>
+    <text x="89" y="215" font-size="10" text-anchor="middle" fill="currentColor">存放进程管理信息</text>
+    <rect x="201" y="28" width="133" height="132" rx="5" fill="#4D85D4" fill-opacity=".07" stroke="#4D85D4" stroke-opacity=".6"/>
+    <text x="267" y="84" font-size="12" text-anchor="middle" fill="currentColor">用户空间</text>
+    <text x="267" y="102" font-size="10" text-anchor="middle" fill="currentColor">进程自身的内存</text>
+    <rect x="201" y="172" width="133" height="60" rx="5" fill="#9270C2" fill-opacity=".15" stroke="#9270C2"/>
+    <text x="267" y="195" font-size="12" text-anchor="middle" fill="currentColor">内核空间</text>
+    <text x="267" y="213" font-size="10" text-anchor="middle" fill="currentColor">操作系统管理</text>
+    <path d="M171 58 H201 m-5 -4 l5 4 l-5 4" stroke="currentColor" stroke-width="1.3" opacity=".55" fill="none"/>
+    <path d="M171 130 H201 m-5 -4 l5 4 l-5 4" stroke="currentColor" stroke-width="1.3" opacity=".55" fill="none"/>
+    <path d="M171 202 H201 m-5 -4 l5 4 l-5 4" stroke="currentColor" stroke-width="1.3" opacity=".55" fill="none"/>
+  </svg>
+  <figcaption>进程实体的逻辑组成及典型存储位置，依据课堂讲解整理。</figcaption>
+</figure>
 
 | 组成部分 | 作用 |
 |---|---|
@@ -171,7 +224,32 @@ PCB（Process Control Block）是操作系统管理进程的数据结构。
 
 下面这张图需要能够在考试中独立画出。
 
-依据课件第75页重绘。三种状态之间存在四条基本转换路径。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 238" role="img" aria-label="依据课件第75页重绘。三种状态之间存在四条基本转换路径。">
+    <defs>
+      <marker id="process-states-0-stateArrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <rect x="115" y="14" width="110" height="45" rx="22" fill="#29966D" fill-opacity=".17" stroke="#29966D" stroke-width="1.5"/>
+    <text x="170" y="41" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">执行态</text>
+    <rect x="9" y="175" width="110" height="45" rx="22" fill="#4D85D4" fill-opacity=".17" stroke="#4D85D4" stroke-width="1.5"/>
+    <text x="64" y="202" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">就绪态</text>
+    <rect x="221" y="175" width="110" height="45" rx="22" fill="#C18845" fill-opacity=".17" stroke="#C18845" stroke-width="1.5"/>
+    <text x="276" y="202" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">阻塞态</text>
+    <g stroke="#8191A3" stroke-width="1.6" fill="none" marker-end="url(#process-states-0-stateArrow)">
+      <path d="M51 175 L138 56"/>
+      <path d="M157 59 L84 175"/>
+      <path d="M202 56 L269 175"/>
+      <path d="M221 198 H119"/>
+    </g>
+    <text x="20" y="109" font-size="11" fill="currentColor">进程调度</text>
+    <text x="116" y="126" font-size="11" fill="currentColor">时间片到</text>
+    <text x="255" y="108" font-size="11" fill="currentColor">等待事件</text>
+    <text x="170" y="189" font-size="11" text-anchor="middle" fill="currentColor">事件发生</text>
+  </svg>
+  <figcaption>依据课件第75页重绘。三种状态之间存在四条基本转换路径。</figcaption>
+</figure>
 
 | 状态转换 | 典型原因 |
 |---|---|
@@ -194,6 +272,22 @@ PCB（Process Control Block）是操作系统管理进程的数据结构。
 ### 跟着一次输入走三状态
 
 先在就绪队列等待，调度后开始执行 `scanf`。若输入还没到，进程因等待输入进入阻塞。输入到达后进入就绪队列，下一次得到 CPU 才继续计算和打印。若输入早已可读，该次操作可能直接完成。
+
+<div class="lesson-lab" data-process-states>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node" data-node="ready">就绪态</div>
+    <div class="lesson-flow-node" data-node="running">运行态</div>
+    <div class="lesson-flow-node" data-node="blocked">阻塞态</div>
+  </div>
+  <p data-message role="status"></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-from="ready" data-to="running" data-reason="调度器分配 CPU，进程开始运行。">调度运行</button>
+    <button type="button" data-from="running" data-to="ready" data-reason="时间片结束，进程回到就绪队列。">时间片到</button>
+    <button type="button" data-from="running" data-to="blocked" data-reason="进程需要等待输入，主动让出 CPU。">等待 I/O</button>
+    <button type="button" data-from="blocked" data-to="ready" data-reason="I/O 完成，先进入就绪队列，等待下一次调度。">I/O 完成</button>
+    <button type="button" data-reset>重置</button>
+  </div>
+</div>
 
 ### 新建态与终止态（补充）
 
@@ -263,7 +357,48 @@ PCB（Process Control Block）是操作系统管理进程的数据结构。
 
 ### 挂起状态转换图
 
-按课件第76页原图重绘，保留其挂起、激活、释放等标记。普通的执行→就绪转换仍适用。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 350 288" role="img" aria-label="按课件第76页原图重绘，保留其挂起、激活、释放等标记。普通的执行→就绪转换仍适用。">
+    <defs>
+      <marker id="process-states-41ac-suspArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <rect x="125" y="6" width="100" height="36" rx="8" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="175.0" y="29" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">执行</text>
+    <rect x="8" y="102" width="106" height="36" rx="8" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="61.0" y="125" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">活动就绪</text>
+    <rect x="236" y="102" width="106" height="36" rx="8" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="289.0" y="125" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">静止就绪</text>
+    <rect x="8" y="237" width="106" height="36" rx="8" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="61.0" y="260" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">活动阻塞</text>
+    <rect x="236" y="237" width="106" height="36" rx="8" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="289.0" y="260" font-size="12" font-weight="medium" text-anchor="middle" fill="currentColor">静止阻塞</text>
+    <g stroke="#8191A3" stroke-width="1.5" fill="none" marker-end="url(#process-states-41ac-suspArr)">
+      <path d="M85 102 L147 42"/>
+      <path d="M204 42 L267 102"/>
+      <path d="M125 24 H2 V255 H8"/>
+      <path d="M114 114 H236"/>
+      <path d="M236 130 H114"/>
+      <path d="M61 237 V138"/>
+      <path d="M289 237 V138"/>
+      <path d="M114 249 H236"/>
+      <path d="M236 265 H114"/>
+    </g>
+    <g font-size="10.5" fill="currentColor" text-anchor="middle">
+      <text x="110" y="65">调度</text>
+      <text x="244" y="66">挂起</text>
+      <text x="31" y="191">释放</text>
+      <text x="318" y="191">释放</text>
+      <text x="175" y="108">挂起</text>
+      <text x="175" y="145">激活</text>
+      <text x="175" y="243">挂起</text>
+      <text x="175" y="280">激活</text>
+      <text x="54" y="19">请求I/O</text>
+    </g>
+  </svg>
+  <figcaption>按课件第76页原图重绘，保留其挂起、激活、释放等标记。普通的执行→就绪转换仍适用。</figcaption>
+</figure>
 
 新增的重点转换关系如下：
 
@@ -305,7 +440,41 @@ Windows 以线程为处理机调度的基本单位。
 | Waiting | 等待事件 |
 | Terminated | 已终止 |
 
-Windows 主要线程状态转换简化图，不包含全部内核中间状态。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 220" role="img" aria-label="Windows 主要线程状态转换简化图，不包含全部内核中间状态。">
+    <defs>
+      <marker id="process-states-1-winArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <rect x="4" y="8" width="100" height="30" rx="5" fill="#7296CC" fill-opacity=".15" stroke="#7296CC"/>
+    <text x="54" y="27" font-size="11" text-anchor="middle" fill="currentColor">Initialized</text>
+    <rect x="120" y="8" width="100" height="30" rx="5" fill="#7296CC" fill-opacity=".15" stroke="#7296CC"/>
+    <text x="170" y="27" font-size="11" text-anchor="middle" fill="currentColor">Ready</text>
+    <rect x="236" y="8" width="100" height="30" rx="5" fill="#7296CC" fill-opacity=".15" stroke="#7296CC"/>
+    <text x="286" y="27" font-size="11" text-anchor="middle" fill="currentColor">Standby</text>
+    <rect x="236" y="107" width="100" height="30" rx="5" fill="#7296CC" fill-opacity=".15" stroke="#7296CC"/>
+    <text x="286" y="126" font-size="11" text-anchor="middle" fill="currentColor">Running</text>
+    <rect x="120" y="107" width="100" height="30" rx="5" fill="#7296CC" fill-opacity=".15" stroke="#7296CC"/>
+    <text x="170" y="126" font-size="11" text-anchor="middle" fill="currentColor">Waiting</text>
+    <rect x="236" y="181" width="100" height="30" rx="5" fill="#7296CC" fill-opacity=".15" stroke="#7296CC"/>
+    <text x="286" y="200" font-size="11" text-anchor="middle" fill="currentColor">Terminated</text>
+    <g stroke="#8191A3" stroke-width="1.4" fill="none" marker-end="url(#process-states-1-winArr)">
+      <path d="M104 23 H120"/>
+      <path d="M220 23 H236"/>
+      <path d="M286 38 V107"/>
+      <path d="M236 122 H220"/>
+      <path d="M170 107 V38"/>
+      <path d="M251 107 V65 H190 V38"/>
+      <path d="M286 137 V181"/>
+    </g>
+    <text x="300" y="76" font-size="10" fill="currentColor">运行</text>
+    <text x="201" y="59" font-size="10" fill="currentColor">抢占</text>
+    <text x="162" y="75" font-size="10" text-anchor="end" fill="currentColor">唤醒</text>
+    <text x="299" y="163" font-size="10" fill="currentColor">结束</text>
+  </svg>
+  <figcaption>Windows 主要线程状态转换简化图，不包含全部内核中间状态。</figcaption>
+</figure>
 
 Standby 状态可以理解为就绪与执行之间的一个中间状态。
 
@@ -325,7 +494,27 @@ Linux 使用 `task_struct` 数据结构描述可调度任务。
 
 **Linux 的 TASK_RUNNING 同时包含教材中的就绪态和执行态。**
 
-Linux 主要运行与睡眠状态的关系。停止、跟踪和退出状态未在本图展开。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 183" role="img" aria-label="Linux 主要运行与睡眠状态的关系。停止、跟踪和退出状态未在本图展开。">
+    <rect x="7" y="6" width="326" height="96" rx="6" fill="#29966D" fill-opacity=".08" stroke="#29966D"/>
+    <text x="170" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">TASK_RUNNING</text>
+    <rect x="20" y="39" width="125" height="37" rx="5" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <rect x="195" y="39" width="125" height="37" rx="5" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="82" y="62" text-anchor="middle" font-size="12" fill="currentColor">教材就绪态</text>
+    <text x="257" y="62" text-anchor="middle" font-size="12" fill="currentColor">教材执行态</text>
+    <path d="M145 50 H195 m-5 -4 l5 4 l-5 4 M195 65 H145 m5 -4 l-5 4 l5 4" fill="none" stroke="currentColor" opacity=".6"/>
+    <text x="170" y="93" font-size="10" text-anchor="middle" fill="currentColor">调度切换不一定改变任务状态字段</text>
+    <rect x="7" y="130" width="158" height="45" rx="5" fill="#C18845" fill-opacity=".12" stroke="#C18845"/>
+    <rect x="175" y="130" width="158" height="45" rx="5" fill="#C18845" fill-opacity=".12" stroke="#C18845"/>
+    <text x="86" y="147" text-anchor="middle" font-size="9" fill="currentColor">TASK_INTERRUPTIBLE</text>
+    <text x="86" y="163" text-anchor="middle" font-size="10" fill="currentColor">可中断睡眠</text>
+    <text x="254" y="147" text-anchor="middle" font-size="9" fill="currentColor">TASK_UNINTERRUPTIBLE</text>
+    <text x="254" y="163" text-anchor="middle" font-size="10" fill="currentColor">不可中断睡眠</text>
+    <path d="M81 102 V130 m-4 -5 l4 5 l4 -5 M91 130 V102 m-4 5 l4 -5 l4 5" stroke="currentColor" opacity=".5" fill="none"/>
+    <path d="M249 102 V130 m-4 -5 l4 5 l4 -5 M259 130 V102 m-4 5 l4 -5 l4 5" stroke="currentColor" opacity=".5" fill="none"/>
+  </svg>
+  <figcaption>Linux 主要运行与睡眠状态的关系。停止、跟踪和退出状态未在本图展开。</figcaption>
+</figure>
 
 僵尸进程（Zombie）也需要简单认识。它已经结束执行，但操作系统仍保留部分退出信息，等待父进程回收，并不是仍在执行代码的进程。
 

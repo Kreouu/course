@@ -63,7 +63,29 @@ cp file1 file2
 
 PPT第485页以MS-DOS的 `COMMAND.COM` 为例。
 
-PPT第485页命令解释程序工作流程简化图。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 271" role="img" aria-label="PPT第485页命令解释程序工作流程简化图。">
+    <rect x="105" y="5" width="130" height="30" rx="4" stroke="#8191A3" fill="#6489B6" fill-opacity=".1"/>
+    <text x="170.0" y="24.0" font-size="11" text-anchor="middle" fill="currentColor">输入命令行</text>
+    <rect x="245" y="58" width="90" height="32" rx="4" stroke="#8191A3" fill="#6489B6" fill-opacity=".1"/>
+    <text x="290.0" y="78.0" font-size="11" text-anchor="middle" fill="currentColor">提示非法</text>
+    <rect x="5" y="181" width="155" height="40" rx="4" stroke="#8191A3" fill="#6489B6" fill-opacity=".1"/>
+    <text x="82.5" y="205.0" font-size="11" text-anchor="middle" fill="currentColor">执行内部命令</text>
+    <rect x="180" y="181" width="155" height="40" rx="4" stroke="#8191A3" fill="#6489B6" fill-opacity=".1"/>
+    <text x="257.5" y="205.0" font-size="11" text-anchor="middle" fill="currentColor">装入外部命令执行</text>
+    <rect x="105" y="239" width="130" height="28" rx="4" stroke="#8191A3" fill="#6489B6" fill-opacity=".1"/>
+    <text x="170.0" y="257.0" font-size="11" text-anchor="middle" fill="currentColor">显示提示符</text>
+    <path d="M170 35 V43 M170 43 L235 74 L170 105 L105 74 Z M170 105 V116 M170 116 L238 146 L170 176 L102 146 Z" stroke="#8191A3" fill="none"/>
+    <text x="170" y="78" font-size="11" text-anchor="middle" fill="currentColor">命令合法？</text>
+    <text x="170" y="150" font-size="11" text-anchor="middle" fill="currentColor">内部命令？</text>
+    <path d="M235 74 H245 M102 146 H82 V181 M238 146 H257 V181 M82 221 V230 H170 V239 M257 221 V230 H170 M105 253 H2 V20 H105" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <text x="242" y="51" font-size="10" fill="currentColor">否</text>
+    <text x="178" y="115" font-size="10" fill="currentColor">是</text>
+    <text x="77" y="138" font-size="10" fill="currentColor">是</text>
+    <text x="255" y="138" font-size="10" fill="currentColor">否</text>
+  </svg>
+  <figcaption>PPT第485页命令解释程序工作流程简化图。</figcaption>
+</figure>
 
 内部命令的处理程序已经包含在命令解释程序中，可以直接执行；外部命令则需要找到相应的可执行程序并装入运行。
 
@@ -126,20 +148,50 @@ PPT第488页展示了桌面系统和移动系统的图形界面。
 
 PPT第489页给出了汇编语言直接调用和C语言间接调用两种例子。
 
-**应用程序**
-printf("Hello")
-
-**C语言标准库**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<strong>应用程序</strong>
+<small>
+printf(&quot;Hello&quot;)
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
+<strong>C语言标准库</strong>
+<small>
 格式化、缓冲及输出处理
-
-**系统调用接口**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node lesson-flow-focus">
+<strong>系统调用接口</strong>
+<small>
 必要时通过write请求内核服务
-
-**操作系统内核**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
+<strong>操作系统内核</strong>
+<small>
 检查请求并执行I/O操作
-
-**硬件或其他输出对象**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
+<strong>硬件或其他输出对象</strong>
+<small>
 完成数据输出
+</small>
+</div>
+</figure>
 
 `printf()` 本身是库函数，不是系统调用。它可能先将数据保存到用户态缓冲区，在需要实际输出时再调用内核提供的服务。
 
@@ -215,7 +267,45 @@ CPU硬件会检查当前特权级是否允许执行该指令。
 
 操作系统内部建立入口地址表，用于根据功能号找到对应的服务例程。
 
-依据PPT第494页系统调用处理过程重绘。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 223" role="img" aria-label="依据PPT第494页系统调用处理过程重绘。">
+    <rect x="5" y="8" width="100" height="49" rx="4" fill="#6489B6" fill-opacity=".14" stroke="#6489B6"/>
+    <text x="55" y="27" font-size="11" text-anchor="middle" fill="currentColor">用户程序</text>
+    <text x="55" y="44" font-size="10" text-anchor="middle" fill="currentColor">功能号 = 2</text>
+    <path d="M55 57 V96 m-5 -7 l5 7 l5 -7" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <text x="65" y="79" font-size="10" fill="currentColor">陷入指令</text>
+    <path d="M0 86 H340" stroke="#888888" stroke-dasharray="4 3"/>
+    <rect x="5" y="96" width="100" height="75" rx="4" fill="#C18845" fill-opacity=".12" stroke="#C18845"/>
+    <text x="55" y="115" font-size="11" text-anchor="middle" fill="currentColor">陷入处理机构</text>
+    <text x="55" y="134" font-size="10" text-anchor="middle" fill="currentColor">保护现场</text>
+    <text x="55" y="151" font-size="10" text-anchor="middle" fill="currentColor">获取功能号</text>
+    <text x="173" y="105" font-size="11" text-anchor="middle" fill="currentColor">入口地址表</text>
+    <rect x="130" y="113" width="85" height="25" stroke="#8191A3" fill="#6489B6" fill-opacity="0.07"/>
+    <text x="172" y="129" font-size="11" text-anchor="middle" fill="currentColor">[0] → A0</text>
+    <rect x="250" y="114" width="85" height="23" rx="3" stroke="#8191A3" fill="#29966D" fill-opacity="0.06"/>
+    <text x="292" y="129" font-size="11" text-anchor="middle" fill="currentColor">Sub0</text>
+    <path d="M215 125 H250" stroke="#8191A3" stroke-width="1"/>
+    <rect x="130" y="138" width="85" height="25" stroke="#8191A3" fill="#6489B6" fill-opacity="0.07"/>
+    <text x="172" y="154" font-size="11" text-anchor="middle" fill="currentColor">[1] → A1</text>
+    <rect x="250" y="139" width="85" height="23" rx="3" stroke="#8191A3" fill="#29966D" fill-opacity="0.06"/>
+    <text x="292" y="154" font-size="11" text-anchor="middle" fill="currentColor">Sub1</text>
+    <path d="M215 150 H250" stroke="#8191A3" stroke-width="1"/>
+    <rect x="130" y="163" width="85" height="25" stroke="#8191A3" fill="#6489B6" fill-opacity="0.28"/>
+    <text x="172" y="179" font-size="11" text-anchor="middle" fill="currentColor">[2] → A2</text>
+    <rect x="250" y="164" width="85" height="23" rx="3" stroke="#29966D" fill="#29966D" fill-opacity="0.25"/>
+    <text x="292" y="179" font-size="11" text-anchor="middle" fill="currentColor">Sub2</text>
+    <path d="M215 175 H250" stroke="#29966D" stroke-width="2"/>
+    <rect x="130" y="188" width="85" height="25" stroke="#8191A3" fill="#6489B6" fill-opacity="0.07"/>
+    <text x="172" y="204" font-size="11" text-anchor="middle" fill="currentColor">[3] → A3</text>
+    <rect x="250" y="189" width="85" height="23" rx="3" stroke="#8191A3" fill="#29966D" fill-opacity="0.06"/>
+    <text x="292" y="204" font-size="11" text-anchor="middle" fill="currentColor">Sub3</text>
+    <path d="M215 200 H250" stroke="#8191A3" stroke-width="1"/>
+    <path d="M105 151 H118 V175 H130" stroke="#29966D" stroke-width="2" fill="none"/>
+    <text x="290" y="25" font-size="11" text-anchor="middle" fill="currentColor">用户态</text>
+    <text x="290" y="101" font-size="10" text-anchor="middle" fill="currentColor">核心态</text>
+  </svg>
+  <figcaption>依据PPT第494页系统调用处理过程重绘。</figcaption>
+</figure>
 
 从数据结构角度理解，入口地址表可以简化看成一个函数指针数组：
 
@@ -229,25 +319,23 @@ sys_call_table[syscall_number]
 
 ### 系统调用完整执行过程
 
-系统调用执行演示
+<div class="lesson-lab" data-lesson-steps aria-label="系统调用执行演示">
+  <p><strong>系统调用执行演示</strong>。查看每一步由哪一层处理、CPU 处于什么状态。</p>
 
-准备系统调用号和参数
-用户态
-
-执行访管指令
-用户态 → 核心态
-
-保护处理现场
-核心态
-
-查找并执行服务例程
-核心态
-
-准备返回
-核心态
-
-执行返回指令
-核心态 → 用户态
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>用户态</strong>。用户程序准备系统调用号和参数，通常用寄存器传递简单参数。</p></div>
+  <div class="lesson-step" data-step><p><strong>用户态 → 核心态</strong>。执行访管指令后，硬件按受控入口进入内核，保存断点和程序状态字。</p></div>
+  <div class="lesson-step" data-step><p><strong>核心态</strong>。内核保存需要保护的通用寄存器和其余现场。</p></div>
+  <div class="lesson-step" data-step><p><strong>核心态</strong>。根据功能号查询入口地址表，核对参数并执行对应的内核服务例程。</p></div>
+  <div class="lesson-step" data-step><p><strong>核心态</strong>。服务结束后把结果放到规定位置，恢复保存的现场。</p></div>
+  <div class="lesson-step" data-step><p><strong>核心态 → 用户态</strong>。通过专门的返回指令恢复到调用后的用户程序位置。</p></div>
+</div>
 
 这里特别区分硬件和操作系统各自完成的工作，因为往年期末考试直接考过。
 

@@ -27,7 +27,33 @@ kind: knowledge
 
 资源分配图是一种描述进程与资源之间申请、分配关系的有向图。
 
-图中 P1 已持有两个 R1 资源实例，同时申请另一个 R1 实例。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 175" role="img" aria-label="图中 P1 已持有两个 R1 资源实例，同时申请另一个 R1 实例。">
+    <defs>
+      <marker id="deadlock-detection-0-req9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C18845"/>
+      </marker>
+      <marker id="deadlock-detection-0-alloc9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#4D85D4"/>
+      </marker>
+    </defs>
+    <circle cx="57" cy="77" r="24" fill="#4D85D4" fill-opacity=".1" stroke="#4D85D4"/>
+    <text x="57" y="82" font-size="14" text-anchor="middle" fill="currentColor">P1</text>
+    <rect x="235" y="42" width="87" height="72" rx="4" fill="#888888" fill-opacity=".07" stroke="#888888"/>
+    <text x="278" y="30" font-size="13" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="251" cy="62" r="5" fill="#888888"/>
+    <circle cx="251" cy="91" r="5" fill="#888888"/>
+    <circle cx="297" cy="77" r="5" fill="#888888"/>
+    <path d="M76 61 Q160 7 235 51" stroke="#C18845" stroke-width="1.7" fill="none" marker-end="url(#deadlock-detection-0-req9)"/>
+    <path d="M251 62 Q160 32 81 72 M251 91 Q160 140 78 87" stroke="#4D85D4" stroke-width="1.7" fill="none" marker-end="url(#deadlock-detection-0-alloc9)"/>
+    <text x="157" y="19" font-size="11" text-anchor="middle" fill="#C18845">申请边</text>
+    <text x="161" y="117" font-size="11" text-anchor="middle" fill="#4D85D4">两条分配边</text>
+    <text x="57" y="147" font-size="11" text-anchor="middle" fill="currentColor">进程结点</text>
+    <text x="278" y="147" font-size="11" text-anchor="middle" fill="currentColor">资源结点</text>
+    <text x="278" y="164" font-size="10" text-anchor="middle" fill="currentColor">3个资源实例</text>
+  </svg>
+  <figcaption>图中 P1 已持有两个 R1 资源实例，同时申请另一个 R1 实例。</figcaption>
+</figure>
 
 | 图形或边 | 含义 |
 |---|---|
@@ -98,13 +124,7 @@ kind: knowledge
 
 这是本节最重要的概念辨析。
 
-**单实例资源**
-
-有环 → 死锁
-
-**多实例资源**
-
-有环，但无死锁
+如果 P1 持有 R1 并等待 R2，P2 持有 R2 并等待 R1，从边的方向就能看出一个环。若 R1、R2 各只有一个实例，两者都无法继续；若 R2 还有空闲实例，则可以分配给 P1，让它先完成并释放 R1。
 
 | 情况 | 结论 |
 |---|---|
@@ -158,7 +178,48 @@ else
 
 PPT 第260页将撤销不同进程后的系统状态组织成搜索树。
 
-根据PPT第260页简化重绘，每条分支代表一次进程撤销操作。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 210" role="img" aria-label="根据PPT第260页简化重绘，每条分支代表一次进程撤销操作。">
+    <path d="M170 17 L55 75" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M170 17 L170 75" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M170 17 L285 75" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M55 75 L25 140" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M55 75 L85 140" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M170 75 L140 140" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M170 75 L200 140" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M285 75 L255 140" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M285 75 L315 140" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M25 140 L25 193" stroke="#8191A3" stroke-width="1.3"/>
+    <path d="M85 140 L85 193" stroke="#8191A3" stroke-width="1.3"/>
+    <circle cx="170" cy="17" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="170" y="21" font-size="10" text-anchor="middle" fill="currentColor">S</text>
+    <circle cx="55" cy="75" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="55" y="79" font-size="10" text-anchor="middle" fill="currentColor">S1</text>
+    <circle cx="170" cy="75" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="170" y="79" font-size="10" text-anchor="middle" fill="currentColor">S2</text>
+    <circle cx="285" cy="75" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="285" y="79" font-size="10" text-anchor="middle" fill="currentColor">S3</text>
+    <circle cx="25" cy="140" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="25" y="144" font-size="10" text-anchor="middle" fill="currentColor">S12</text>
+    <circle cx="85" cy="140" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="85" y="144" font-size="10" text-anchor="middle" fill="currentColor">S13</text>
+    <circle cx="140" cy="140" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="140" y="144" font-size="10" text-anchor="middle" fill="currentColor">S21</text>
+    <circle cx="200" cy="140" r="15" fill="#29966D" fill-opacity=".16" stroke="#29966D"/>
+    <text x="200" y="144" font-size="10" text-anchor="middle" fill="currentColor">S23</text>
+    <circle cx="255" cy="140" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="255" y="144" font-size="10" text-anchor="middle" fill="currentColor">S31</text>
+    <circle cx="315" cy="140" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="315" y="144" font-size="10" text-anchor="middle" fill="currentColor">S32</text>
+    <circle cx="25" cy="193" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="25" y="197" font-size="10" text-anchor="middle" fill="currentColor">…</text>
+    <circle cx="85" cy="193" r="15" fill="#888888" fill-opacity=".16" stroke="#8191A3"/>
+    <text x="85" y="197" font-size="10" text-anchor="middle" fill="currentColor">…</text>
+    <text x="213" y="44" font-size="10" fill="currentColor">撤销一个进程</text>
+    <text x="225" y="174" font-size="10" fill="#29966D">解除死锁的状态</text>
+  </svg>
+  <figcaption>根据PPT第260页简化重绘，每条分支代表一次进程撤销操作。</figcaption>
+</figure>
 
 | 策略 | 特点 | 课件给出的复杂度 |
 |---|---|---|

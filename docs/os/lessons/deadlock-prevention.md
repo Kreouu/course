@@ -14,7 +14,27 @@ kind: knowledge
 
 上一节学习了死锁产生的四个必要条件。预防死锁就是通过限制资源分配策略，使这四个条件不能同时成立。
 
-只要通过资源分配策略破坏任意一个必要条件，就能预防该类资源死锁。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 155" role="img" aria-label="只要通过资源分配策略破坏任意一个必要条件，就能预防该类资源死锁。">
+    <rect x="5" y="8" width="78" height="40" rx="4" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="44" y="32" font-size="11" text-anchor="middle" fill="currentColor">互斥</text>
+    <path d="M44 48 V65 L170 85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="89" y="8" width="78" height="40" rx="4" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="128" y="32" font-size="11" text-anchor="middle" fill="currentColor">请求和保持</text>
+    <path d="M128 48 V65 L170 85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="173" y="8" width="78" height="40" rx="4" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="212" y="32" font-size="11" text-anchor="middle" fill="currentColor">不剥夺</text>
+    <path d="M212 48 V65 L170 85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="257" y="8" width="78" height="40" rx="4" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="296" y="32" font-size="11" text-anchor="middle" fill="currentColor">环路等待</text>
+    <path d="M296 48 V65 L170 85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="106" y="85" width="128" height="29" rx="4" fill="#C18845" fill-opacity=".13" stroke="#C18845"/>
+    <text x="170" y="103" font-size="12" text-anchor="middle" fill="currentColor">同时成立</text>
+    <path d="M170 114 V128" stroke="#8191A3" stroke-width="1.5"/>
+    <text x="170" y="145" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">可能发生死锁</text>
+  </svg>
+  <figcaption>只要通过资源分配策略破坏任意一个必要条件，就能预防该类资源死锁。</figcaption>
+</figure>
 
 注意，预防死锁不是等死锁发生后再进行处理，而是在系统设计阶段就制定相应的限制规则。
 
@@ -65,14 +85,32 @@ kind: knowledge
 
 基本思想：进程申请新资源失败时，必须释放已经占有的全部资源，随后进入阻塞状态，等待重新申请。
 
-**进程已经持有 R1**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<strong>进程已经持有 R1</strong>
+<small>
 申请新资源 R2
-
-**R2 无法获得**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
+<strong>R2 无法获得</strong>
+<small>
 释放已经占有的 R1
-
-**进程进入阻塞态**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
+<strong>进程进入阻塞态</strong>
+<small>
 等待以后重新申请资源
+</small>
+</div>
+</figure>
 
 与静态分配不同，该方法允许进程在运行过程中继续申请资源，但不能在申请失败后一直占有原有资源。
 

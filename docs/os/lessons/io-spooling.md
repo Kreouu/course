@@ -134,27 +134,7 @@ PPT第393页原表：
 
 操作系统查询LUT，发现对应的是5号物理设备，然后根据驱动程序入口调用相应的设备驱动程序，完成实际操作。
 
-逻辑设备映射演示
-
-应用程序
-`write("/dev/printer", data)`
-
-**逻辑设备表 LUT**
-逻辑设备`/dev/printer`
-
-物理设备编号
-
-驱动程序入口{({"5":"0x00002034","6":"0x00003040","7":"0x00004080"})[device]}
-
-**实际使用打印机**
-
-修改LUT即可改变实际使用的设备，上层应用程序无需修改。其他设备编号及驱动地址为演示数据。
-
-为什么LUT还需要记录驱动程序入口？
-
-因为即使两台设备功能相同，其硬件控制方式也可能不同。操作系统不仅要知道使用哪台设备，还需要知道调用哪个驱动程序来控制它。
-
-课件规定每个用户具有一张LUT，这样不同用户使用相同的逻辑设备名，也可以映射到不同的物理设备。
+映射路径：应用程序申请 /dev/printer → 设备无关层查 LUT → 得到 5 号物理设备和驱动入口 0x00002034。
 
 ### 设备独立性的两个优点（P394）
 
@@ -209,7 +189,38 @@ ls > result.txt
 
 ### SPOOLing的基本组成（P396～397）
 
-根据PPT第397页SPOOLing工作原理图简化绘制。用户进程与井之间的I/O缓冲过程有所省略。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 300" role="img" aria-label="根据PPT第397页SPOOLing工作原理图简化绘制。用户进程与井之间的I/O缓冲过程有所省略。">
+    <rect x="5" y="5" width="82" height="35" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="46.0" y="27" text-anchor="middle" font-size="12" fill="currentColor">输入设备</text>
+    <rect x="129" y="5" width="82" height="35" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="170.0" y="27" text-anchor="middle" font-size="12" fill="currentColor">用户进程</text>
+    <rect x="253" y="5" width="82" height="35" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="294.0" y="27" text-anchor="middle" font-size="12" fill="currentColor">输出设备</text>
+    <rect x="5" y="75" width="330" height="88" rx="4" fill="#6489B6" fill-opacity=".06" stroke="#8191A3" stroke-dasharray="4 3"/>
+    <text x="170" y="90" text-anchor="middle" font-size="10" fill="currentColor">主存</text>
+    <rect x="15" y="100" width="110" height="27" rx="3" fill="#4D85D4" fill-opacity=".25" stroke="#4D85D4"/>
+    <text x="70" y="118" font-size="11" text-anchor="middle" fill="currentColor">输入缓冲区</text>
+    <text x="70" y="145" font-size="11" text-anchor="middle" fill="currentColor">输入进程</text>
+    <rect x="215" y="100" width="110" height="27" rx="3" fill="#29966D" fill-opacity=".25" stroke="#29966D"/>
+    <text x="270" y="118" font-size="11" text-anchor="middle" fill="currentColor">输出缓冲区</text>
+    <text x="270" y="145" font-size="11" text-anchor="middle" fill="currentColor">输出进程</text>
+    <rect x="5" y="199" width="330" height="88" rx="4" stroke="#8191A3" fill="#888888" fill-opacity=".05"/>
+    <text x="170" y="215" font-size="11" text-anchor="middle" fill="currentColor">磁盘</text>
+    <rect x="17" y="228" width="110" height="43" rx="3" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="72" y="254" text-anchor="middle" font-size="13" fill="currentColor">输入井</text>
+    <rect x="213" y="228" width="110" height="43" rx="3" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="268" y="254" text-anchor="middle" font-size="13" fill="currentColor">输出井</text>
+    <g stroke="#4D85D4" stroke-width="1.8" fill="none">
+      <path d="M46 40 V100 m-4 -7 l4 7 l4 -7 M70 127 V228 m-4 -7 l4 7 l4 -7"/>
+      <path d="M127 250 H151 V40 m-4 7 l4 -7 l4 7"/>
+    </g>
+    <g stroke="#29966D" stroke-width="1.8" fill="none">
+      <path d="M189 40 V250 H213 m-7 -4 l7 4 l-7 4 M270 228 V127 m-4 7 l4 -7 l4 7 M294 100 V40 m-4 7 l4 -7 l4 7"/>
+    </g>
+  </svg>
+  <figcaption>根据PPT第397页SPOOLing工作原理图简化绘制。用户进程与井之间的I/O缓冲过程有所省略。</figcaption>
+</figure>
 
 理解这张图，关键在于区分井、缓冲区和进程。
 
@@ -235,30 +246,20 @@ ls > result.txt
 
 引入SPOOLing后，应用程序先将打印数据保存到输出井，再提交打印请求。打印管理程序负责维护请求队列，输出进程负责实际打印。
 
-共享打印机工作过程
-
-**Word**
-请求已提交
-
-**Excel**
-请求已提交
-
-**PDF**
-请求已提交
-
-**磁盘输出井**
-
-剩余{3-printed}项
-
-论文.docx
-
-成绩表.xlsx
-
-实验报告.pdf
-
-输出进程 → 输出缓冲区
-
-**一台物理打印机**
+<div class="lesson-lab" data-lesson-steps aria-label="共享打印机工作过程">
+  <p><strong>共享打印机工作过程</strong></p>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>排队</strong>。三份任务写入磁盘输出井，等待打印。</p></div>
+  <div class="lesson-step" data-step><p><strong>第一项</strong>。输出进程取论文.docx，经输出缓冲区交给物理打印机。剩余成绩表.xlsx、实验报告.pdf。</p></div>
+  <div class="lesson-step" data-step><p><strong>第二项</strong>。论文打印完成后，再从输出井取成绩表.xlsx。队列剩余实验报告.pdf。</p></div>
+  <div class="lesson-step" data-step><p><strong>第三项</strong>。输出进程把实验报告.pdf 交给打印机，等待队列清空。</p></div>
+</div>
 
 整个过程中，三个应用程序可以同时提交打印请求，但物理打印机仍然按顺序完成任务。
 

@@ -45,9 +45,15 @@ $$
 
 CPU 负载为160%，超过单处理机的处理能力，不可调度。
 
-实时任务可调度性计算器
-
-CPU 总负载
+<div class="lesson-lab" data-calculator="load">
+  <div class="lesson-inputs" hidden>
+    <label>A 执行时间（ms）<input type="number" value="70" min="0" step="0.01" required></label>
+    <label>A 周期（ms）<input type="number" value="1000" min="0.01" step="0.01" required></label>
+    <label>B 执行时间（ms）<input type="number" value="90" min="0" step="0.01" required></label>
+    <label>B 周期（ms）<input type="number" value="1000" min="0.01" step="0.01" required></label>
+  </div>
+  <p><output aria-live="polite">CPU 总负载：16.00%。</output></p>
+</div>
 
 **补充辨析：** 严格来说，U ≤ 1 并不能保证任意实时调度算法都能满足所有截止时间。对于独立周期任务、截止时间等于周期、单核且允许抢占的 EDF 理想模型，它才是充分必要条件。考试若直接考查课件第212页公式，按该公式计算即可。
 
@@ -94,7 +100,28 @@ Earliest Deadline First，对应 PPT 第218页。
 
 EDF 调度顺序为 B → A → C。
 
-本补充例题以完成截止时间为 Deadline，三个任务均能在截止时间之前完成。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 115" role="img" aria-label="本补充例题以完成截止时间为 Deadline，三个任务均能在截止时间之前完成。">
+    <rect x="14" y="12" width="52" height="32" rx="2" fill="#29966D"/>
+    <text x="40" y="32" font-size="12" text-anchor="middle" fill="white">B</text>
+    <rect x="66" y="12" width="78" height="32" rx="2" fill="#4D85D4"/>
+    <text x="105" y="32" font-size="12" text-anchor="middle" fill="white">A</text>
+    <rect x="144" y="12" width="104" height="32" rx="2" fill="#9270C2"/>
+    <text x="196" y="32" font-size="12" text-anchor="middle" fill="white">C</text>
+    <text x="14" y="62" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="66" y="62" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="144" y="62" font-size="10" text-anchor="middle" fill="currentColor">5</text>
+    <text x="248" y="62" font-size="10" text-anchor="middle" fill="currentColor">9</text>
+    <text x="326" y="62" font-size="10" text-anchor="middle" fill="currentColor">12</text>
+    <path d="M144 69 V88" stroke="#C18845" stroke-width="1.5"/>
+    <text x="144" y="101" font-size="10" text-anchor="middle" fill="currentColor">B截止</text>
+    <path d="M222 69 V88" stroke="#C18845" stroke-width="1.5"/>
+    <text x="222" y="101" font-size="10" text-anchor="middle" fill="currentColor">A截止</text>
+    <path d="M326 69 V88" stroke="#C18845" stroke-width="1.5"/>
+    <text x="326" y="101" font-size="10" text-anchor="middle" fill="currentColor">C截止</text>
+  </svg>
+  <figcaption>本补充例题以完成截止时间为 Deadline，三个任务均能在截止时间之前完成。</figcaption>
+</figure>
 
 EDF 不直接比较任务的执行时间，也不直接比较已经等待的时间。
 
@@ -121,10 +148,14 @@ $$
 | t | 当前时刻 |
 | L | 松弛度 |
 
-松弛度计算器
-
-当前松弛度
-ms
+<div class="lesson-lab" data-calculator="laxity">
+  <div class="lesson-inputs" hidden>
+    <label>截止时刻（ms）<input type="number" value="20" min="0" step="0.01" required></label>
+    <label>剩余执行时间（ms）<input type="number" value="6" min="0" step="0.01" required></label>
+    <label>当前时刻（ms）<input type="number" value="10" min="0" step="0.01" required></label>
+  </div>
+  <p><output aria-live="polite">松弛度 L = 20 − 6 − 10 = 4 ms。</output></p>
+</div>
 
 | 松弛度 | 含义 |
 |---|---|

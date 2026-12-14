@@ -24,9 +24,12 @@ kind: knowledge
 
 最直接的文件存储方法，就是为文件分配一组连续的磁盘块。
 
-**文件A的目录项**
-
-首块号：3，长度：4块
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-node lesson-flow-focus"><strong>文件 A 的目录项</strong><small>首块号：3，长度：4 块</small></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>用首块号和长度定位</div>
+<div class="lesson-flow-row"><div class="lesson-flow-node">物理块 3</div><div class="lesson-flow-node">物理块 4</div><div class="lesson-flow-node">物理块 5</div><div class="lesson-flow-node">物理块 6</div></div>
+<figcaption>连续分配。逻辑块 0、1、2、3 依次对应物理盘块 3、4、5、6。</figcaption>
+</figure>
 
 由于文件的所有盘块连续，目录项只需要记录首块号和文件长度，就可以确定文件占用的全部磁盘块。
 
@@ -55,19 +58,16 @@ $$
 
 虽然它们不连续，但完全可以采用数据结构中的单链表，把这些盘块连接起来。
 
-文件目录：首块号 = 4
-
-盘块4
-文件数据
-指针：6
-
-盘块6
-文件数据
-指针：11
-
-盘块11
-文件数据
-指针：EOF
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-node"><strong>文件目录</strong><small>首块号：4</small></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-node">盘块 4 · 指针：6</div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-node">盘块 6 · 指针：11</div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-node">盘块 11 · 指针：EOF</div>
+<figcaption>隐式链接。每到一个盘块才读出指向下一块的指针。</figcaption>
+</figure>
 
 每个盘块内部存储文件内容及下一个盘块的编号。
 
@@ -120,25 +120,22 @@ PPT第439页原例：
 | 10 | 5 | B |
 | 11 | EOF | A |
 
-文件A
+<div class="lesson-lab" data-lesson-steps aria-label="沿 FAT 查找文件 A 的第 2 号逻辑块">
+  <p><strong>沿 FAT 查找文件 A 的第 2 号逻辑块</strong>。在 FAT 表里沿后继块号走。</p>
 
-4
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p>目录项给出首块号 4，所以逻辑块 0 在物理块 4。</p><div class="lesson-pills"><span>目录</span> → <span>4</span></div></div>
+  <div class="lesson-step" data-step><p>读 FAT[4] = 6，所以逻辑块 1 在物理块 6。</p><div class="lesson-pills"><span>目录</span> → <span>4</span> → <span>6</span></div></div>
+  <div class="lesson-step" data-step><p>读 FAT[6] = 11，找到逻辑块 2。FAT[11] = EOF，说明这是最后一块。</p><div class="lesson-pills"><span>目录</span> → <span>4</span> → <span>6</span> → <span>11</span> → <span>EOF</span></div></div>
+</div>
 
-6
-
-11
-
-EOF
-
-文件B
-
-9
-
-10
-
-5
-
-EOF
+文件 B 可同样追踪：目录 → 9 → 10 → 5 → EOF。
 
 例如读取文件A的第2号逻辑块：
 
@@ -199,23 +196,7 @@ $$
 
 例如FAT16，盘块大小4KB：
 
-同样的65536个编号，对应两种不同的容量
-
-FAT表项
-2B
-
-×64K
-
-FAT表大小
-128KB
-
-磁盘块
-4KB
-
-×64K
-
-管理磁盘容量
-256MB
+按课件模型，65536 个表项 × 2 B = **128 KiB 的 FAT 表**。65536 个磁盘块 × 4 KiB = **256 MiB 的可管理空间**。
 
 按照PPT第441页的理论计算口径：
 
@@ -240,19 +221,7 @@ FAT表大小
 
 11月19日课堂笔记记载，老师展示过一个164B的文本文件，在块大小为8KB的磁盘上实际占用了8KB的分配空间。
 
-磁盘块大小与内部碎片
-
-文件大小
-
-磁盘块大小
-
-■ 有效数据
-
-■ 内部碎片
-
-实际分配空间** B**
-内部碎片** B**
-空间利用率**%**
+这个文件需要 1 个 8192 B 的块，其中 164 B 放数据，剩余 **8028 B** 是内部碎片。空间利用率约为 **2.00%**。
 
 计算文件实际占用空间时：
 
@@ -321,7 +290,46 @@ $$
 
 可以将索引表拆分为多个磁盘块，再为这些索引块建立一个上层索引。
 
-二级索引结构示意，省略大量重复分支。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 240" role="img" aria-label="二级索引结构示意，省略大量重复分支。">
+    <rect x="100" y="5" width="140" height="42" rx="4" fill="#9270C2" fill-opacity=".16" stroke="#9270C2"/>
+    <text x="170" y="22" text-anchor="middle" font-size="12" fill="currentColor">一级（主）索引块</text>
+    <text x="170" y="37" text-anchor="middle" font-size="10" fill="currentColor">1024个地址</text>
+    <path d="M170 47 V62 H58 V77 M170 62 V77 M170 62 H282 V77" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="9" y="77" width="98" height="48" rx="4" fill="#6489B6" fill-opacity=".17" stroke="#6489B6"/>
+    <text x="58" y="96" text-anchor="middle" font-size="11" fill="currentColor">下级索引块</text>
+    <text x="58" y="113" text-anchor="middle" font-size="10" fill="currentColor">1024个地址</text>
+    <path d="M58 125 V144 H30 V158 M58 144 H86 V158" stroke="#8191A3" fill="none"/>
+    <rect x="9" y="158" width="42" height="37" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="30" y="173" font-size="9" text-anchor="middle" fill="currentColor">数据块</text>
+    <text x="30" y="186" font-size="9" text-anchor="middle" fill="currentColor">4KB</text>
+    <rect x="65" y="158" width="42" height="37" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="86" y="173" font-size="9" text-anchor="middle" fill="currentColor">数据块</text>
+    <text x="86" y="186" font-size="9" text-anchor="middle" fill="currentColor">4KB</text>
+    <rect x="121" y="77" width="98" height="48" rx="4" fill="#6489B6" fill-opacity=".17" stroke="#6489B6"/>
+    <text x="170" y="96" text-anchor="middle" font-size="11" fill="currentColor">下级索引块</text>
+    <text x="170" y="113" text-anchor="middle" font-size="10" fill="currentColor">1024个地址</text>
+    <path d="M170 125 V144 H142 V158 M170 144 H198 V158" stroke="#8191A3" fill="none"/>
+    <rect x="121" y="158" width="42" height="37" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="142" y="173" font-size="9" text-anchor="middle" fill="currentColor">数据块</text>
+    <text x="142" y="186" font-size="9" text-anchor="middle" fill="currentColor">4KB</text>
+    <rect x="177" y="158" width="42" height="37" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="198" y="173" font-size="9" text-anchor="middle" fill="currentColor">数据块</text>
+    <text x="198" y="186" font-size="9" text-anchor="middle" fill="currentColor">4KB</text>
+    <rect x="233" y="77" width="98" height="48" rx="4" fill="#6489B6" fill-opacity=".17" stroke="#6489B6"/>
+    <text x="282" y="96" text-anchor="middle" font-size="11" fill="currentColor">下级索引块</text>
+    <text x="282" y="113" text-anchor="middle" font-size="10" fill="currentColor">1024个地址</text>
+    <path d="M282 125 V144 H254 V158 M282 144 H310 V158" stroke="#8191A3" fill="none"/>
+    <rect x="233" y="158" width="42" height="37" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="254" y="173" font-size="9" text-anchor="middle" fill="currentColor">数据块</text>
+    <text x="254" y="186" font-size="9" text-anchor="middle" fill="currentColor">4KB</text>
+    <rect x="289" y="158" width="42" height="37" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="310" y="173" font-size="9" text-anchor="middle" fill="currentColor">数据块</text>
+    <text x="310" y="186" font-size="9" text-anchor="middle" fill="currentColor">4KB</text>
+    <text x="170" y="228" font-size="12" text-anchor="middle" fill="currentColor">1024 × 1024 个数据块</text>
+  </svg>
+  <figcaption>二级索引结构示意，省略大量重复分支。</figcaption>
+</figure>
 
 每个索引块可以指向1024个下一级块，因此每增加一级索引，可寻址的数据块数量就增加1024倍。
 
@@ -357,22 +365,58 @@ $$
 
 假设一个文件恰好只需要一个4KB数据块，却统一采用三级索引。
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-row">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 三级索引
-**4KB**
-
+</span>
+<strong>4KB</strong>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 二级索引
-**4KB**
-
+</span>
+<strong>4KB</strong>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 一级索引
-**4KB**
-
+</span>
+<strong>4KB</strong>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 数据块
-**4KB**
-
+</span>
+<strong>4KB</strong>
+</div>
+</div>
+<small>
 为了定位一个数据块，额外使用三个索引块。
-总占用空间**16KB**
-有效文件数据**4KB**
-空间利用率**25%**
+</small>
+<div class="lesson-layout-row">
+<small>
+总占用空间
+</small>
+<strong>16KB</strong>
+</div>
+<div class="lesson-layout-row">
+<small>
+有效文件数据
+</small>
+<strong>4KB</strong>
+</div>
+<div class="lesson-layout-row">
+<small>
+空间利用率
+</small>
+<strong>25%</strong>
+</div>
+</figure>
 
 因此，三级索引虽然能够支持大文件，却不应当强制所有小文件使用三级索引。
 
@@ -435,23 +479,15 @@ $$
 
 然后根据q判断使用哪个地址区域。
 
-混合索引地址转换练习器
+使用课件模型，inode 有 10 个直接地址和一级、二级、三级间接地址，每个块号占 4 B。索引从 0 编号。
 
-磁盘块大小
-
-文件内字节偏移（B）
-
-10个直接地址，每个块号4B，每个索引块可存个地址。
-
-逻辑块号 q
-
-块内偏移 r
-B
-
-索引查找路径（全部从0编号）
-**inode[]**
-
-物理数据块，偏移B
+<div class="lesson-lab" data-calculator="mixed">
+  <div class="lesson-inputs" hidden>
+    <label>块大小（B）<input type="number" value="1024" min="4" step="4" max="65536" required></label>
+    <label>文件内字节偏移（B）<input type="number" value="420000" min="0" step="1" max="9007199254740991" required></label>
+  </div>
+  <p><output aria-live="polite">逻辑块号 410，块内偏移 160 B。路径：inode[11] → 索引[0] → 索引[144] → 数据块。</output></p>
+</div>
 
 为什么二次间接索引需要先减去10＋N？
 

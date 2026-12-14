@@ -16,7 +16,29 @@ kind: knowledge
 
 要求多个读者可以同时读取资源，但是写者修改资源时，不允许其他进程读取或修改资源。
 
-多个读者允许同时读取，而写操作必须独占共享资源。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 166" role="img" aria-label="多个读者允许同时读取，而写操作必须独占共享资源。">
+    <rect x="4" y="5" width="90" height="36" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="49" y="27" text-anchor="middle" font-size="11" fill="currentColor">读者 R1</text>
+    <path d="M122 81 L94 23 m6 -5" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <rect x="4" y="60" width="90" height="36" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="49" y="82" text-anchor="middle" font-size="11" fill="currentColor">读者 R2</text>
+    <path d="M122 81 L94 78 m6 -5" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <rect x="4" y="115" width="90" height="36" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="49" y="137" text-anchor="middle" font-size="11" fill="currentColor">读者 R3</text>
+    <path d="M122 81 L94 133 m6 -5" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <rect x="122" y="53" width="96" height="56" rx="5" fill="#888888" fill-opacity=".12" stroke="#888888"/>
+    <text x="170" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">共享文件</text>
+    <text x="170" y="93" text-anchor="middle" font-size="10" fill="currentColor">数据资源</text>
+    <rect x="246" y="27" width="90" height="36" rx="5" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="291" y="49" text-anchor="middle" font-size="11" fill="currentColor">写者 W1</text>
+    <path d="M246 45 L218 81" stroke="#C18845" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="246" y="100" width="90" height="36" rx="5" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="291" y="122" text-anchor="middle" font-size="11" fill="currentColor">写者 W2</text>
+    <path d="M246 118 L218 81" stroke="#C18845" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </svg>
+  <figcaption>多个读者允许同时读取，而写操作必须独占共享资源。</figcaption>
+</figure>
 
 | 并发访问关系 | 读者 | 写者 |
 | --- | --- | --- |
@@ -292,7 +314,31 @@ V(rmutex);
 
 当已有读者正在读取资源时，即使有写者正在等待，新的读者也可以直接加入读者群体。
 
-如果读者不断到来，readcount 始终大于 0，写者就可能无限期等待。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 210" role="img" aria-label="如果读者不断到来，readcount 始终大于 0，写者就可能无限期等待。">
+    <text x="28" y="25" text-anchor="end" font-size="11" fill="currentColor">R1</text>
+    <rect x="39" y="9" width="100" height="23" rx="3" fill="#4D85D4" fill-opacity=".85"/>
+    <text x="89" y="24" text-anchor="middle" font-size="10" fill="white">读取</text>
+    <text x="28" y="53" text-anchor="end" font-size="11" fill="currentColor">R2</text>
+    <rect x="84" y="37" width="100" height="23" rx="3" fill="#4D85D4" fill-opacity=".85"/>
+    <text x="134" y="52" text-anchor="middle" font-size="10" fill="white">读取</text>
+    <text x="28" y="81" text-anchor="end" font-size="11" fill="currentColor">R3</text>
+    <rect x="129" y="65" width="100" height="23" rx="3" fill="#4D85D4" fill-opacity=".85"/>
+    <text x="179" y="80" text-anchor="middle" font-size="10" fill="white">读取</text>
+    <text x="28" y="109" text-anchor="end" font-size="11" fill="currentColor">R4</text>
+    <rect x="174" y="93" width="100" height="23" rx="3" fill="#4D85D4" fill-opacity=".85"/>
+    <text x="224" y="108" text-anchor="middle" font-size="10" fill="white">读取</text>
+    <text x="28" y="137" text-anchor="end" font-size="11" fill="currentColor">R5</text>
+    <rect x="219" y="121" width="100" height="23" rx="3" fill="#4D85D4" fill-opacity=".85"/>
+    <text x="269" y="136" text-anchor="middle" font-size="10" fill="white">读取</text>
+    <text x="28" y="166" font-size="11" text-anchor="end" fill="currentColor">W1</text>
+    <rect x="70" y="150" width="249" height="24" rx="3" fill="#C18845" fill-opacity=".12" stroke="#C18845" stroke-dasharray="4 3"/>
+    <text x="194" y="166" text-anchor="middle" font-size="11" fill="currentColor">持续等待 wmutex</text>
+    <path d="M39 185 H330 m-6 -4 l6 4 l-6 4" stroke="currentColor" opacity=".5" fill="none"/>
+    <text x="330" y="201" text-anchor="end" font-size="10" fill="currentColor">时间</text>
+  </svg>
+  <figcaption>如果读者不断到来，readcount 始终大于 0，写者就可能无限期等待。</figcaption>
+</figure>
 
 这种现象称为**写者饥饿（Writer Starvation）**。
 

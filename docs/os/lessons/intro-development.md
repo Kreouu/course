@@ -16,30 +16,16 @@ kind: knowledge
 
 不同设备上的操作系统功能差别很大，例如个人计算机、超级计算机、手机、嵌入式设备等，但它们具有共同的本质。
 
-用户
-
-应用程序 A
-
-应用程序 B
-
-应用程序 C
-
-系统服务与接口
-
-**操作系统**
-资源管理与控制 · 提供运行平台
-
-管理、分配、保护
-
-CPU
-
-内存
-
-磁盘
-
-I/O设备
-
-依据课件第9页的计算机系统层次结构重绘。
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-node">用户</div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↕</span></div>
+<div class="lesson-flow-row"><div class="lesson-flow-node">应用程序 A</div><div class="lesson-flow-node">应用程序 B</div><div class="lesson-flow-node">应用程序 C</div></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↕</span>系统服务与接口</div>
+<div class="lesson-flow-node lesson-flow-focus"><strong>操作系统</strong><small>资源管理与控制 · 提供运行平台</small></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↕</span>管理、分配、保护</div>
+<div class="lesson-flow-row"><div class="lesson-flow-node">CPU</div><div class="lesson-flow-node">内存</div><div class="lesson-flow-node">磁盘</div><div class="lesson-flow-node">I/O 设备</div></div>
+<figcaption>依据课件第 9 页的计算机系统层次结构重绘。</figcaption>
+</figure>
 
 理解操作系统定义的两个核心：
 
@@ -61,19 +47,14 @@ I/O设备
 
 即使两个系统使用相同的 x86 CPU，也不意味着可执行程序能够通用。
 
-**Windows 环境**
-test.exe
-
-Windows 系统接口
-
-x86 CPU
-
-**Linux 环境**
-test.exe
-
-Linux 系统接口
-
-x86 CPU
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-row"><div class="lesson-flow-node"><strong>Windows 环境</strong></div><div class="lesson-flow-node"><strong>Linux 环境</strong></div></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>同一个 test.exe，分别尝试运行</div>
+<div class="lesson-flow-row"><div class="lesson-flow-node">Windows 系统接口</div><div class="lesson-flow-node">Linux 系统接口</div></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-row"><div class="lesson-flow-node">x86 CPU</div><div class="lesson-flow-node">x86 CPU</div></div>
+<figcaption>两个环境可以使用同一种 CPU。应用仍须按各自系统的接口和调用约定运行。</figcaption>
+</figure>
 
 按照老师的课堂讲解，主要原因是不同操作系统的系统服务接口及调用规则不同。POSIX 标准试图统一部分操作系统接口规范，提高程序的可移植性。
 
@@ -104,7 +85,24 @@ x86 CPU
 
 其中，扩充机器（Extended Machine）是需要理解的设计思想。
 
-依据课件第13页的逐层扩充思想绘制，层内名称为说明性示例。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 215" role="img" aria-label="依据课件第13页的逐层扩充思想绘制，层内名称为说明性示例。">
+    <circle cx="115" cy="110" r="99" fill="#7296CC" stroke="#7296CC"/>
+    <text x="115" y="21" text-anchor="middle" font-size="11" fill="#172D4D">文件系统</text>
+    <circle cx="115" cy="110" r="77" fill="#93AED5" stroke="#7296CC"/>
+    <text x="115" y="44" text-anchor="middle" font-size="11" fill="#172D4D">设备管理</text>
+    <circle cx="115" cy="110" r="55" fill="#B5C9E3" stroke="#7296CC"/>
+    <text x="115" y="66" text-anchor="middle" font-size="11" fill="#172D4D">底层操作</text>
+    <circle cx="115" cy="110" r="31" fill="#D9E4F3" stroke="#7296CC"/>
+    <text x="115" y="110" text-anchor="middle" font-size="11" fill="#172D4D">裸机硬件</text>
+    <path d="M216 110 H238" stroke="currentColor" stroke-width="1.4" fill="none"/>
+    <path d="M233 106 L239 110 L233 114" stroke="currentColor" fill="none"/>
+    <text x="279" y="96" font-size="12" fill="currentColor" text-anchor="middle">功能增强</text>
+    <text x="279" y="115" font-size="12" fill="currentColor" text-anchor="middle">使用简化</text>
+    <text x="279" y="134" font-size="12" fill="currentColor" text-anchor="middle">资源抽象</text>
+  </svg>
+  <figcaption>依据课件第13页的逐层扩充思想绘制，层内名称为说明性示例。</figcaption>
+</figure>
 
 例如磁盘硬件只能提供底层的数据块读写能力，操作系统在此基础上建立文件系统，用户便可以通过文件名、目录、路径访问数据，而不需要知道数据位于哪个磁道、哪个磁盘块。
 
@@ -128,26 +126,22 @@ x86 CPU
 
 ## 操作系统的发展过程
 
-**无操作系统时代**
-人工操作、用户独占全机
-
-解决人机矛盾
-
-**单道批处理系统**
-作业自动连续处理
-
-解决资源窝工问题
-
-**多道批处理系统**
-提高资源利用率和吞吐量
-
-**分时操作系统**
-及时响应用户请求
-
-**实时操作系统**
-在规定时间内完成任务
-
-发展动因示意图，并非严格的历史继承关系。
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-node"><strong>无操作系统时代</strong><small>人工操作、用户独占全机</small></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>解决人机矛盾</div>
+  <div class="lesson-flow-node"><strong>单道批处理</strong><small>作业自动连续处理</small></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>减少 CPU 等待 I/O 的时间</div>
+  <div class="lesson-flow-node"><strong>多道批处理</strong><small>提高资源利用率和吞吐量</small></div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>人机交互与主机共享</div>
+    <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>严格的任务时限</div>
+  </div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node lesson-flow-focus"><strong>分时操作系统</strong><small>及时响应用户请求</small></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>实时操作系统</strong><small>在规定时间内完成任务</small></div>
+  </div>
+  <figcaption>箭头表示技术发展所回应的需求。几类系统在实际历史中可以并行发展。</figcaption>
+</figure>
 
 学习这一部分时，重点理解每种系统的产生背景、工作方式、特点和局限。
 
@@ -178,16 +172,12 @@ x86 CPU
 
 首先认识一个专业术语：作业（Job）。
 
-作业（Job）
-
-**程序**
-执行什么操作
-
-**数据**
-处理什么内容
-
-**作业控制说明书**
-如何处理任务
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-node lesson-flow-focus"><strong>作业（Job）</strong></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+<div class="lesson-flow-row"><div class="lesson-flow-node"><strong>程序</strong><small>执行什么操作</small></div><div class="lesson-flow-node"><strong>数据</strong><small>处理什么内容</small></div><div class="lesson-flow-node"><strong>作业控制说明书</strong><small>如何处理任务</small></div></div>
+<figcaption>程序、数据和作业控制说明共同组成一个作业。</figcaption>
+</figure>
 
 作业的范围比程序更大。用户将作业提交给计算机，由常驻内存的监控程序自动控制各个作业的执行。
 
@@ -210,7 +200,39 @@ x86 CPU
 
 为了缓解 CPU 与低速 I/O 设备之间的速度矛盾，早期计算机采用脱机 I/O 技术。
 
-依据课件第18页 IBM 7094 批处理系统简化绘制。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 215" role="img" aria-label="依据课件第18页 IBM 7094 批处理系统简化绘制。">
+    <rect x="9" y="2" width="92" height="25" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".7"/>
+    <text x="55" y="18" font-size="11" text-anchor="middle" fill="currentColor">卡片阅读机</text>
+    <rect x="9" y="49" width="92" height="25" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".7"/>
+    <text x="55" y="65" font-size="11" text-anchor="middle" fill="currentColor">外围输入机</text>
+    <rect x="9" y="96" width="92" height="25" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".7"/>
+    <text x="55" y="112" font-size="11" text-anchor="middle" fill="currentColor">输入磁带</text>
+    <rect x="124" y="96" width="92" height="25" rx="4" fill="#7296CC" fill-opacity=".35" stroke="#7296CC" stroke-opacity=".7"/>
+    <text x="170" y="112" font-size="11" text-anchor="middle" fill="currentColor">主机 CPU</text>
+    <rect x="239" y="96" width="92" height="25" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".7"/>
+    <text x="285" y="112" font-size="11" text-anchor="middle" fill="currentColor">输出磁带</text>
+    <rect x="239" y="143" width="92" height="25" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".7"/>
+    <text x="285" y="159" font-size="11" text-anchor="middle" fill="currentColor">外围输出机</text>
+    <rect x="239" y="190" width="92" height="25" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".7"/>
+    <text x="285" y="206" font-size="11" text-anchor="middle" fill="currentColor">输出设备</text>
+    <path d="M55 27 L55 49" stroke="currentColor" opacity=".65" stroke-width="1.5"/>
+    <path d="M51 43 L55 49 L59 43" stroke="currentColor" fill="none" opacity=".65"/>
+    <path d="M55 74 L55 96" stroke="currentColor" opacity=".65" stroke-width="1.5"/>
+    <path d="M51 90 L55 96 L59 90" stroke="currentColor" fill="none" opacity=".65"/>
+    <path d="M101 108 L124 108" stroke="currentColor" opacity=".65" stroke-width="1.5"/>
+    <path d="M118 104 L124 108 L118 112" stroke="currentColor" fill="none" opacity=".65"/>
+    <path d="M216 108 L239 108" stroke="currentColor" opacity=".65" stroke-width="1.5"/>
+    <path d="M233 104 L239 108 L233 112" stroke="currentColor" fill="none" opacity=".65"/>
+    <path d="M285 121 L285 143" stroke="currentColor" opacity=".65" stroke-width="1.5"/>
+    <path d="M281 137 L285 143 L289 137" stroke="currentColor" fill="none" opacity=".65"/>
+    <path d="M285 168 L285 190" stroke="currentColor" opacity=".65" stroke-width="1.5"/>
+    <path d="M281 184 L285 190 L289 184" stroke="currentColor" fill="none" opacity=".65"/>
+    <text x="170" y="66" font-size="11" text-anchor="middle" fill="currentColor">主机不直接对接</text>
+    <text x="170" y="81" font-size="11" text-anchor="middle" fill="currentColor">低速外围设备</text>
+  </svg>
+  <figcaption>依据课件第18页 IBM 7094 批处理系统简化绘制。</figcaption>
+</figure>
 
 外围机负责低速输入输出，主机通过速度相对较高的磁带设备完成数据交换。
 
@@ -254,17 +276,16 @@ x86 CPU
 - I/O 操作 2 个时间单位。
 - CPU 继续计算 2 个时间单位。
 
-作业 A
-作业 B
+| 时间段 | 单道 CPU | 单道 I/O | 多道 CPU | 多道 I/O |
+| --- | --- | --- | --- | --- |
+| 0–2 | A | 空闲 | A | 空闲 |
+| 2–4 | 空闲 | A | B | A |
+| 4–6 | A | 空闲 | A | B |
+| 6–8 | B | 空闲 | B | 空闲 |
+| 8–10 | 空闲 | B | 完成 | 完成 |
+| 10–12 | B | 空闲 | 完成 | 完成 |
 
-总耗时
-
-CPU 工作时间
-8
-
-CPU 利用率
-
-切换上面的两种运行模式，可以看到两个作业所需的 CPU 总工作时间不变，但完成全部作业的总时间减少了。
+CPU 分别为 A、B 各工作 4 个单位。单道总耗时 12，多道总耗时 8，CPU 利用率分别为 8/12 和 8/8。
 
 忽略调度开销时：
 
@@ -316,18 +337,14 @@ $$
 
 将 CPU 的运行时间划分为若干时间片（Time Slice），多个用户的任务轮流获得时间片。
 
-分时系统运行示意
-
-用户 A
-
-用户 B
-
-用户 C
-
-**共享主机（CPU）**
-
-每格代表一个时间片
-时间 →
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-row"><div class="lesson-flow-node">用户 A</div><div class="lesson-flow-node">用户 B</div><div class="lesson-flow-node">用户 C</div></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>轮流使用</div>
+<div class="lesson-flow-node lesson-flow-focus"><strong>共享主机（CPU）</strong></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>每格一个时间片</div>
+<div class="lesson-flow-row"><div class="lesson-flow-node">A</div><div class="lesson-flow-node">B</div><div class="lesson-flow-node">C</div><div class="lesson-flow-node">A</div><div class="lesson-flow-node">B</div><div class="lesson-flow-node">C</div></div>
+<figcaption>共享主机的 CPU 按时间片轮流运行各用户的任务，时间从左向右。</figcaption>
+</figure>
 
 用户 A 的时间片用完后，系统可以暂停 A，转去执行 B，再执行 C，随后重新恢复 A。
 
@@ -433,11 +450,60 @@ $$
 
 UNIX 家族及类 UNIX 系统
 
-简化关系图，不表示完整的源代码继承关系。Linux是独立开发的类UNIX内核。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 214" role="img" aria-label="简化关系图，不表示完整的源代码继承关系。Linux是独立开发的类UNIX内核。">
+    <rect x="125" y="5" width="90" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="170.0" y="23" font-size="10.5" text-anchor="middle" fill="currentColor">早期 UNIX</text>
+    <rect x="39" y="60" width="90" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="84.0" y="78" font-size="10.5" text-anchor="middle" fill="currentColor">BSD</text>
+    <rect x="210" y="60" width="90" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="255.0" y="78" font-size="10.5" text-anchor="middle" fill="currentColor">System V</text>
+    <rect x="2" y="118" width="78" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="41.0" y="136" font-size="10.5" text-anchor="middle" fill="currentColor">FreeBSD</text>
+    <rect x="88" y="118" width="78" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="127.0" y="136" font-size="10.5" text-anchor="middle" fill="currentColor">macOS</text>
+    <rect x="184" y="118" width="150" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="259.0" y="136" font-size="10.5" text-anchor="middle" fill="currentColor">商用 UNIX 系统</text>
+    <rect x="9" y="176" width="100" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="59.0" y="194" font-size="10.5" text-anchor="middle" fill="currentColor">MINIX（教学）</text>
+    <rect x="230" y="176" width="100" height="29" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="280.0" y="194" font-size="10.5" text-anchor="middle" fill="currentColor">Linux</text>
+    <g stroke="currentColor" opacity=".5" stroke-width="1.2" fill="none">
+      <path d="M170 34 V47 H84 V60 M170 47 H255 V60"/>
+      <path d="M84 89 V103 H41 V118 M84 103 H127 V118 M255 89 V118"/>
+      <path d="M170 34 V103 H259 V118" stroke-dasharray="3 4"/>
+      <path d="M109 190 H230" stroke-dasharray="4 4"/>
+    </g>
+    <text x="170" y="184" font-size="10" fill="currentColor" text-anchor="middle">学习参考</text>
+  </svg>
+  <figcaption>简化关系图，不表示完整的源代码继承关系。Linux是独立开发的类UNIX内核。</figcaption>
+</figure>
 
 Windows 家族
 
-依据课件第29、30页的家族图简化绘制。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 180" role="img" aria-label="依据课件第29、30页的家族图简化绘制。">
+    <rect x="5" y="5" width="112" height="30" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="61.0" y="24" font-size="11" text-anchor="middle" fill="currentColor">DOS 上的 Windows</text>
+    <rect x="5" y="62" width="112" height="30" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="61.0" y="81" font-size="11" text-anchor="middle" fill="currentColor">Windows 9x</text>
+    <rect x="5" y="120" width="112" height="30" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="61.0" y="139" font-size="11" text-anchor="middle" fill="currentColor">Windows Me</text>
+    <rect x="177" y="5" width="158" height="30" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="256.0" y="24" font-size="11" text-anchor="middle" fill="currentColor">Windows NT</text>
+    <rect x="177" y="62" width="158" height="30" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="256.0" y="81" font-size="11" text-anchor="middle" fill="currentColor">Windows 2000</text>
+    <rect x="177" y="120" width="158" height="30" rx="4" fill="#7296CC" fill-opacity=".16" stroke="#7296CC"/>
+    <text x="256.0" y="139" font-size="11" text-anchor="middle" fill="currentColor">XP / Vista / 7 / 8 等</text>
+    <g stroke="currentColor" opacity=".5" stroke-width="1.3" fill="none">
+      <path d="M61 35 V62 M61 92 V120 M256 35 V62 M256 92 V120 M117 135 H177" stroke-dasharray="4 3"/>
+    </g>
+    <text x="147" y="127" font-size="9" text-anchor="middle" fill="currentColor">产品线统一</text>
+    <text x="61" y="170" font-size="10" text-anchor="middle" fill="currentColor">早期消费级系列</text>
+    <text x="256" y="170" font-size="10" text-anchor="middle" fill="currentColor">NT 内核系列</text>
+  </svg>
+  <figcaption>依据课件第29、30页的家族图简化绘制。</figcaption>
+</figure>
 
 需要了解的历史知识：
 

@@ -348,26 +348,7 @@ semaphore full  = 0;
 
 ### 各种模型对比
 
-生产者—消费者模型分析
-
-生产者数量
-
-一个
-多个
-
-消费者数量
-
-一个
-多个
-
-缓冲区容量 n
-
-empty 初值
-
-full 初值
-0
-
-标准 mutex
+设缓冲区容量为 n，开始时没有数据，empty = n、full = 0。判断互斥时再结合生产者、消费者的数量和共享的读写位置。
 
 限定在课件的固定容量循环缓冲池模型中，不考虑额外共享状态。
 
@@ -381,7 +362,36 @@ full 初值
 
 解决方法：将一个 mutex 拆分为两个独立的互斥信号量。
 
-生产者之间互斥，消费者之间互斥；生产者与消费者可以访问不同缓冲区。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 190" role="img" aria-label="生产者之间互斥，消费者之间互斥；生产者与消费者可以访问不同缓冲区。">
+    <rect x="8" y="8" width="95" height="32" rx="4" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="55" y="28" font-size="11" text-anchor="middle" fill="currentColor">生产者 1</text>
+    <rect x="237" y="8" width="95" height="32" rx="4" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="284" y="28" font-size="11" text-anchor="middle" fill="currentColor">消费者 1</text>
+    <rect x="8" y="51" width="95" height="32" rx="4" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="55" y="71" font-size="11" text-anchor="middle" fill="currentColor">生产者 2</text>
+    <rect x="237" y="51" width="95" height="32" rx="4" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="284" y="71" font-size="11" text-anchor="middle" fill="currentColor">消费者 2</text>
+    <path d="M55 83 V97" stroke="#4D85D4"/>
+    <rect x="8" y="97" width="95" height="28" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="55" y="115" text-anchor="middle" font-size="11" fill="currentColor">mutexP</text>
+    <path d="M284 83 V97" stroke="#29966D"/>
+    <rect x="237" y="97" width="95" height="28" rx="4" fill="#29966D" fill-opacity=".16" stroke="#29966D"/>
+    <text x="284" y="115" text-anchor="middle" font-size="11" fill="currentColor">mutexC</text>
+    <rect x="35" y="151" width="51" height="30" rx="3" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="60" y="170" font-size="10" text-anchor="middle" fill="currentColor">[0]</text>
+    <rect x="89" y="151" width="51" height="30" rx="3" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="114" y="170" font-size="10" text-anchor="middle" fill="currentColor">写入</text>
+    <rect x="143" y="151" width="51" height="30" rx="3" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="168" y="170" font-size="10" text-anchor="middle" fill="currentColor">[2]</text>
+    <rect x="197" y="151" width="51" height="30" rx="3" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="222" y="170" font-size="10" text-anchor="middle" fill="currentColor">读取</text>
+    <rect x="251" y="151" width="51" height="30" rx="3" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="276" y="170" font-size="10" text-anchor="middle" fill="currentColor">[4]</text>
+    <path d="M55 125 L114 151 M284 125 L222 151" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+  </svg>
+  <figcaption>生产者之间互斥，消费者之间互斥；生产者与消费者可以访问不同缓冲区。</figcaption>
+</figure>
 
 | 信号量 | 初值 | 作用 |
 |---|---:|---|

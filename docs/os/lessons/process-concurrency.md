@@ -14,17 +14,14 @@ kind: knowledge
 
 一个程序从编写到运行，大致经历以下过程。
 
-**源程序 A.c**
-编写的源代码
-
-**可执行文件 A.exe**
-编译、链接后存放在磁盘
-
-**装入内存**
-操作系统建立运行环境
-
-**进程（Process）**
-程序的一次执行活动
+<figure class="lesson-visual lesson-flow">
+<div class="lesson-flow-node"><strong>源程序 A.c</strong></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>编译、链接</div>
+<div class="lesson-flow-node"><strong>可执行文件 A.exe</strong><small>保存于磁盘</small></div>
+<div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>操作系统装入内存、建立运行环境</div>
+<div class="lesson-flow-node lesson-flow-focus"><strong>进程</strong><small>程序的一次执行活动</small></div>
+<figcaption>从程序文件到进程。</figcaption>
+</figure>
 
 程序是静态的指令和数据，而进程是程序的动态执行活动。
 
@@ -80,6 +77,20 @@ P2、P3、P4 之间没有前趋约束，因此可以并发执行。
 起点是 P1。完成后，P2、P3 和 P4 都可开始。如果先完成 P2、P3，P5 就绪，即使 P4 还没结束也能开始 P5。P4 完成后 P6 就绪。P5 和 P6 都已完成时，才轮到 P7。
 
 用这种方法逐步列「依赖已经全部完成」的节点，可以得到多个合法顺序。例如 P1、P2、P3、P5、P4、P6、P7。出现有向环时，环内互相等待，无法排出合法前趋顺序。
+
+<div class="lesson-lab" data-precedence>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-node="P1" data-needs="">P1</button>
+    <button type="button" data-node="P2" data-needs="P1">P2</button>
+    <button type="button" data-node="P3" data-needs="P1">P3</button>
+    <button type="button" data-node="P4" data-needs="P1">P4</button>
+    <button type="button" data-node="P5" data-needs="P2 P3">P5</button>
+    <button type="button" data-node="P6" data-needs="P4">P6</button>
+    <button type="button" data-node="P7" data-needs="P5 P6">P7</button>
+    <button type="button" data-reset>重置</button>
+  </div>
+  <p data-message role="status"></p>
+</div>
 
 ## 程序的顺序执行
 
@@ -148,23 +159,18 @@ $$
 
 每个阶段均耗费一个时间单位，且分别使用不同的硬件资源。
 
-程序
+顺序执行共需 12 个时间单位。采用流水线时，程序 1 输入之后，下一时段可同时启动程序 2 的输入和程序 1 的计算。
 
-程序
+| 时间段 | 输入 I | 计算 C | 打印 P |
+| --- | --- | --- | --- |
+| 0–1 | 程序 1 | 空闲 | 空闲 |
+| 1–2 | 程序 2 | 程序 1 | 空闲 |
+| 2–3 | 程序 3 | 程序 2 | 程序 1 |
+| 3–4 | 程序 4 | 程序 3 | 程序 2 |
+| 4–5 | 空闲 | 程序 4 | 程序 3 |
+| 5–6 | 空闲 | 空闲 | 程序 4 |
 
-程序
-
-程序
-
-总耗时
-
-CPU利用率
-
-系统吞吐量
-
-作业/时间单位
-
-依据课件第65页的流水线思想构造的等时长例题，忽略调度开销。
+忽略调度开销，流水线共需 6 个时间单位，CPU 利用率从 4/12 提高到 4/6，整体吞吐量从 4/12 提高到 4/6 道程序每单位时间。
 
 并发执行并没有减少每个程序所需要的实际计算量，而是通过不同资源之间的重叠工作，减少系统的空闲时间。
 
@@ -240,7 +246,30 @@ S4: d = c + 6;
 
 S1 和 S2 相互独立，可以并发执行；S3 必须等待 S1、S2 完成；S4 必须等待 S3 完成。
 
-课件第67页前趋图。箭头旁的变量表示产生依赖关系的数据。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 140" role="img" aria-label="课件第67页前趋图。箭头旁的变量表示产生依赖关系的数据。">
+    <defs>
+      <marker id="process-concurrency-0-arrDep" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#7790AC"/>
+      </marker>
+    </defs>
+    <line x1="75" y1="32" x2="138" y2="64" stroke="#7790AC" stroke-width="1.8" marker-end="url(#process-concurrency-0-arrDep)"/>
+    <line x1="75" y1="108" x2="138" y2="76" stroke="#7790AC" stroke-width="1.8" marker-end="url(#process-concurrency-0-arrDep)"/>
+    <line x1="182" y1="70" x2="263" y2="70" stroke="#7790AC" stroke-width="1.8" marker-end="url(#process-concurrency-0-arrDep)"/>
+    <circle cx="55" cy="25" r="20" fill="#4D85D4"/>
+    <text x="55" y="29" font-size="12" text-anchor="middle" fill="white">S1</text>
+    <circle cx="55" cy="115" r="20" fill="#4D85D4"/>
+    <text x="55" y="119" font-size="12" text-anchor="middle" fill="white">S2</text>
+    <circle cx="160" cy="70" r="20" fill="#4D85D4"/>
+    <text x="160" y="74" font-size="12" text-anchor="middle" fill="white">S3</text>
+    <circle cx="285" cy="70" r="20" fill="#4D85D4"/>
+    <text x="285" y="74" font-size="12" text-anchor="middle" fill="white">S4</text>
+    <text x="103" y="40" font-size="11" fill="currentColor">a</text>
+    <text x="103" y="106" font-size="11" fill="currentColor">b</text>
+    <text x="222" y="60" font-size="11" fill="currentColor">c</text>
+  </svg>
+  <figcaption>课件第67页前趋图。箭头旁的变量表示产生依赖关系的数据。</figcaption>
+</figure>
 
 如果每条语句执行时间均为一个时间单位：
 

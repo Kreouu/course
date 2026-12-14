@@ -14,7 +14,30 @@ Round Robin，主要用于分时系统的进程调度。
 
 基本思想：将就绪进程按 FCFS 原则排列，每次将 CPU 分配给队首进程，使其最多执行一个时间片（Time Slice）。
 
-队首为 B，队尾为 D。A 用完时间片后若仍未完成，则排到 D 的后面。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 160" role="img" aria-label="队首为 B，队尾为 D。A 用完时间片后若仍未完成，则排到 D 的后面。">
+    <defs>
+      <marker id="schedule-rr-mfq-0-rrarr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <text x="100" y="17" font-size="12" text-anchor="middle" fill="currentColor">就绪队列</text>
+    <rect x="5" y="29" width="58" height="39" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="34" y="53" font-size="13" text-anchor="middle" fill="currentColor">D</text>
+    <rect x="70" y="29" width="58" height="39" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="99" y="53" font-size="13" text-anchor="middle" fill="currentColor">C</text>
+    <rect x="135" y="29" width="58" height="39" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="164" y="53" font-size="13" text-anchor="middle" fill="currentColor">B</text>
+    <path d="M194 48 H248" stroke="#8191A3" stroke-width="1.5" marker-end="url(#schedule-rr-mfq-0-rrarr)"/>
+    <rect x="249" y="29" width="86" height="39" rx="4" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="292" y="53" font-size="12" text-anchor="middle" fill="currentColor">CPU：A</text>
+    <path d="M292 68 V110 H34 V68" stroke="#8191A3" stroke-width="1.5" fill="none" marker-end="url(#schedule-rr-mfq-0-rrarr)"/>
+    <text x="165" y="103" font-size="11" text-anchor="middle" fill="currentColor">时间片用完且未完成：返回队尾</text>
+    <path d="M335 48 H339 V140 H292" stroke="#29966D" fill="none" marker-end="url(#schedule-rr-mfq-0-rrarr)"/>
+    <text x="285" y="144" font-size="11" text-anchor="end" fill="currentColor">执行完毕：退出</text>
+  </svg>
+  <figcaption>队首为 B，队尾为 D。A 用完时间片后若仍未完成，则排到 D 的后面。</figcaption>
+</figure>
 
 RR 调度有以下规则：
 
@@ -39,24 +62,7 @@ $$
 
 课件用这一公式说明时间片大小与最大响应时间之间的关系。
 
-时间片大小与调度性能
-进程数量 n****
-
-时间片 q** ms**
-
-单次切换开销** ms**
-
-课件模型：一轮时间
-{rn*rq} ms
-
-计入切换开销
-ms
-
-理想有效执行时间占比
-
-有效执行：%
-
-切换：%
+例如，5 个进程各运行 20 ms，每次切换消耗 1 ms。课件模型的一轮时间是 5 × 20 = 100 ms。若一轮计入 5 次切换，则为 105 ms，有效执行时间占 100/105 ≈ 95.2%。
 
 假设所有进程均用完整时间片，每轮发生 n 次切换。切换开销模型为辅助理解而补充。
 
@@ -84,10 +90,24 @@ ms
 
 ### 就绪队列变化
 
-RR 调度逐步推演
-
-**当前调度时刻：**
-调度前的就绪队列（从左向右为队首至队尾）
+<div class="lesson-lab" data-lesson-steps aria-label="RR 调度逐步推演">
+  <p><strong>RR 调度逐步推演</strong>。依次查看当时的就绪队列与 CPU 时间线。</p>
+<div class="lesson-gantt" aria-label="CPU 时间线"><span style="flex-grow:2">A<small>0–2</small></span><span style="flex-grow:2">B<small>2–4</small></span><span style="flex-grow:2">A<small>4–6</small></span><span style="flex-grow:2">C<small>6–8</small></span><span style="flex-grow:2">B<small>8–10</small></span><span style="flex-grow:2">A<small>10–12</small></span><span style="flex-grow:1">A<small>12–13</small></span></div>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>0–2：CPU 执行 A</strong></p><div>就绪队列（队首在左）：<div class="lesson-pills"><span>A</span></div></div><p>本步开始时剩余服务时间：A 7、B 4、C 2。</p><p>只有A到达，A执行2个单位。B在时刻1进入就绪队列。</p></div>
+  <div class="lesson-step" data-step><p><strong>2–4：CPU 执行 B</strong></p><div>就绪队列（队首在左）：<div class="lesson-pills"><span>B</span><span>A</span></div></div><p>本步开始时剩余服务时间：A 5、B 4、C 2。</p><p>A用完时间片，排在B后面。B开始运行。</p></div>
+  <div class="lesson-step" data-step><p><strong>4–6：CPU 执行 A</strong></p><div>就绪队列（队首在左）：<div class="lesson-pills"><span>A</span><span>C</span><span>B</span></div></div><p>本步开始时剩余服务时间：A 5、B 2、C 2。</p><p>C到达，随后B返回队尾。A处于队首。</p></div>
+  <div class="lesson-step" data-step><p><strong>6–8：CPU 执行 C</strong></p><div>就绪队列（队首在左）：<div class="lesson-pills"><span>C</span><span>B</span><span>A</span></div></div><p>本步开始时剩余服务时间：A 3、B 2、C 2。</p><p>A返回队尾，C执行并完成。</p></div>
+  <div class="lesson-step" data-step><p><strong>8–10：CPU 执行 B</strong></p><div>就绪队列（队首在左）：<div class="lesson-pills"><span>B</span><span>A</span></div></div><p>本步开始时剩余服务时间：A 3、B 2、C 0。</p><p>B继续执行剩余的2个时间单位并完成。</p></div>
+  <div class="lesson-step" data-step><p><strong>10–12：CPU 执行 A</strong></p><div>就绪队列（队首在左）：<div class="lesson-pills"><span>A</span></div></div><p>本步开始时剩余服务时间：A 3、B 0、C 0。</p><p>A执行一个时间片，剩余1个单位。</p></div>
+  <div class="lesson-step" data-step><p><strong>12–13：CPU 执行 A</strong></p><div>就绪队列（队首在左）：<div class="lesson-pills"><span>A</span></div></div><p>本步开始时剩余服务时间：A 1、B 0、C 0。</p><p>只有A尚未完成，继续运行1个时间单位。</p></div>
+</div>
 
 ### 周转时间计算
 
@@ -160,11 +180,24 @@ MFQ 将优先权调度与时间片轮转结合起来，并根据进程实际运�
 
 本例约定被抢占的进程保留当前级别尚未用完的时间片。课件没有明确规定这项细节，考试应以具体题目为准。
 
-多级反馈队列逐步推演
-
-**当前时刻：**
-
-**CPU：**
+<div class="lesson-lab" data-lesson-steps aria-label="多级反馈队列逐步推演">
+  <p><strong>多级反馈队列逐步推演</strong>。依次查看当时的就绪队列与 CPU 时间线。</p>
+<div class="lesson-gantt" aria-label="CPU 时间线"><span style="flex-grow:2">A<small>0–2</small></span><span style="flex-grow:2">B<small>2–4</small></span><span style="flex-grow:1">A<small>4–5</small></span><span style="flex-grow:1">C<small>5–6</small></span><span style="flex-grow:1">B<small>6–7</small></span><span style="flex-grow:3">A<small>7–10</small></span><span style="flex-grow:3">A<small>10–13</small></span></div>
+  <div class="lesson-controls" hidden>
+    <button type="button" data-previous>上一步</button>
+    <button type="button" data-next>下一步</button>
+    <button type="button" data-play>播放</button>
+    <button type="button" data-reset>重置</button>
+    <output data-progress aria-live="polite"></output>
+  </div>
+  <div class="lesson-step" data-step><p><strong>0–2：CPU 执行 A</strong></p><div>Q1（时间片 2）：<div class="lesson-pills"><span>A</span></div></div><div>Q2（时间片 4）：空</div><div>Q3（时间片 8）：空</div><p>A在Q1执行2个单位，剩余7，降入Q2。</p></div>
+  <div class="lesson-step" data-step><p><strong>2–4：CPU 执行 B</strong></p><div>Q1（时间片 2）：<div class="lesson-pills"><span>B</span></div></div><div>Q2（时间片 4）：<div class="lesson-pills"><span>A</span></div></div><div>Q3（时间片 8）：空</div><p>B在Q1执行2个单位，剩余1，降入Q2队尾。</p></div>
+  <div class="lesson-step" data-step><p><strong>4–5：CPU 执行 A</strong></p><div>Q1（时间片 2）：空</div><div>Q2（时间片 4）：<div class="lesson-pills"><span>A</span><span>B</span></div></div><div>Q3（时间片 8）：空</div><p>Q1为空，A在Q2运行。时刻5，C到达Q1并抢占A。A返回Q2队尾。</p></div>
+  <div class="lesson-step" data-step><p><strong>5–6：CPU 执行 C</strong></p><div>Q1（时间片 2）：<div class="lesson-pills"><span>C</span></div></div><div>Q2（时间片 4）：<div class="lesson-pills"><span>B</span><span>A</span></div></div><div>Q3（时间片 8）：空</div><p>C在Q1执行1个单位，提前完成。</p></div>
+  <div class="lesson-step" data-step><p><strong>6–7：CPU 执行 B</strong></p><div>Q1（时间片 2）：空</div><div>Q2（时间片 4）：<div class="lesson-pills"><span>B</span><span>A</span></div></div><div>Q3（时间片 8）：空</div><p>B位于Q2队首，执行剩余的1个单位并完成。</p></div>
+  <div class="lesson-step" data-step><p><strong>7–10：CPU 执行 A</strong></p><div>Q1（时间片 2）：空</div><div>Q2（时间片 4）：<div class="lesson-pills"><span>A</span></div></div><div>Q3（时间片 8）：空</div><p>A继续使用Q2剩余的3个时间单位。仍剩3个服务时间单位，降入Q3。</p></div>
+  <div class="lesson-step" data-step><p><strong>10–13：CPU 执行 A</strong></p><div>Q1（时间片 2）：空</div><div>Q2（时间片 4）：空</div><div>Q3（时间片 8）：<div class="lesson-pills"><span>A</span></div></div><p>A在Q3继续运行3个单位，完成。</p></div>
+</div>
 
 特别注意时刻5：A 被 C 抢占后返回 Q2 队尾，而不是降入 Q3。因此 C 完成后，先执行 B，再继续执行 A。
 

@@ -20,38 +20,82 @@ kind: knowledge
 
 课件主要介绍三种通信方式：
 
-**共享存储器系统**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<strong>共享存储器系统</strong>
+<small>
 Shared Memory
-
+</small>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
 进程 A
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<span>
 共享内存
-
+</span>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 进程 B
-
+</div>
+</div>
+<small>
 通过读写同一片存储区域交换数据
-
-**消息通信系统**
+</small>
+</div>
+<hr>
+<div class="lesson-flow-node">
+<strong>消息通信系统</strong>
+<small>
 Message Passing
-
+</small>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
 进程 A
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<span>
 消息
-
+</span>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 进程 B
-
+</div>
+</div>
+<small>
 以格式化的消息为单位交换信息
-
-**管道通信系统**
+</small>
+</div>
+<hr>
+<div class="lesson-flow-node">
+<strong>管道通信系统</strong>
+<small>
 Pipe
-
+</small>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
 进程 A
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<span>
 管道缓冲区
-
+</span>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 进程 B
-
+</div>
+</div>
+<small>
 按顺序传输连续的字符流
+</small>
+</div>
+</figure>
 
 补充一个教材中常见的分类：信号量等机制主要用于传递简单的同步信息，通常称为低级通信；上述三种机制可以交换较多数据，通常称为高级通信。
 
@@ -63,7 +107,28 @@ Pipe
 
 相互通信的进程共享某个数据结构或者存储区域，通过读写共享数据实现信息交换。
 
-两个进程仍拥有独立地址空间，但共享区域可以映射到同一片物理内存。此图为课件原理的现代地址空间示意。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 226" role="img" aria-label="两个进程仍拥有独立地址空间，但共享区域可以映射到同一片物理内存。此图为课件原理的现代地址空间示意。">
+    <rect x="5" y="5" width="160" height="116" rx="5" fill="#4D85D4" fill-opacity=".06" stroke="#4D85D4" stroke-opacity=".6"/>
+    <text x="85" y="22" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">进程 A 的地址空间</text>
+    <rect x="16" y="33" width="138" height="39" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888" stroke-opacity=".5"/>
+    <text x="85" y="57" font-size="11" text-anchor="middle" fill="currentColor">私有数据</text>
+    <rect x="16" y="81" width="138" height="30" rx="4" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="85" y="100" font-size="11" text-anchor="middle" fill="currentColor">共享区映射</text>
+    <path d="M85 111 L125 161" stroke="#29966D" stroke-width="1.6" fill="none"/>
+    <rect x="180" y="5" width="160" height="116" rx="5" fill="#4D85D4" fill-opacity=".06" stroke="#4D85D4" stroke-opacity=".6"/>
+    <text x="260" y="22" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">进程 B 的地址空间</text>
+    <rect x="191" y="33" width="138" height="39" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888" stroke-opacity=".5"/>
+    <text x="260" y="57" font-size="11" text-anchor="middle" fill="currentColor">私有数据</text>
+    <rect x="191" y="81" width="138" height="30" rx="4" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="260" y="100" font-size="11" text-anchor="middle" fill="currentColor">共享区映射</text>
+    <path d="M260 111 L215 161" stroke="#29966D" stroke-width="1.6" fill="none"/>
+    <rect x="74" y="161" width="192" height="56" rx="5" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="170" y="181" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">同一片物理存储区域</text>
+    <text x="170" y="201" font-size="11" text-anchor="middle" fill="currentColor">共享变量 x、共享数据</text>
+  </svg>
+  <figcaption>两个进程仍拥有独立地址空间，但共享区域可以映射到同一片物理内存。此图为课件原理的现代地址空间示意。</figcaption>
+</figure>
 
 例如进程 A 将一个数值写入共享变量 x，进程 B 就可以从共享区读取 x。
 
@@ -124,15 +189,33 @@ Send(receiver, msg);
 Receive(sender, msg);
 ```
 
-**进程 X**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
+<strong>进程 X</strong>
+<small>
 Send(Y, a)
-
+</small>
+</div>
+<div class="lesson-flow-node">
+<div class="lesson-flow-node">
+<span>
 消息 a
-
-**进程 Y**
+</span>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+</div>
+<div class="lesson-flow-node">
+<strong>进程 Y</strong>
+<small>
 Receive(X, a)
-
+</small>
+</div>
+</div>
+<small>
 发送进程直接指定接收者 Y，接收进程获得消息 a。操作系统负责实际传递。
+</small>
+</figure>
 
 课件还介绍了直接通信的扩展形式：
 
@@ -176,7 +259,35 @@ Send(mailbox, msg);
 Receive(mailbox, msg);
 ```
 
-信箱作为通信中转，发送者与接收者的数量可以是多个。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 192" role="img" aria-label="信箱作为通信中转，发送者与接收者的数量可以是多个。">
+    <rect x="6" y="14" width="99" height="36" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="55.5" y="36" text-anchor="middle" font-size="11" fill="currentColor">发送进程 A</text>
+    <path d="M105 32 L123 72" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="6" y="135" width="99" height="36" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="55.5" y="157" text-anchor="middle" font-size="11" fill="currentColor">发送进程 B</text>
+    <path d="M105 153 L123 114" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="235" y="14" width="99" height="36" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="284.5" y="36" text-anchor="middle" font-size="11" fill="currentColor">接收进程 C</text>
+    <path d="M217 72 L235 32" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="235" y="135" width="99" height="36" rx="4" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="284.5" y="157" text-anchor="middle" font-size="11" fill="currentColor">接收进程 D</text>
+    <path d="M217 114 L235 153" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="123" y="25" width="94" height="142" rx="5" fill="#29966D" fill-opacity=".07" stroke="#29966D"/>
+    <text x="170" y="43" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">信箱 M</text>
+    <rect x="130" y="51" width="80" height="23" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D" stroke-opacity=".6"/>
+    <text x="170" y="66" font-size="10" text-anchor="middle" fill="currentColor">消息 1</text>
+    <rect x="130" y="77" width="80" height="23" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D" stroke-opacity=".6"/>
+    <text x="170" y="92" font-size="10" text-anchor="middle" fill="currentColor">消息 2</text>
+    <rect x="130" y="103" width="80" height="23" rx="3" fill="#29966D" fill-opacity=".18" stroke="#29966D" stroke-opacity=".6"/>
+    <text x="170" y="118" font-size="10" text-anchor="middle" fill="currentColor">消息 3</text>
+    <rect x="130" y="129" width="80" height="23" rx="3" fill="#29966D" fill-opacity=".04" stroke="#29966D" stroke-opacity=".6"/>
+    <text x="170" y="144" font-size="10" text-anchor="middle" fill="currentColor">空闲</text>
+    <text x="58" y="98" font-size="10" text-anchor="middle" fill="currentColor">Send(M,msg)</text>
+    <text x="282" y="98" font-size="10" text-anchor="middle" fill="currentColor">Receive(M,msg)</text>
+  </svg>
+  <figcaption>信箱作为通信中转，发送者与接收者的数量可以是多个。</figcaption>
+</figure>
 
 例如进程 A 向信箱 M 发送消息，进程 B 从 M 中读取消息。A 不需要直接知道 B 的身份。
 
@@ -259,7 +370,29 @@ Receive(mailbox, msg);
 
 管道是由 UNIX 首创的一种进程通信机制。发送进程将连续的字符流写入管道，接收进程按照顺序读取这些字符。
 
-进程 A 按 A、B、C、D 的顺序写入，进程 B 也按照相同顺序读取。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 130" role="img" aria-label="进程 A 按 A、B、C、D 的顺序写入，进程 B 也按照相同顺序读取。">
+    <rect x="4" y="39" width="80" height="50" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="44" y="60" font-size="12" text-anchor="middle" fill="currentColor">进程 A</text>
+    <text x="44" y="76" font-size="10" text-anchor="middle" fill="currentColor">write()</text>
+    <rect x="256" y="39" width="80" height="50" rx="5" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="296" y="60" font-size="12" text-anchor="middle" fill="currentColor">进程 B</text>
+    <text x="296" y="76" font-size="10" text-anchor="middle" fill="currentColor">read()</text>
+    <rect x="101" y="45" width="138" height="38" rx="5" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <rect x="107" y="51" width="30" height="26" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="122" y="68" font-size="12" text-anchor="middle" fill="currentColor">D</text>
+    <rect x="139" y="51" width="30" height="26" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="154" y="68" font-size="12" text-anchor="middle" fill="currentColor">C</text>
+    <rect x="171" y="51" width="30" height="26" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="186" y="68" font-size="12" text-anchor="middle" fill="currentColor">B</text>
+    <rect x="203" y="51" width="30" height="26" rx="2" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="218" y="68" font-size="12" text-anchor="middle" fill="currentColor">A</text>
+    <path d="M84 64 H101 m-5 -4 l5 4 l-5 4 M239 64 H256 m-5 -4 l5 4 l-5 4" stroke="#8191A3" fill="none" stroke-width="1.5"/>
+    <text x="170" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Pipe</text>
+    <text x="170" y="105" text-anchor="middle" font-size="10" fill="currentColor">先进先出（FIFO）</text>
+  </svg>
+  <figcaption>进程 A 按 A、B、C、D 的顺序写入，进程 B 也按照相同顺序读取。</figcaption>
+</figure>
 
 课件采用固定大小的管道文件模型，例如 4KB，并强调对管道文件的访问需要进行同步与互斥控制。
 
@@ -297,13 +430,30 @@ Receive(mailbox, msg);
 ps aux | grep python
 ```
 
-**ps aux**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
+<strong>ps aux</strong>
+<small>
 输出进程信息
-
+</small>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<strong>|</strong>
+<small>
 Pipe
-
-**grep python**
+</small>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<strong>grep python</strong>
+<small>
 筛选输入信息
+</small>
+</div>
+</div>
+</figure>
 
 Shell 将前一个进程的标准输出与后一个进程的标准输入通过管道连接起来。
 

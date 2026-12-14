@@ -14,27 +14,79 @@ kind: knowledge
 
 与请求分页的区别在于，内外存之间交换的基本单位是**长度不固定的段**。
 
+<figure class="lesson-visual lesson-layout">
+<small>
 课件第365页 · 请求段表结构
-
+</small>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 段号
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 段基址
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 段长
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 存取控制
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 存在位P
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 访问字段A
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 修改位M
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 增补位
-
+</span>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node lesson-flow-focus">
+<span>
 外存地址
-
+</span>
+</div>
+</div>
+</div>
+<small>
 蓝色部分为请求分段新增的字段。
+</small>
+</figure>
 
 | 新增字段 | 作用 |
 |---|---|
@@ -54,28 +106,70 @@ kind: knowledge
 
 但是，请求分段的内存分配更加复杂，因为每个段必须占用一块足够大的连续内存空间。
 
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
 访问合法段，发现该段不在内存
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 产生缺段中断，阻塞请求进程
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-layout-grid">
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 连续空闲区足够
-
-**直接分配**
-
+</span>
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<strong>直接分配</strong>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 总空闲量足够，但不连续
-
-**紧凑合并**
-
+</span>
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<strong>紧凑合并</strong>
+</div>
+</div>
+<div class="lesson-layout-grid-item">
+<div class="lesson-flow-node">
+<span>
 总空闲量不足
-
-**淘汰其他段**
-
+</span>
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+<strong>淘汰其他段</strong>
+</div>
+</div>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 从外存调入所需段
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 修改段表及空闲分区表
-
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
 唤醒进程，重新执行原指令
+</div>
+<small>
 依据PPT第367页缺段中断处理流程简化绘制。
+</small>
+</figure>
 
 段调入内存后，仍需检查段内偏移是否越界以及访问权限是否合法。
 

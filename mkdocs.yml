@@ -55,11 +55,13 @@ extra:
 extra_css:
   - assets/katex/katex.min.css
   - assets/site.css
+  - assets/lesson-visuals.css
 extra_javascript:
   - assets/katex/katex.min.js
   - assets/math.js
   - assets/search-index.js
   - assets/search.js
+  - assets/lesson-visuals.js
 nav:
   - 课程首页: index.md
   - 操作系统:

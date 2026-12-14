@@ -44,37 +44,67 @@ kind: knowledge
 - 空闲盘块链：每个结点代表一个空闲盘块。
 - 空闲盘区链：每个结点代表一组连续空闲盘块。
 
-**空闲盘块链**
-
+<figure class="lesson-visual lesson-layout">
+<strong>空闲盘块链</strong>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
 head
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
 2
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
 3
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
 4
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
 5
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
 9
-
+</div>
+</div>
+<small>
 申请一块：分配2号块，将head改为3。
-
-**回收6号块后**
-
+</small>
+<hr>
+<strong>回收6号块后</strong>
+<div class="lesson-layout-row">
+<div class="lesson-flow-node">
 head
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node lesson-flow-focus">
 6
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 3
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 4
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 5
-
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
 9
-
+</div>
+</div>
+<small>
 将6号块插入链首即可。
+</small>
+</figure>
 
 链表维护比较简单，但如果每个空闲盘块的后继指针都保存在磁盘中，分配和回收可能需要频繁访问磁盘。
 
@@ -202,7 +232,23 @@ UNIX的解决方案是：**将一个大栈拆成多个小组，只把栈顶的�
 
 既然目录项只是通过inode编号指向文件，那么完全可以让多个目录项指向同一个inode，从而实现文件共享。
 
-PPT第471页原例：两个文件名指向同一个inode。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 159" role="img" aria-label="PPT第471页原例：两个文件名指向同一个inode。">
+    <rect x="5" y="17" width="110" height="47" rx="4" fill="#6489B6" fill-opacity=".14" stroke="#6489B6"/>
+    <text x="60" y="36" font-size="12" text-anchor="middle" fill="currentColor">passwd.txt</text>
+    <text x="60" y="53" font-size="10" text-anchor="middle" fill="currentColor">inode 14</text>
+    <rect x="5" y="87" width="110" height="47" rx="4" fill="#6489B6" fill-opacity=".14" stroke="#6489B6"/>
+    <text x="60" y="106" font-size="12" text-anchor="middle" fill="currentColor">pwd.txt</text>
+    <text x="60" y="123" font-size="10" text-anchor="middle" fill="currentColor">inode 14</text>
+    <rect x="152" y="52" width="82" height="56" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".14"/>
+    <text x="193" y="74" text-anchor="middle" font-size="12" fill="currentColor">inode 14</text>
+    <text x="193" y="94" text-anchor="middle" font-size="11" fill="currentColor">count=2</text>
+    <path d="M115 40 H132 V80 H152 M115 110 H132 V80 M234 80 H254" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="254" y="52" width="81" height="56" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".14"/>
+    <text x="294" y="84" text-anchor="middle" font-size="11" fill="currentColor">文件数据</text>
+  </svg>
+  <figcaption>PPT第471页原例：两个文件名指向同一个inode。</figcaption>
+</figure>
 
 这两个名字不是两个独立的文件，而是同一个文件的两个目录入口。
 
@@ -237,7 +283,27 @@ ln -s A.txt C.txt
 
 第一条创建硬链接，第二条创建软链接。
 
-B是A的硬链接，C是指向A的软链接。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 226" role="img" aria-label="B是A的硬链接，C是指向A的软链接。">
+    <rect x="5" y="8" width="85" height="37" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".14"/>
+    <text x="47" y="31" font-size="12" text-anchor="middle" fill="currentColor">A.txt</text>
+    <rect x="5" y="68" width="85" height="37" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".14"/>
+    <text x="47" y="91" font-size="12" text-anchor="middle" fill="currentColor">B.txt</text>
+    <rect x="5" y="155" width="85" height="37" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".14"/>
+    <text x="47" y="178" font-size="12" text-anchor="middle" fill="currentColor">C.txt</text>
+    <rect x="132" y="35" width="85" height="44" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="174" y="54" font-size="11" text-anchor="middle" fill="currentColor">inode 100</text>
+    <text x="174" y="70" font-size="10" text-anchor="middle" fill="currentColor">count=2</text>
+    <path d="M90 26 H110 V57 H132 M90 86 H110 V57 M217 57 H253" stroke="#8191A3" fill="none" stroke-width="1.5"/>
+    <rect x="253" y="35" width="82" height="44" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="294" y="61" font-size="11" text-anchor="middle" fill="currentColor">文件内容</text>
+    <rect x="132" y="147" width="85" height="52" rx="4" stroke="#C18845" fill="#C18845" fill-opacity=".12"/>
+    <text x="174" y="165" font-size="11" text-anchor="middle" fill="currentColor">独立inode</text>
+    <text x="174" y="185" font-size="10" text-anchor="middle" fill="currentColor">路径：A.txt</text>
+    <path d="M90 173 H132 M174 147 V120 H47 V45 m-4 6 l4 -6 l4 6" stroke="#C18845" stroke-dasharray="4 3" fill="none" stroke-width="1.5"/>
+  </svg>
+  <figcaption>B是A的硬链接，C是指向A的软链接。</figcaption>
+</figure>
 
 如果删除A.txt：
 
@@ -318,20 +384,10 @@ PPT第475页举了一个成绩处理程序的例子。
 
 崩溃恢复时，系统首先检查事务是否具有托付记录。
 
-磁盘中的事务日志
-
-T1 开始
-
-grade：50 → 70
-
-passed：0 → 1
-
-系统崩溃
-
-恢复后成绩
-分
-
-恢复后状态
+| 崩溃前的日志 | 恢复后的成绩和状态 |
+| --- | --- |
+| T1 开始，grade：50 → 70，passed：0 → 1，尚未提交 | Undo。grade = 50，passed = 0。 |
+| 同样两项修改，随后记录 T1 提交 | Redo。grade = 70，passed = 1。 |
 
 理解起来并不复杂：
 

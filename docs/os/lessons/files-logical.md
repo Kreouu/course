@@ -79,14 +79,32 @@ $$
 
 课件第419页将文件系统分为三个层次。
 
-**文件系统接口**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<strong>文件系统接口</strong>
+<small>
 open、read、write、close等操作
-
-**对象操纵和管理的软件**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
+<strong>对象操纵和管理的软件</strong>
+<small>
 目录管理、存储空间分配、文件保护等
-
-**对象及其属性**
+</small>
+</div>
+<div class="lesson-layout-row">
+<span class="lesson-layout-arrow" aria-hidden="true">↓</span>
+</div>
+<div class="lesson-flow-node">
+<strong>对象及其属性</strong>
+<small>
 文件、目录及对应的属性信息
+</small>
+</div>
+</figure>
 
 ### Linux虚拟文件系统 VFS（P420）
 
@@ -142,14 +160,28 @@ fclose(fp);
 
 课件将这一过程称为文件操作三部曲：
 
-**打开**
+<figure class="lesson-visual lesson-layout">
+<div class="lesson-flow-node">
+<strong>打开</strong>
+<small>
 建立数据结构
-
-**读写**
+</small>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<strong>读写</strong>
+<small>
 访问文件内容
-
-**关闭**
+</small>
+</div>
+<span class="lesson-layout-arrow" aria-hidden="true">→</span>
+<div class="lesson-flow-node">
+<strong>关闭</strong>
+<small>
 释放相关资源
+</small>
+</div>
+</figure>
 
 补充理解：现代系统中关闭文件不一定意味着全部数据立即持久化到磁盘，这与第五章的延迟写机制有关。
 
@@ -223,21 +255,15 @@ fclose(fp);
 
 假设每条学生记录占用100B，第一条记录从文件的第0字节开始。
 
-偏移 {i*100}
-R0
-100B
-
-偏移 {i*100}
-R1
-100B
-
-偏移 {i*100}
-R2
-100B
-
-偏移 {i*100}
-R3
-100B
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>R0</strong><small>偏移 0</small></div>
+    <div class="lesson-flow-node"><strong>R1</strong><small>偏移 100</small></div>
+    <div class="lesson-flow-node"><strong>R2</strong><small>偏移 200</small></div>
+    <div class="lesson-flow-node"><strong>R3</strong><small>偏移 300</small></div>
+  </div>
+  <figcaption>每条记录占 100 B，偏移以字节为单位。</figcaption>
+</figure>
 
 记录编号从0开始，所有记录等长。
 
@@ -327,7 +353,39 @@ $$
 
 解决方法是额外建立一张索引表，记录每条记录的关键字与它在文件中位置的对应关系。
 
-根据PPT第428页关键字索引表原理构造的学号查询示例。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 205" role="img" aria-label="根据PPT第428页关键字索引表原理构造的学号查询示例。">
+    <text x="73" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">索引表</text>
+    <text x="260" y="17" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">变长记录文件</text>
+    <rect x="5" y="29" width="82" height="38" fill="#6489B6" fill-opacity="0.08" stroke="#8191A3"/>
+    <rect x="87" y="29" width="55" height="38" fill="#6489B6" fill-opacity="0.08" stroke="#8191A3"/>
+    <text x="46" y="53" text-anchor="middle" font-size="12" fill="currentColor">240001</text>
+    <text x="114" y="53" text-anchor="middle" font-size="12" fill="currentColor">0</text>
+    <rect x="5" y="68" width="82" height="38" fill="#6489B6" fill-opacity="0.08" stroke="#8191A3"/>
+    <rect x="87" y="68" width="55" height="38" fill="#6489B6" fill-opacity="0.08" stroke="#8191A3"/>
+    <text x="46" y="92" text-anchor="middle" font-size="12" fill="currentColor">240002</text>
+    <text x="114" y="92" text-anchor="middle" font-size="12" fill="currentColor">60</text>
+    <rect x="5" y="107" width="82" height="38" fill="#6489B6" fill-opacity="0.26" stroke="#8191A3"/>
+    <rect x="87" y="107" width="55" height="38" fill="#6489B6" fill-opacity="0.26" stroke="#8191A3"/>
+    <text x="46" y="131" text-anchor="middle" font-size="12" fill="currentColor">240003</text>
+    <text x="114" y="131" text-anchor="middle" font-size="12" fill="currentColor">160</text>
+    <rect x="5" y="146" width="82" height="38" fill="#6489B6" fill-opacity="0.08" stroke="#8191A3"/>
+    <rect x="87" y="146" width="55" height="38" fill="#6489B6" fill-opacity="0.08" stroke="#8191A3"/>
+    <text x="46" y="170" text-anchor="middle" font-size="12" fill="currentColor">240004</text>
+    <text x="114" y="170" text-anchor="middle" font-size="12" fill="currentColor">200</text>
+    <rect x="216" y="29.0" width="116" height="28.799999999999997" fill="#6489B6" fill-opacity="0.1" stroke="#8191A3"/>
+    <text x="274" y="47.4" font-size="11" text-anchor="middle" fill="currentColor">记录0 · 60B</text>
+    <rect x="216" y="57.8" width="116" height="48.0" fill="#6489B6" fill-opacity="0.1" stroke="#8191A3"/>
+    <text x="274" y="85.8" font-size="11" text-anchor="middle" fill="currentColor">记录1 · 100B</text>
+    <rect x="216" y="105.8" width="116" height="19.2" fill="#29966D" fill-opacity="0.3" stroke="#29966D"/>
+    <text x="274" y="119.39999999999999" font-size="11" text-anchor="middle" fill="currentColor">记录2 · 40B</text>
+    <rect x="216" y="125.0" width="116" height="57.599999999999994" fill="#6489B6" fill-opacity="0.1" stroke="#8191A3"/>
+    <text x="274" y="157.8" font-size="11" text-anchor="middle" fill="currentColor">记录3 · 120B</text>
+    <path d="M142 126 C180 126 180 114 216 114" stroke="#29966D" stroke-width="2" fill="none"/>
+    <path d="M209 110 L216 114 L209 118" stroke="#29966D" stroke-width="2" fill="none"/>
+  </svg>
+  <figcaption>根据PPT第428页关键字索引表原理构造的学号查询示例。</figcaption>
+</figure>
 
 查询学号240003时，先在索引表找到它，得到偏移160，再将读指针移动到160处读取记录。
 
@@ -347,16 +405,11 @@ $$
 
 索引顺序文件的设计思想是：**不再为每条记录建立索引，而是为一组记录建立一个索引项。**
 
-分组索引表
-
-**1～4**
-第组位置
-
-**5～8**
-第组位置
-
-**9～12**
-第组位置
+| 索引项 | 负责的记录 | 指向 |
+| --- | --- | --- |
+| 1 | 1–4 | 第 1 组起点 |
+| 2 | 5–8 | 第 2 组起点 |
+| 3 | 9–12 | 第 3 组起点 |
 
 查找记录7：先通过索引找到第2组，再在组内依次查找5、6、7。
 
