@@ -131,13 +131,23 @@ Asynchronism
 
 当 A 的时间片用完时，操作系统保存 A 当前的 CPU 执行现场，将 CPU 分配给 B；当再次调度 A 时，恢复 A 的执行现场，从之前的位置继续执行。
 
-执行进程 A
-
-保存 A 的执行现场
-
-恢复 B 的执行现场
-
-执行进程 B
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>执行进程 A</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>保存 A 的执行现场</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>恢复 B 的执行现场</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>执行进程 B</strong></div>
+  </div>
+</figure>
 
 这称为进程上下文切换（Context Switch），其实现细节会在第二章讲解。
 

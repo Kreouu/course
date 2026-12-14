@@ -348,20 +348,19 @@ while (true) {
 }
 ```
 
-**P(mutex)**
-申请临界资源
-
-进入区
-
-**critical_section()**
-访问临界资源
-
-临界区
-
-**V(mutex)**
-释放临界资源
-
-退出区
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>进入区</strong><small>P(mutex) 申请临界资源</small></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>临界区</strong><small>critical_section() 访问临界资源</small></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>退出区</strong><small>V(mutex) 释放临界资源</small></div>
+  </div>
+</figure>
 
 **remainder_section()**
 执行其他任务
@@ -611,14 +610,19 @@ Process B {
 - PO：从 B 取出数据并打印。
 - 要求：每个数据必须且只打印一次，不得漏打或重复打印。
 
-**PI**
-输入进程
-
-**B**
-容量为 1
-
-**PO**
-打印进程
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>PI</strong><small>输入进程</small></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>写入</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong><small>缓冲区，容量为 1</small></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>取出并打印</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>PO</strong><small>打印进程</small></div>
+  </div>
+</figure>
 
 ### 分析两种同步关系
 

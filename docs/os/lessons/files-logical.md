@@ -301,17 +301,15 @@ $$
 
 假设每条记录中包含一段个人简介，那么每条记录的长度就可能不同。
 
-**R0**
-60B
-
-**R1**
-100B
-
-**R2**
-40B
-
-**R3**
-120B
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>R0</strong><small>60 B</small></div>
+    <div class="lesson-flow-node"><strong>R1</strong><small>100 B</small></div>
+    <div class="lesson-flow-node"><strong>R2</strong><small>40 B</small></div>
+    <div class="lesson-flow-node"><strong>R3</strong><small>120 B</small></div>
+  </div>
+  <figcaption>每条记录的长度可以不同。图中给出按文件顺序存放的四条记录。</figcaption>
+</figure>
 
 示例中的长度已包含必要的记录管理开销。
 

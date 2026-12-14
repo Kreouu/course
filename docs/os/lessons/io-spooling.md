@@ -20,28 +20,27 @@ kind: knowledge
 
 但磁盘不同。进程A可以读取100号盘块，进程B可以读取200号盘块。即使物理磁盘依次完成这些请求，也不影响两个进程各自使用磁盘。
 
-**独占设备：打印机**
+<figure class="lesson-visual lesson-flow">
+  <strong>独占设备：打印机</strong>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>进程 A</strong><small>独占</small></div>
+    <div class="lesson-flow-node"><strong>进程 B</strong><small>独占</small></div>
+  </div>
+  <figcaption>从左往右看。A 完成并释放打印机后，B 才能使用。</figcaption>
+</figure>
 
-进程A独占
-进程B独占
-
-A释放设备后，B才能获得设备。
-
-**共享设备：磁盘**
-
-A
-
-B
-
-A
-
-B
-
-B
-
-A
-
-多个进程可以同时拥有磁盘的使用权，具体访问请求交替执行。
+<figure class="lesson-visual lesson-flow">
+  <strong>共享设备：磁盘</strong>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+  </div>
+  <figcaption>每格表示磁盘服务了哪个进程的请求。A、B 都可以使用磁盘，设备依次处理请求。</figcaption>
+</figure>
 
 这里的共享并不意味着物理设备必须同时执行多个操作。只要多个进程能够在同一时间段内共同使用该设备，就属于共享设备。
 

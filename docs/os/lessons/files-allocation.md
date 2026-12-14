@@ -103,13 +103,13 @@ PPT第439页原例：
 
 文件A占用4、6、11号磁盘块，文件B占用9、10、5号磁盘块。
 
-**文件A目录项**
-首块号：4
-
-**文件B目录项**
-首块号：9
-
-文件分配表 FAT
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>文件 A 目录项</strong><small>首块号 4</small></div>
+    <div class="lesson-flow-node"><strong>文件 B 目录项</strong><small>首块号 9</small></div>
+  </div>
+  <figcaption>目录项给出首块号，接下来用文件分配表（FAT）查每一块的后继块号。</figcaption>
+</figure>
 
 | 数组下标（盘块号） | FAT表项（后继块号） | 所属文件 |
 | --- | --- | --- |

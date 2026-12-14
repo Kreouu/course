@@ -376,13 +376,15 @@ block():
 
 以上为根据课堂原理整理的示意伪代码，并非具体内核源码。
 
-**执行态**
-占用 CPU
-
-**阻塞态**
-等待事件
-
-执行 block()，主动释放 CPU 使用权。
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>执行态</strong><small>占用 CPU</small></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>执行 block()，释放 CPU</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>阻塞态</strong><small>等待事件</small></div>
+  </div>
+</figure>
 
 老师在课件上特别强调：
 
@@ -418,14 +420,19 @@ wakeup(P):
 
 唤醒后是否立即进行调度、能否抢占当前进程，由具体调度策略决定。
 
-**阻塞态**
-
-**就绪态**
-
-**执行态**
-
-wakeup()：事件发生
-调度：获得 CPU
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>阻塞态</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>事件发生，wakeup()</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>就绪态</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>被调度，获得 CPU</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>执行态</strong></div>
+  </div>
+</figure>
 
 老师强调的另一条结论：
 

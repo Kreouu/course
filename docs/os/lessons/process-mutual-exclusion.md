@@ -309,23 +309,19 @@ A 正在使用
 
 即使临界资源一直被正常释放，如果每次都是其他进程抢先获得资源，某个进程也可能永远无法进入临界区。
 
-进程 A、B、C 均申请使用资源
-
-A
-
-B
-
-A
-
-B
-
-A
-
-B
-
-C 一直等待，始终无法进入临界区。
-
-这种现象称为饥饿（Starvation）。
+<figure class="lesson-visual lesson-flow">
+  <strong>临界区获准进入的顺序（从左到右）</strong>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong></div>
+    <div class="lesson-flow-node"><strong>…</strong></div>
+  </div>
+  <figcaption>A、B、C 都在申请。若总是 A、B 先获准进入，C 会一直等待，这就是饥饿（Starvation）。</figcaption>
+</figure>
 
 有限等待就是为了避免这类无限期等待问题。
 
@@ -339,33 +335,31 @@ while (busy);  // 不断检查，忙等待
 
 上面的代码虽然没有执行有效任务，但仍然占用 CPU 时间。
 
-**忙等待（Busy Waiting）**
+下面两条时间轴从左往右看，每格表示一段 CPU 时间。A 正在使用临界资源，B 想进入临界区，C 是另一个可运行的进程。
 
-A
+<figure class="lesson-visual lesson-flow">
+  <strong>忙等待（Busy Waiting）</strong>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong><small>空转</small></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong><small>空转</small></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+  </div>
+  <figcaption>B 在拿到 CPU 时反复检查资源是否可用，消耗了 CPU 时间。</figcaption>
+</figure>
 
-B空转
-
-A
-
-B空转
-
-A
-
-B 反复检查资源状态，消耗CPU时间。
-
-**让权等待**
-
-A
-
-C
-
-A
-
-C
-
-A
-
-B 进入阻塞态，CPU可用于执行其他任务。
+<figure class="lesson-visual lesson-flow">
+  <strong>让权等待</strong>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>C</strong></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>C</strong></div>
+    <div class="lesson-flow-node"><strong>A</strong></div>
+  </div>
+  <figcaption>B 进入阻塞态，原本用于空转的 CPU 时间可以交给 C 执行其他任务。</figcaption>
+</figure>
 
 **忙则等待与让权等待不是同一个原则。**
 

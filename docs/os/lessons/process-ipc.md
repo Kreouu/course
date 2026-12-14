@@ -230,21 +230,12 @@ Receive(X, a)
 
 老师 PPT 中的消息缓冲区包含四个字段。
 
-Message Buffer
-
-sender
-发送者进程标识符
-
-size
-消息长度
-
-text
-消息正文
-
-next
-指向下一个消息缓冲区的指针
-
-依据 PPT 第159页的原始结构图整理。
+| 消息缓冲区字段 | 含义 |
+| --- | --- |
+| `sender` | 发送者进程标识符 |
+| `size` | 消息长度 |
+| `text` | 消息正文 |
+| `next` | 指向下一个消息缓冲区的指针 |
 
 其中 next 指针可以将多个消息缓冲区组织成链表，形成消息队列。
 
@@ -295,16 +286,20 @@ Receive(mailbox, msg);
 
 ### 信箱的组成（往年填空题）
 
-**信箱说明（HEAD）**
-信箱标识、容量、管理信息等
-
-信箱体（BODY）
-
-消息单元 0
-
-消息单元 1
-
-消息单元 n
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>信箱说明（HEAD）</strong><small>信箱标识、容量及管理信息</small></div>
+  </div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>信箱体（BODY）</strong></div>
+  </div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>消息单元 0</strong></div>
+    <div class="lesson-flow-node"><strong>消息单元 1</strong></div>
+    <div class="lesson-flow-node"><strong>…</strong></div>
+    <div class="lesson-flow-node"><strong>消息单元 n</strong></div>
+  </div>
+</figure>
 
 信箱由**信箱说明和信箱体**两部分组成。
 

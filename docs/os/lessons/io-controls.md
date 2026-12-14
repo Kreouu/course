@@ -256,17 +256,16 @@ while (!device_ready()) {
 data = read_device();
 ```
 
-查询
-
-查询
-
-查询
-
-查询
-
-传送
-
-CPU一直忙于查询，直到设备准备好。
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>查询</strong></div>
+    <div class="lesson-flow-node"><strong>查询</strong></div>
+    <div class="lesson-flow-node"><strong>查询</strong></div>
+    <div class="lesson-flow-node"><strong>查询</strong></div>
+    <div class="lesson-flow-node"><strong>传送</strong></div>
+  </div>
+  <figcaption>从左往右看。CPU 反复查询，设备就绪后才传送数据。</figcaption>
+</figure>
 
 如果设备需要等待100ms才能准备好，CPU可能就在这个循环中浪费100ms。
 
@@ -391,29 +390,11 @@ CPU安排好通道程序后，就可以执行其他工作，通道负责执行�
 | WRITE | 0 | 0 | 250 | 1850 |
 | WRITE | 1 | 1 | 250 | 726 |
 
-记录1字符
-
-80字符
-地址813
-
-140字符
-地址1034
-
-60字符
-地址5830
-
-记录2字符
-
-300字符
-地址2000
-
-记录3字符
-
-250字符
-地址1850
-
-250字符
-地址726
+| 输出记录 | 按顺序传送的内存片段 | 长度 |
+| --- | --- | --- |
+| 记录 1 | 地址 813（80 字符）→ 地址 1034（140 字符）→ 地址 5830（60 字符） | 280 字符 |
+| 记录 2 | 地址 2000（300 字符） | 300 字符 |
+| 记录 3 | 地址 1850（250 字符）→ 地址 726（250 字符） | 500 字符 |
 
 前三条指令虽然从不同内存位置读取数据，但记录结束位直到第三条才置1，所以它们组成同一个280字符的记录。
 
@@ -469,16 +450,19 @@ CPU可以先将数据写入缓冲区，再继续执行其他工作，输出设�
 
 系统为设备和用户进程之间设置一个缓冲区。
 
-I/O设备
-
-T
-
-缓冲区
-
-M
-
-工作区
-处理 C
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>I/O 设备</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>输入耗时 T</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>缓冲区</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>复制耗时 M</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>进程工作区</strong><small>CPU 处理耗时 C</small></div>
+  </div>
+</figure>
 
 三个时间分别表示：
 
@@ -700,13 +684,12 @@ PPT第387页中，缓冲区具有三种状态：
 
 ### 四种工作方式
 
-收容输入
-
-提取输入
-
-收容输出
-
-提取输出
+| 操作 | 流转路径 |
+| --- | --- |
+| 收容输入 | 空缓冲队列 → 设备写入数据 → 输入队列 |
+| 提取输入 | 输入队列 → 用户进程读取 → 空缓冲队列 |
+| 收容输出 | 空缓冲队列 → 用户进程写入 → 输出队列 |
+| 提取输出 | 输出队列 → 设备取走数据 → 空缓冲队列 |
 
 <figure class="lesson-visual">
   <svg viewBox="0 0 340 253" role="img" aria-label="缓冲池的四种操作对应四条不同的数据流转路径。">

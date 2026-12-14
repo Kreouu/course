@@ -236,14 +236,14 @@ $$
 
 解决方法：将页表也进行分页，再建立一张外层页表，记录各个下级页表的位置。
 
-外层页号
-10位
-
-内层页号
-10位
-
-页内偏移
-12位
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>外层页号</strong><small>10 位</small></div>
+    <div class="lesson-flow-node"><strong>内层页号</strong><small>10 位</small></div>
+    <div class="lesson-flow-node"><strong>页内偏移</strong><small>12 位</small></div>
+  </div>
+  <figcaption>该例中，32 位逻辑地址从高位到低位分为三段。</figcaption>
+</figure>
 
 <figure class="lesson-visual">
   <svg viewBox="0 0 340 166" role="img" aria-label="先用 P1 定位二级页表，再用 P2 查页框号，最后按 W 找到页内数据。">

@@ -21,19 +21,16 @@ kind: knowledge
 
 因此，现代操作系统将进程的两个基本属性分开。
 
-**传统进程**
-
-资源分配
-
-调度与分派
-
-两个基本属性分离
-
-进程
-资源分配的基本单位
-
-线程
-调度和分派的基本单位
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>传统进程</strong><small>既分配资源，也参与 CPU 调度</small></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>两个基本属性分离</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>进程</strong><small>资源分配的基本单位</small></div>
+    <div class="lesson-flow-node"><strong>线程</strong><small>CPU 调度和分派的基本单位</small></div>
+  </div>
+</figure>
 
 引入线程后，资源的拥有者与 CPU 的执行实体相分离。
 

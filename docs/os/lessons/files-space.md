@@ -402,11 +402,17 @@ UNIX的解决方案是：**将一个大栈拆成多个小组，只把栈顶的�
 
 所以inode需要维护硬链接计数。
 
-passwd.txt
-
-pwd.txt
-
-inode硬链接计数
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>passwd.txt</strong></div>
+    <div class="lesson-flow-node"><strong>pwd.txt</strong></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>两个文件名指向同一个 inode</div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>inode</strong><small>硬链接计数 = 2</small></div>
+  </div>
+  <figcaption>删除其中一个名字后，硬链接计数减为 1，另一个名字仍能访问内容。</figcaption>
+</figure>
 
 Linux中的 `rm` 删除的是目录入口，其底层涉及 `unlink` 等操作。只有硬链接计数为0，并且没有其他打开引用时，文件占用的空间才能真正被回收。
 

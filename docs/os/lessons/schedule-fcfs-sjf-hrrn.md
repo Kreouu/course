@@ -59,25 +59,16 @@ Short Job First / Short Process First，对应 PPT 第194～195页。
 
 用于作业调度称为 SJF，用于进程调度称为 SPF。
 
-当前就绪队列中的进程及服务时间
-
-A
-
-8
-
-B
-
-2
-
-C
-
-4
-
-D
-
-6
-
-假设所有进程均已到达，执行顺序为 B → C → D → A。
+<figure class="lesson-visual lesson-flow">
+  <strong>就绪队列中的进程及服务时间</strong>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>A</strong><small>8</small></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>B</strong><small>2</small></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>C</strong><small>4</small></div>
+    <div class="lesson-flow-node"><strong>D</strong><small>6</small></div>
+  </div>
+  <figcaption>假设四个进程都已到达，优先执行服务时间最短的 B。执行顺序为 B → C → D → A。</figcaption>
+</figure>
 
 特点是有利于短作业，可以降低平均等待时间，但服务时间难以准确估计，而且长作业可能发生饥饿。
 

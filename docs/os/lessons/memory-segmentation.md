@@ -66,11 +66,13 @@ PPT 第321页原表：
 
 假设32位逻辑地址，高16位为段号，低16位为段内偏移。
 
-段号 S
-31～16位
-
-段内偏移 W
-15～0位
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>段号 S</strong><small>第 31～16 位</small></div>
+    <div class="lesson-flow-node"><strong>段内偏移 W</strong><small>第 15～0 位</small></div>
+  </div>
+  <figcaption>该例的分段逻辑地址格式。</figcaption>
+</figure>
 
 分段地址转换有两次越界检查：
 
@@ -160,11 +162,14 @@ $$
 - 分段负责逻辑地址空间管理。
 - 分页负责物理内存分配。
 
-段号 S
-
-页号 P
-
-页内偏移 W
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>段号 S</strong></div>
+    <div class="lesson-flow-node"><strong>页号 P</strong></div>
+    <div class="lesson-flow-node"><strong>页内偏移 W</strong></div>
+  </div>
+  <figcaption>段页式逻辑地址从高位到低位有三个字段。</figcaption>
+</figure>
 
 <figure class="lesson-visual">
   <svg viewBox="0 0 340 168" role="img" aria-label="段页式地址转换依次经过段表、段内页表和物理页框。">
