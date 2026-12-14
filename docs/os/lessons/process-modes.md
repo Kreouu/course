@@ -14,7 +14,39 @@ kind: knowledge
 
 首先回顾计算机硬件系统的基本组成。
 
-根据课件第50页的硬件架构图简化重绘。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 350 200" role="img" aria-label="CPU、内存和显示、键盘、磁盘控制器都连接系统总线。每个控制器再连接对应外设。">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".65">
+      <path d="M125 45V72 M211 45V72 M297 45V72"/>
+      <path d="M59 90H76V167 M32 150V167 M125 108V167 M211 108V167 M297 108V167"/>
+    </g>
+    <g fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".5">
+      <rect x="87" y="8" width="76" height="37" rx="4"/>
+      <rect x="173" y="8" width="76" height="37" rx="4"/>
+      <rect x="259" y="8" width="76" height="37" rx="4"/>
+      <rect x="7" y="167" width="330" height="26" rx="4"/>
+    </g>
+    <g fill="#7296CC" fill-opacity=".2" stroke="#7296CC">
+      <rect x="6" y="72" width="53" height="36" rx="4"/>
+      <rect x="6" y="119" width="53" height="31" rx="4"/>
+      <rect x="87" y="72" width="76" height="36" rx="4"/>
+      <rect x="173" y="72" width="76" height="36" rx="4"/>
+      <rect x="259" y="72" width="76" height="36" rx="4"/>
+    </g>
+    <g fill="currentColor" font-size="13" text-anchor="middle">
+      <text x="125" y="31">显示器</text>
+      <text x="211" y="31">键盘</text>
+      <text x="297" y="31">磁盘</text>
+      <text x="32" y="95">CPU</text>
+      <text x="32" y="139">内存</text>
+      <text x="125" y="87">显示<tspan x="125" dy="14">控制器</tspan></text>
+      <text x="211" y="87">键盘<tspan x="211" dy="14">控制器</tspan></text>
+      <text x="297" y="87">磁盘<tspan x="297" dy="14">控制器</tspan></text>
+      <text x="172" y="185">系统总线（Bus）</text>
+    </g>
+  </svg>
+  <figcaption>根据课件第 50 页的硬件架构图简化重绘。</figcaption>
+</figure>
 
 CPU、内存及各种设备控制器通过总线进行信息交换。CPU 执行机器指令，就能够控制这些硬件。
 

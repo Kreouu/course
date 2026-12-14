@@ -85,7 +85,31 @@ while (true) {
 
 这种算法可以保证数据访问安全，但存在一个明显缺点：读者之间也被强制互斥。
 
-假设各读操作耗时相同，允许读者并发可以明显提高资源访问效率。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 172" role="img" aria-label="假设各读操作耗时相同，允许读者并发可以明显提高资源访问效率。">
+    <text x="5" y="13" font-size="11" font-weight="bold" fill="currentColor">算法一：读者串行访问</text>
+    <text x="30" y="34" text-anchor="end" font-size="10" fill="currentColor">R1</text>
+    <rect x="42" y="22" width="90" height="15" rx="2" fill="#4D85D4"/>
+    <text x="87" y="33" font-size="9" fill="white" text-anchor="middle">读取</text>
+    <text x="30" y="52" text-anchor="end" font-size="10" fill="currentColor">R2</text>
+    <rect x="134" y="40" width="90" height="15" rx="2" fill="#4D85D4"/>
+    <text x="179" y="51" font-size="9" fill="white" text-anchor="middle">读取</text>
+    <text x="30" y="70" text-anchor="end" font-size="10" fill="currentColor">R3</text>
+    <rect x="226" y="58" width="90" height="15" rx="2" fill="#4D85D4"/>
+    <text x="271" y="69" font-size="9" fill="white" text-anchor="middle">读取</text>
+    <text x="5" y="100" font-size="11" font-weight="bold" fill="currentColor">目标：读者并发访问</text>
+    <text x="30" y="121" text-anchor="end" font-size="10" fill="currentColor">R1</text>
+    <rect x="42" y="109" width="90" height="15" rx="2" fill="#4D85D4"/>
+    <text x="87" y="120" font-size="9" fill="white" text-anchor="middle">读取</text>
+    <text x="30" y="139" text-anchor="end" font-size="10" fill="currentColor">R2</text>
+    <rect x="42" y="127" width="90" height="15" rx="2" fill="#4D85D4"/>
+    <text x="87" y="138" font-size="9" fill="white" text-anchor="middle">读取</text>
+    <text x="30" y="157" text-anchor="end" font-size="10" fill="currentColor">R3</text>
+    <rect x="42" y="145" width="90" height="15" rx="2" fill="#4D85D4"/>
+    <text x="87" y="156" font-size="9" fill="white" text-anchor="middle">读取</text>
+  </svg>
+  <figcaption>假设各读操作耗时相同，允许读者并发可以明显提高资源访问效率。</figcaption>
+</figure>
 
 所以，该算法不是因为数据错误而不正确，而是**不能满足读者之间允许并发的要求**。
 
@@ -105,6 +129,29 @@ int readcount = 0;
 readcount 用于记录已经进入读者群体、尚未完成退出操作的读者数量。
 
 ### 第一个读者与最后一个读者
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 176" role="img" aria-label="第一位读者取得写锁，最后一位读者离开时释放写锁。">
+    <text x="30" y="30" font-size="11" text-anchor="end" fill="currentColor">R1</text>
+    <rect x="44" y="15" width="129" height="22" rx="3" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="108.5" y="30" font-size="10" text-anchor="middle" fill="white">读取</text>
+    <text x="30" y="57" font-size="11" text-anchor="end" fill="currentColor">R2</text>
+    <rect x="87" y="42" width="172" height="22" rx="3" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="173" y="57" font-size="10" text-anchor="middle" fill="white">读取</text>
+    <text x="30" y="84" font-size="11" text-anchor="end" fill="currentColor">R3</text>
+    <rect x="130" y="69" width="172" height="22" rx="3" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="216" y="84" font-size="10" text-anchor="middle" fill="white">读取</text>
+    <text x="30" y="112" font-size="10" text-anchor="end" fill="currentColor">写锁</text>
+    <rect x="44" y="96" width="258" height="25" rx="3" fill="#C18845" fill-opacity=".8"/>
+    <text x="173" y="112" font-size="11" text-anchor="middle" fill="white">wmutex 被读者群体占用</text>
+    <path d="M44 121 V144 M302 121 V144" stroke="currentColor" opacity=".6"/>
+    <text x="44" y="157" font-size="10" fill="currentColor">P(wmutex)</text>
+    <text x="302" y="157" font-size="10" text-anchor="end" fill="currentColor">V(wmutex)</text>
+    <text x="44" y="171" font-size="10" fill="currentColor">第一个读者</text>
+    <text x="302" y="171" font-size="10" text-anchor="end" fill="currentColor">最后一个读者</text>
+  </svg>
+  <figcaption>第一位读者取得写锁，最后一位读者离开时释放写锁。</figcaption>
+</figure>
 
 第一个读者到来时，必须申请 wmutex，防止写者进入。
 
@@ -425,6 +472,26 @@ V(rmutex);
 要求正常运行时不能产生死锁，并且 F 的并发度要高。
 
 ??? note "展开讲解或参考解"
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 142" role="img" aria-label="需先读再写的进程，读完要先退出读者组，再申请独占写锁。">
+    <rect x="4" y="4" width="100" height="50" rx="5" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="54" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P1</text>
+    <text x="54" y="41" font-size="11" text-anchor="middle" fill="currentColor">只读</text>
+    <path d="M54 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="115" y="4" width="100" height="50" rx="5" fill="#C18845" fill-opacity=".14" stroke="#C18845"/>
+    <text x="165" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P2</text>
+    <text x="165" y="41" font-size="11" text-anchor="middle" fill="currentColor">只写</text>
+    <path d="M165 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="226" y="4" width="100" height="50" rx="5" fill="#9270C2" fill-opacity=".14" stroke="#9270C2"/>
+    <text x="276" y="23" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">P3</text>
+    <text x="276" y="41" font-size="11" text-anchor="middle" fill="currentColor">先读后写</text>
+    <path d="M276 54 L165 92" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="100" y="92" width="130" height="42" rx="5" fill="#888888" fill-opacity=".12" stroke="#888888"/>
+    <text x="165" y="118" font-size="12" text-anchor="middle" fill="currentColor">共享表格 F</text>
+  </svg>
+  <figcaption>需先读再写的进程，读完要先退出读者组，再申请独占写锁。</figcaption>
+</figure>
 
     仍采用标准读者—写者算法。将读者的进入和退出操作分别封装成两个过程。
 

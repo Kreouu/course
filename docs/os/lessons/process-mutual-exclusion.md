@@ -37,6 +37,38 @@ kind: knowledge
 
 例如两个进程都要使用打印机，一个进程正在打印时，另一个进程必须等待。
 
+<figure class="lesson-visual">
+  <strong>访问同一临界资源</strong>
+  <svg viewBox="0 0 320 100" role="img" aria-label="访问同一临界资源">
+    <rect x="12" y="3" width="126" height="30" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="75" y="22" font-size="11" text-anchor="middle" fill="currentColor">进程 A</text>
+    <path d="M75 33 L160 63" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="182" y="3" width="126" height="30" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="245" y="22" font-size="11" text-anchor="middle" fill="currentColor">进程 B</text>
+    <path d="M245 33 L160 63" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="97" y="63" width="126" height="32" rx="4" fill="#C18845" fill-opacity=".14" stroke="#C18845"/>
+    <text x="160" y="83" font-size="11" text-anchor="middle" fill="currentColor">临界资源 R1</text>
+  </svg>
+  <figcaption>必须互斥执行相应临界区。</figcaption>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>访问不同临界资源</strong>
+  <svg viewBox="0 0 320 100" role="img" aria-label="访问不同临界资源">
+    <rect x="12" y="3" width="126" height="30" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="75" y="22" font-size="11" text-anchor="middle" fill="currentColor">进程 A</text>
+    <path d="M75 33 L75 63" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="182" y="3" width="126" height="30" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="245" y="22" font-size="11" text-anchor="middle" fill="currentColor">进程 B</text>
+    <path d="M245 33 L245 63" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="12" y="63" width="126" height="32" rx="4" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="75" y="83" font-size="11" text-anchor="middle" fill="currentColor">临界资源 R1</text>
+    <rect x="182" y="63" width="126" height="32" rx="4" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="245" y="83" font-size="11" text-anchor="middle" fill="currentColor">临界资源 R2</text>
+  </svg>
+  <figcaption>资源相互独立，两个临界区可以并发执行。</figcaption>
+</figure>
+
 互斥强调的是：**不能同时做。**
 
 ### 直接相互制约关系——同步
@@ -541,6 +573,15 @@ qturn = true
 while (pturn);
 等待 P 撤销意愿
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 320 65" role="img" aria-label="双方先设置标志再检查对方，会同时等待，即使临界区本身空闲。">
+    <path d="M70 7 H250 m-8 -4 l8 4 l-8 4 M250 38 H70 m8 -4 l-8 4 l8 4" stroke="#C84646" stroke-width="1.7" fill="none"/>
+    <text x="160" y="24" font-size="10" text-anchor="middle" fill="currentColor">P 等 Q</text>
+    <text x="160" y="56" font-size="10" text-anchor="middle" fill="currentColor">Q 等 P</text>
+  </svg>
+  <figcaption>双方先设置标志再检查对方，会同时等待，即使临界区本身空闲。</figcaption>
+</figure>
+
 **临界区空闲，两个进程均无法进入**
 
 | 原则 | 是否满足 |
@@ -772,9 +813,15 @@ TS 与 SWAP 的核心思想相同：通过硬件原子操作实现加锁。两�
 
 对应课件第 100 页。
 
-各算法满足同步原则的情况
+| 算法 | 空闲让进 | 忙则等待 | 有限等待 | 让权等待 |
+|---|---|---|---|---|
+| 按需访问 | 满足 | 不满足 | 不保证 | 不满足 |
+| 轮询法 | 不满足 | 满足 | 不保证 | 不满足 |
+| 访前先看 | 不满足 | 满足 | 不保证 | 不满足 |
+| Peterson | 满足 | 满足 | 满足 | 不满足 |
+| SWAP / TS | 满足 | 满足 | 不保证 | 不满足 |
 
-对照课件第95～100页及上述教学模型整理。有限等待一列为不保证时也标记为叉号。
+对照课件第 95～100 页及本节的教学模型整理。
 
 | 算法 | 核心问题 |
 |---|---|

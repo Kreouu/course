@@ -196,6 +196,41 @@ I/O通道本质上是一个专门负责输入输出的处理器，拥有自己�
 
 ### 单通路与多通路I/O系统（P377～378）
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 181" role="img" aria-label="单通路与多通路设备到主存的连接方式。">
+    <text x="85" y="14" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">单通路</text>
+    <rect x="45" y="26" width="80" height="26" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="85" y="43" text-anchor="middle" font-size="10" fill="currentColor">主存</text>
+    <rect x="6" y="75" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="41" y="92" text-anchor="middle" font-size="10" fill="currentColor">通道1</text>
+    <rect x="94" y="75" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="129" y="92" text-anchor="middle" font-size="10" fill="currentColor">通道2</text>
+    <rect x="6" y="139" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="41" y="156" text-anchor="middle" font-size="10" fill="currentColor">控制器1</text>
+    <rect x="94" y="139" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="129" y="156" text-anchor="middle" font-size="10" fill="currentColor">控制器2</text>
+    <g transform="translate(0 0)" fill="none" stroke="#8191A3" stroke-width="1.5">
+      <path d="M85 52 V61 H41 V75 M85 61 H129 V75 M41 102 V139 M129 102 V139"/>
+    </g>
+    <text x="255" y="14" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">多通路</text>
+    <rect x="215" y="26" width="80" height="26" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="255" y="43" text-anchor="middle" font-size="10" fill="currentColor">主存</text>
+    <rect x="176" y="75" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="211" y="92" text-anchor="middle" font-size="10" fill="currentColor">通道1</text>
+    <rect x="264" y="75" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="299" y="92" text-anchor="middle" font-size="10" fill="currentColor">通道2</text>
+    <rect x="176" y="139" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="211" y="156" text-anchor="middle" font-size="10" fill="currentColor">控制器1</text>
+    <rect x="264" y="139" width="70" height="27" rx="3" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="299" y="156" text-anchor="middle" font-size="10" fill="currentColor">控制器2</text>
+    <g transform="translate(170 0)" fill="none" stroke="#8191A3" stroke-width="1.5">
+      <path d="M85 52 V61 H41 V75 M85 61 H129 V75 M41 102 V139 M129 102 V139"/>
+      <path d="M41 102 L129 139 M129 102 L41 139" stroke="#29966D"/>
+    </g>
+  </svg>
+  <figcaption>单通路与多通路设备到主存的连接方式。</figcaption>
+</figure>
+
 单通路中，某设备到主存只有一条可用通路。如果这条通路上的控制器或通道发生故障，设备就可能无法继续使用。
 
 多通路则提供冗余访问路径，一条路径故障后仍可能通过另一条路径访问设备，因此容错性更好。
@@ -258,6 +293,26 @@ CPU一直忙于查询，直到设备准备好。
 中断方式解决了CPU忙等待的问题，但没有解决CPU亲自搬运数据的问题。
 
 DMA（Direct Memory Access）就是将数据搬运工作交给专门的DMA控制器。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 174" role="img" aria-label="CPU 初始化 DMA，实际数据在设备和内存之间传送，完成后 DMA 通知 CPU。">
+    <rect x="115" y="4" width="110" height="36" rx="4" fill="#6489B6" fill-opacity=".15" stroke="#6489B6"/>
+    <text x="170" y="26" font-size="12" text-anchor="middle" fill="currentColor">CPU</text>
+    <rect x="115" y="70" width="110" height="37" rx="4" fill="#6489B6" fill-opacity=".15" stroke="#6489B6"/>
+    <text x="170" y="92" font-size="12" text-anchor="middle" fill="currentColor">DMA控制器</text>
+    <rect x="8" y="130" width="90" height="35" rx="4" fill="#6489B6" fill-opacity=".15" stroke="#6489B6"/>
+    <text x="53" y="152" font-size="12" text-anchor="middle" fill="currentColor">I/O设备</text>
+    <rect x="242" y="130" width="90" height="35" rx="4" fill="#6489B6" fill-opacity=".15" stroke="#6489B6"/>
+    <text x="287" y="152" font-size="12" text-anchor="middle" fill="currentColor">主存</text>
+    <path d="M138 40 V70 m-4 -6 l4 6 l4 -6 M201 70 V40 m-4 6 l4 -6 l4 6" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <text x="126" y="57" text-anchor="end" font-size="10" fill="currentColor">初始化</text>
+    <text x="211" y="57" font-size="10" fill="currentColor">完成中断</text>
+    <path d="M138 107 L53 130 M201 107 L287 130" stroke="#8191A3" stroke-dasharray="3 3" fill="none"/>
+    <path d="M98 147 H242 m-7 -5 l7 5 l-7 5" stroke="#29966D" stroke-width="2.5" fill="none"/>
+    <text x="170" y="140" font-size="10" text-anchor="middle" fill="currentColor">数据直接传送</text>
+  </svg>
+  <figcaption>CPU 初始化 DMA，实际数据在设备和内存之间传送，完成后 DMA 通知 CPU。</figcaption>
+</figure>
 
 CPU只需要提前告诉DMA控制器：
 
@@ -376,6 +431,26 @@ CPU安排好通道程序后，就可以执行其他工作，通道负责执行�
 
 缓冲区相当于两者之间设置的临时数据仓库。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 111" role="img" aria-label="缓冲区暂存 CPU 与外设之间来不及立即处理的数据。">
+    <rect x="5" y="26" width="66" height="50" rx="4" fill="#6489B6" fill-opacity=".15" stroke="#6489B6"/>
+    <text x="38" y="56" font-size="13" text-anchor="middle" fill="currentColor">CPU</text>
+    <rect x="104" y="16" width="132" height="70" rx="4" stroke="#6489B6" fill="none"/>
+    <rect x="111" y="24" width="35" height="23" rx="2" fill="#6489B6" fill-opacity="0.65"/>
+    <rect x="151" y="24" width="35" height="23" rx="2" fill="#6489B6" fill-opacity="0.65"/>
+    <rect x="191" y="24" width="35" height="23" rx="2" fill="#6489B6" fill-opacity="0.65"/>
+    <rect x="111" y="51" width="35" height="23" rx="2" fill="#6489B6" fill-opacity="0.65"/>
+    <rect x="151" y="51" width="35" height="23" rx="2" fill="#6489B6" fill-opacity="0.65"/>
+    <rect x="191" y="51" width="35" height="23" rx="2" fill="#6489B6" fill-opacity="0.08"/>
+    <rect x="270" y="26" width="65" height="50" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="302" y="56" font-size="12" text-anchor="middle" fill="currentColor">设备</text>
+    <path d="M71 51 H104 m-6 -4 l6 4 l-6 4" stroke="#4D85D4" stroke-width="3" fill="none"/>
+    <path d="M236 51 H270 m-6 -4 l6 4 l-6 4" stroke="#29966D" stroke-width="1.5" fill="none"/>
+    <text x="170" y="103" font-size="11" text-anchor="middle" fill="currentColor">缓冲区暂存尚未处理的数据</text>
+  </svg>
+  <figcaption>缓冲区暂存 CPU 与外设之间来不及立即处理的数据。</figcaption>
+</figure>
+
 CPU可以先将数据写入缓冲区，再继续执行其他工作，输出设备按照自己的速度从缓冲区读取数据。
 
 由此可以推导出课件的三个引入原因：
@@ -424,6 +499,28 @@ M
 | 输入、处理重叠 | 设备把下一块写入缓冲区，耗时 T | 处理工作区中的上一块，耗时 C |
 | 两项都完成后 | 把下一块复制到工作区，耗时 M | 下一块就绪后，开始新一轮 |
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 350 155" role="img" aria-label="单缓冲稳定阶段中，输入 T 和处理 C 重叠，之后复制数据耗时 M。">
+    <text x="5" y="47" font-size="11" fill="currentColor">设备</text>
+    <line x1="55" y1="55" x2="325" y2="55" stroke="#888888" stroke-opacity=".3"/>
+    <text x="5" y="83" font-size="11" fill="currentColor">CPU</text>
+    <line x1="55" y1="91" x2="325" y2="91" stroke="#888888" stroke-opacity=".3"/>
+    <text x="5" y="119" font-size="11" fill="currentColor">复制</text>
+    <line x1="55" y1="127" x2="325" y2="127" stroke="#888888" stroke-opacity=".3"/>
+    <rect x="55" y="30" width="225" height="25" rx="2" fill="#4D85D4"/>
+    <text x="167.5" y="46" font-size="11" text-anchor="middle" fill="white">T</text>
+    <rect x="55" y="66" width="180" height="25" rx="2" fill="#29966D"/>
+    <text x="145" y="82" font-size="11" text-anchor="middle" fill="white">C</text>
+    <rect x="280" y="102" width="45" height="25" rx="2" fill="#C18845"/>
+    <text x="302.5" y="118" font-size="10" text-anchor="middle" fill="white">M</text>
+    <path d="M280 20 V135" stroke="#888888" stroke-dasharray="3 3"/>
+    <text x="55" y="146" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="280" y="146" font-size="10" text-anchor="middle" fill="currentColor">10</text>
+    <text x="325" y="146" font-size="10" text-anchor="middle" fill="currentColor">12</text>
+  </svg>
+  <figcaption>单缓冲稳定阶段中，输入 T 和处理 C 重叠，之后复制数据耗时 M。</figcaption>
+</figure>
+
 因此，T 和 C 取较大值，再加上数据复制时间 M：
 
 $$
@@ -439,6 +536,56 @@ $$
 单缓冲的问题是：当缓冲区中的数据还没有复制出去时，设备不能向其中写入新数据。
 
 如果再设置一个缓冲区，就可以交替使用。
+
+<div class="lesson-lab" data-lesson-steps aria-label="双缓冲的两个阶段">
+<div class="lesson-controls" hidden>
+  <button type="button" data-previous>上一步</button>
+  <button type="button" data-next>下一步</button>
+  <button type="button" data-play>播放</button>
+  <button type="button" data-reset>重置</button>
+  <output data-progress aria-live="polite"></output>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>设备写入缓冲区 1，工作区从缓冲区 2 读取</strong>
+  <svg viewBox="0 0 340 155" role="img" aria-label="设备写入缓冲区 1，工作区从缓冲区 2 读取">
+    <rect x="5" y="49" width="72" height="48" rx="4" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="41" y="77" font-size="12" text-anchor="middle" fill="currentColor">I/O设备</text>
+    <rect x="123" y="15" width="94" height="50" rx="4" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="170" y="34" font-size="12" text-anchor="middle" fill="currentColor">缓冲区1</text>
+    <text x="170" y="51" font-size="10" text-anchor="middle" fill="currentColor">正在输入</text>
+    <rect x="123" y="89" width="94" height="50" rx="4" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="170" y="108" font-size="12" text-anchor="middle" fill="currentColor">缓冲区2</text>
+    <text x="170" y="125" font-size="10" text-anchor="middle" fill="currentColor">正在读取</text>
+    <rect x="263" y="49" width="72" height="48" rx="4" fill="#29966D" fill-opacity=".12" stroke="#29966D"/>
+    <text x="299" y="69" font-size="11" text-anchor="middle" fill="currentColor">工作区</text>
+    <text x="299" y="84" font-size="10" text-anchor="middle" fill="currentColor">CPU处理</text>
+    <path d="M77 65 L123 40 m-7 0 l7 0 l-4 6" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <path d="M217 114 L263 81" stroke="#29966D" stroke-width="2" fill="none"/>
+  </svg>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>设备写入缓冲区 2，工作区从缓冲区 1 读取</strong>
+  <svg viewBox="0 0 340 155" role="img" aria-label="设备写入缓冲区 2，工作区从缓冲区 1 读取">
+    <rect x="5" y="49" width="72" height="48" rx="4" fill="#6489B6" fill-opacity=".12" stroke="#6489B6"/>
+    <text x="41" y="77" font-size="12" text-anchor="middle" fill="currentColor">I/O设备</text>
+    <rect x="123" y="15" width="94" height="50" rx="4" fill="#29966D" fill-opacity=".18" stroke="#29966D"/>
+    <text x="170" y="34" font-size="12" text-anchor="middle" fill="currentColor">缓冲区1</text>
+    <text x="170" y="51" font-size="10" text-anchor="middle" fill="currentColor">正在读取</text>
+    <rect x="123" y="89" width="94" height="50" rx="4" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="170" y="108" font-size="12" text-anchor="middle" fill="currentColor">缓冲区2</text>
+    <text x="170" y="125" font-size="10" text-anchor="middle" fill="currentColor">正在输入</text>
+    <rect x="263" y="49" width="72" height="48" rx="4" fill="#29966D" fill-opacity=".12" stroke="#29966D"/>
+    <text x="299" y="69" font-size="11" text-anchor="middle" fill="currentColor">工作区</text>
+    <text x="299" y="84" font-size="10" text-anchor="middle" fill="currentColor">CPU处理</text>
+    <path d="M77 81 L123 114 m-7 -2 l7 2 l-2 -7" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <path d="M217 40 L263 65" stroke="#29966D" stroke-width="2" fill="none"/>
+  </svg>
+</figure>
+</div>
+</div>
 
 由于两个缓冲区交替工作，输入与读取过程的冲突减少，CPU和设备能够更充分地并行。
 
@@ -560,6 +707,27 @@ PPT第387页中，缓冲区具有三种状态：
 收容输出
 
 提取输出
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 253" role="img" aria-label="缓冲池的四种操作对应四条不同的数据流转路径。">
+    <rect x="115" y="9" width="110" height="36" rx="4" fill="#8191A3" fill-opacity=".15" stroke="#8191A3"/>
+    <text x="170" y="32" font-size="12" text-anchor="middle" fill="currentColor">空缓冲队列</text>
+    <rect x="9" y="111" width="110" height="39" rx="4" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="64" y="134" font-size="12" text-anchor="middle" fill="currentColor">输入队列</text>
+    <rect x="221" y="111" width="110" height="39" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="276" y="134" font-size="12" text-anchor="middle" fill="currentColor">输出队列</text>
+    <path d="M129 45 L38 111 m3 -8 l-3 8 l8 -2 M90 111 L157 45 m-8 2 l8 -2 l-2 8" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <path d="M183 45 L250 111 m-2 -8 l2 8 l-8 -2 M302 111 L211 45 m3 8 l-3 -8 l8 2" stroke="#29966D" stroke-width="1.5" fill="none"/>
+    <text x="35" y="64" font-size="10" fill="currentColor">收容输入</text>
+    <text x="90" y="97" font-size="10" fill="currentColor">提取输入</text>
+    <text x="245" y="64" font-size="10" fill="currentColor">提取输出</text>
+    <text x="198" y="97" font-size="10" fill="currentColor">收容输出</text>
+    <rect x="109" y="190" width="122" height="40" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="170" y="214" font-size="12" text-anchor="middle" fill="currentColor">用户进程</text>
+    <path d="M64 150 V210 H109 M231 210 H276 V150" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+  </svg>
+  <figcaption>缓冲池的四种操作对应四条不同的数据流转路径。</figcaption>
+</figure>
 
 课件中的两个基本操作就是用于完成队列之间的流转：
 

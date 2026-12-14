@@ -16,7 +16,44 @@ kind: knowledge
 
 每位哲学家必须同时持有自己两侧的筷子才能进餐，进餐结束后放下筷子，继续思考。
 
-P 表示哲学家进程，C 表示筷子资源。编号方式与课件第141页一致。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 310" role="img" aria-label="P 表示哲学家进程，C 表示筷子资源。编号方式与课件第141页一致。">
+    <circle cx="170" cy="151" r="98" fill="#888888" fill-opacity=".07" stroke="#888888" stroke-opacity=".5"/>
+    <circle cx="291.73523408577967" cy="111.44582472000673" r="23" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="291.73523408577967" y="115.44582472000673" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">P0</text>
+    <circle cx="235.62289962436557" cy="129.67782738812863" r="15" fill="#888888" fill-opacity=".1" stroke="#888888" stroke-opacity=".6"/>
+    <circle cx="235.62289962436557" cy="129.67782738812863" r="10" fill="#888888" fill-opacity=".08"/>
+    <line x1="197.62590685774623" y1="112.97620126437747" x2="224.07624321090753" y2="76.57043651750483" stroke="#C18845" stroke-width="5" stroke-linecap="round"/>
+    <text x="232.30523674300215" y="69.24419859625557" font-size="11" font-weight="bold" text-anchor="middle" fill="#C18845">C0</text>
+    <circle cx="245.23651229343656" cy="254.55417527999327" r="23" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="245.23651229343656" y="258.5541752799933" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">P1</text>
+    <circle cx="210.55718240818064" cy="206.82217261187137" r="15" fill="#888888" fill-opacity=".1" stroke="#888888" stroke-opacity=".6"/>
+    <circle cx="210.55718240818064" cy="206.82217261187137" r="10" fill="#888888" fill-opacity=".08"/>
+    <line x1="214.69965626587222" y1="165.52379873562253" x2="257.49719949915414" y2="179.42956348249515" stroke="#C18845" stroke-width="5" stroke-linecap="round"/>
+    <text x="270.8119907272863" y="187.7558014037444" font-size="11" font-weight="bold" text-anchor="middle" fill="#C18845">C1</text>
+    <circle cx="94.76348770656345" cy="254.55417527999327" r="23" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="94.76348770656345" y="258.5541752799933" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">P2</text>
+    <circle cx="129.44281759181936" cy="206.82217261187137" r="15" fill="#888888" fill-opacity=".1" stroke="#888888" stroke-opacity=".6"/>
+    <circle cx="129.44281759181936" cy="206.82217261187137" r="10" fill="#888888" fill-opacity=".08"/>
+    <line x1="170" y1="198" x2="170" y2="243" stroke="#C18845" stroke-width="5" stroke-linecap="round"/>
+    <text x="170" y="261" font-size="11" font-weight="bold" text-anchor="middle" fill="#C18845">C2</text>
+    <circle cx="48.26476591422035" cy="111.4458247200067" r="23" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="48.26476591422035" y="115.4458247200067" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">P3</text>
+    <circle cx="104.37710037563441" cy="129.6778273881286" r="15" fill="#888888" fill-opacity=".1" stroke="#888888" stroke-opacity=".6"/>
+    <circle cx="104.37710037563441" cy="129.6778273881286" r="10" fill="#888888" fill-opacity=".08"/>
+    <line x1="125.30034373412778" y1="165.52379873562253" x2="82.50280050084588" y2="179.42956348249515" stroke="#C18845" stroke-width="5" stroke-linecap="round"/>
+    <text x="69.18800927271373" y="187.75580140374444" font-size="11" font-weight="bold" text-anchor="middle" fill="#C18845">C3</text>
+    <circle cx="169.99999999999997" cy="23" r="23" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="169.99999999999997" y="27" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">P4</text>
+    <circle cx="170" cy="82" r="15" fill="#888888" fill-opacity=".1" stroke="#888888" stroke-opacity=".6"/>
+    <circle cx="170" cy="82" r="10" fill="#888888" fill-opacity=".08"/>
+    <line x1="142.37409314225374" y1="112.97620126437747" x2="115.92375678909247" y2="76.57043651750485" stroke="#C18845" stroke-width="5" stroke-linecap="round"/>
+    <text x="107.69476325699785" y="69.24419859625559" font-size="11" font-weight="bold" text-anchor="middle" fill="#C18845">C4</text>
+    <text x="170" y="147" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">圆桌</text>
+    <text x="170" y="165" font-size="10" text-anchor="middle" fill="currentColor">5 位哲学家</text>
+  </svg>
+  <figcaption>P 表示哲学家进程，C 表示筷子资源。编号方式与课件第141页一致。</figcaption>
+</figure>
 
 每位哲学家可以看作一个并发进程，每只筷子是一个临界资源。
 
@@ -82,7 +119,43 @@ Process Philosopher_i {
 
 此时每个人都拿到了一只筷子，却需要等待下一只筷子。
 
-箭头表示等待关系：P0 等待 P1 持有的筷子，以此类推，最终构成闭环。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 275" role="img" aria-label="箭头表示等待关系：P0 等待 P1 持有的筷子，以此类推，最终构成闭环。">
+    <defs>
+      <marker id="process-philosophers-134-0-philcycle" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#C84646"/>
+      </marker>
+    </defs>
+    <line x1="187.79187360416103" y1="41.92655282631901" x2="249.78523101327778" y2="86.96736343787857" stroke="#C84646" stroke-width="1.8" marker-end="url(#process-philosophers-134-0-philcycle)"/>
+    <text x="229.4410322684471" y="57.186437851565785" font-size="10" text-anchor="middle" fill="#C84646">等 C1</text>
+    <circle cx="170" cy="29" r="23" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="170" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">P0</text>
+    <text x="170" y="39" text-anchor="middle" font-size="9" fill="currentColor">持有 C0</text>
+    <line x1="264.01609973403885" y1="123.15980042661076" x2="240.33674428047638" y2="196.03736287696105" stroke="#C84646" stroke-width="1.8" marker-end="url(#process-philosophers-134-0-philcycle)"/>
+    <text x="266.17761053672666" y="170.25" font-size="10" text-anchor="middle" fill="#C84646">等 C2</text>
+    <circle cx="270.8119907272863" cy="102.24419859625559" r="23" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="270.8119907272863" y="98.24419859625559" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">P1</text>
+    <text x="270.8119907272863" y="112.24419859625559" text-anchor="middle" font-size="9" fill="currentColor">持有 C1</text>
+    <line x1="210.31327152117493" y1="220.75580140374444" x2="133.6852676100664" y2="220.75580140374444" stroke="#C84646" stroke-width="1.8" marker-end="url(#process-philosophers-134-0-philcycle)"/>
+    <text x="170" y="240.12712429686843" font-size="10" text-anchor="middle" fill="#C84646">等 C3</text>
+    <circle cx="232.30523674300215" cy="220.75580140374444" r="23" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="232.30523674300215" y="216.75580140374444" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">P2</text>
+    <text x="232.30523674300215" y="230.75580140374444" text-anchor="middle" font-size="9" fill="currentColor">持有 C2</text>
+    <line x1="100.89887226375043" y1="199.84019957338927" x2="77.21951681018795" y2="126.96263712303895" stroke="#C84646" stroke-width="1.8" marker-end="url(#process-philosophers-134-0-philcycle)"/>
+    <text x="73.82238946327334" y="170.24999999999997" font-size="10" text-anchor="middle" fill="#C84646">等 C4</text>
+    <circle cx="107.69476325699786" cy="220.75580140374444" r="23" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="107.69476325699786" y="216.75580140374444" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">P3</text>
+    <text x="107.69476325699786" y="230.75580140374444" text-anchor="middle" font-size="9" fill="currentColor">持有 C3</text>
+    <line x1="86.97988287687477" y1="89.31764576993653" x2="148.97324028599147" y2="44.27683515837701" stroke="#C84646" stroke-width="1.8" marker-end="url(#process-philosophers-134-0-philcycle)"/>
+    <text x="110.55896773155288" y="57.18643785156577" font-size="10" text-anchor="middle" fill="#C84646">等 C0</text>
+    <circle cx="69.18800927271373" cy="102.24419859625554" r="23" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="69.18800927271373" y="98.24419859625554" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">P4</text>
+    <text x="69.18800927271373" y="112.24419859625554" text-anchor="middle" font-size="9" fill="currentColor">持有 C4</text>
+    <text x="170" y="130" font-size="14" text-anchor="middle" font-weight="bold" fill="#C84646">循环等待</text>
+    <text x="170" y="150" font-size="11" text-anchor="middle" fill="currentColor">无人能够进餐</text>
+  </svg>
+  <figcaption>箭头表示等待关系：P0 等待 P1 持有的筷子，以此类推，最终构成闭环。</figcaption>
+</figure>
 
 等待关系为：
 
@@ -169,6 +242,64 @@ V(chopsticks[b]);
 ```
 
 ### 为什么修改一个进程就能预防死锁？
+
+<figure class="lesson-visual">
+  <strong>原始申请顺序</strong>
+  <svg viewBox="0 0 340 115" role="img" aria-label="原始申请顺序">
+    <defs>
+      <marker id="process-philosophers-282-0-orderarrow0" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <circle cx="30" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="30" y="37" text-anchor="middle" font-size="12" fill="currentColor">C0</text>
+    <path d="M49 33 H80" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-0-orderarrow0)"/>
+    <circle cx="100" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="100" y="37" text-anchor="middle" font-size="12" fill="currentColor">C1</text>
+    <path d="M119 33 H150" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-0-orderarrow0)"/>
+    <circle cx="170" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="170" y="37" text-anchor="middle" font-size="12" fill="currentColor">C2</text>
+    <path d="M189 33 H220" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-0-orderarrow0)"/>
+    <circle cx="240" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="240" y="37" text-anchor="middle" font-size="12" fill="currentColor">C3</text>
+    <path d="M259 33 H290" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-0-orderarrow0)"/>
+    <circle cx="310" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="310" y="37" text-anchor="middle" font-size="12" fill="currentColor">C4</text>
+    <path d="M310 53 V89 H30 V54" fill="none" stroke="#C84646" stroke-width="1.8"/>
+    <path d="M25 60 L30 53 L35 60" stroke="#C84646" fill="none" stroke-width="1.8"/>
+    <text x="170" y="106" font-size="11" text-anchor="middle" fill="#C84646">C4 → C0，形成环</text>
+  </svg>
+  <figcaption>最后一个哲学家从C4申请C0，可能构成循环等待。</figcaption>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>按序申请资源</strong>
+  <svg viewBox="0 0 340 115" role="img" aria-label="按序申请资源">
+    <defs>
+      <marker id="process-philosophers-282-1-orderarrow1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <circle cx="30" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="30" y="37" text-anchor="middle" font-size="12" fill="currentColor">C0</text>
+    <path d="M49 33 H80" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-1-orderarrow1)"/>
+    <circle cx="100" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="100" y="37" text-anchor="middle" font-size="12" fill="currentColor">C1</text>
+    <path d="M119 33 H150" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-1-orderarrow1)"/>
+    <circle cx="170" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="170" y="37" text-anchor="middle" font-size="12" fill="currentColor">C2</text>
+    <path d="M189 33 H220" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-1-orderarrow1)"/>
+    <circle cx="240" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="240" y="37" text-anchor="middle" font-size="12" fill="currentColor">C3</text>
+    <path d="M259 33 H290" stroke="#8191A3" stroke-width="1.6" marker-end="url(#process-philosophers-282-1-orderarrow1)"/>
+    <circle cx="310" cy="33" r="19" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="310" y="37" text-anchor="middle" font-size="12" fill="currentColor">C4</text>
+    <path d="M30 53 V89 H310 V54" fill="none" stroke="#29966D" stroke-width="1.8"/>
+    <path d="M305 60 L310 53 L315 60" stroke="#29966D" fill="none" stroke-width="1.8"/>
+    <text x="170" y="106" font-size="11" text-anchor="middle" fill="#29966D">C0 → C4，不存在环</text>
+  </svg>
+  <figcaption>资源申请关系始终由较小编号指向较大编号。</figcaption>
+</figure>
 
 当所有资源都按照编号递增的顺序申请时，等待链上的资源编号必须不断增大，不可能最终回到原来的编号。
 

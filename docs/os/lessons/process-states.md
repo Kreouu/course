@@ -293,6 +293,37 @@ PCB（Process Control Block）是操作系统管理进程的数据结构。
 
 三状态模型还可以进一步扩展为五状态模型，增加新建态和终止态。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 178" role="img" aria-label="五状态模型在就绪、执行、阻塞之外增加新建和终止。">
+    <defs>
+      <marker id="process-states-431-0-fiveArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <rect x="4" y="10" width="88" height="37" rx="6" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="48" y="33" font-size="12" text-anchor="middle" fill="currentColor">新建态</text>
+    <rect x="126" y="10" width="88" height="37" rx="6" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="170" y="33" font-size="12" text-anchor="middle" fill="currentColor">就绪态</text>
+    <rect x="126" y="77" width="88" height="37" rx="6" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="170" y="100" font-size="12" text-anchor="middle" fill="currentColor">执行态</text>
+    <rect x="248" y="77" width="88" height="37" rx="6" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <text x="292" y="100" font-size="12" text-anchor="middle" fill="currentColor">终止态</text>
+    <rect x="4" y="77" width="88" height="37" rx="6" fill="#C18845" fill-opacity=".15" stroke="#C18845"/>
+    <text x="48" y="100" font-size="12" text-anchor="middle" fill="currentColor">阻塞态</text>
+    <g stroke="#8191A3" stroke-width="1.4" fill="none" marker-end="url(#process-states-431-0-fiveArr)">
+      <path d="M92 28 H126"/>
+      <path d="M157 47 V77"/>
+      <path d="M185 77 V47"/>
+      <path d="M214 95 H248"/>
+      <path d="M126 95 H92"/>
+      <path d="M48 77 V58 H116 V36 H126"/>
+    </g>
+    <text x="170" y="145" font-size="10.5" text-anchor="middle" fill="currentColor">新建：完成进程创建后进入就绪</text>
+    <text x="170" y="162" font-size="10.5" text-anchor="middle" fill="currentColor">终止：执行结束后进入终止处理流程</text>
+  </svg>
+  <figcaption>五状态模型在就绪、执行、阻塞之外增加新建和终止。</figcaption>
+</figure>
+
 老师课堂上也介绍了进程从创建到终止的完整生命周期。不过，课件第75页主要采用三状态模型。如果考试明确要求画三种基本状态的转换图，不需要额外画新建态和终止态。
 
 ### 老师原作业第11题

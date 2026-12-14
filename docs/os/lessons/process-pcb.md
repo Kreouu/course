@@ -167,6 +167,50 @@ Process Control Block
 
 寄存器数值为自编示例。实际系统的现场可能保存在内核栈等与PCB关联的结构中。
 
+<figure class="lesson-visual">
+  <strong>切换前：A 正在执行</strong>
+  <svg viewBox="0 0 340 222" role="img" aria-label="切换前：A 正在执行">
+    <rect x="100" y="6" width="140" height="75" rx="6" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="170" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">CPU 寄存器</text>
+    <text x="170" y="44" font-size="12" text-anchor="middle" fill="currentColor">PC = 0x1040</text>
+    <text x="170" y="62" font-size="11" text-anchor="middle" fill="currentColor">R1 = 15</text>
+    <rect x="6" y="133" width="153" height="83" rx="5" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <rect x="181" y="133" width="153" height="83" rx="5" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="82" y="151" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">PCB A</text>
+    <text x="257" y="151" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">PCB B</text>
+    <text x="82" y="173" font-size="11" text-anchor="middle" fill="currentColor">PC = 旧现场</text>
+    <text x="82" y="191" font-size="11" text-anchor="middle" fill="currentColor">R1 = 旧值</text>
+    <text x="257" y="173" font-size="11" text-anchor="middle" fill="currentColor">PC = 0x2080</text>
+    <text x="257" y="191" font-size="11" text-anchor="middle" fill="currentColor">R1 = 32</text>
+    <path d="M127 81 L82 133 m-1 -9 l1 9 l9 -2" fill="none" stroke="#4D85D4" stroke-width="1.2" opacity="0.2"/>
+    <path d="M257 133 L213 81 m1 9 l-1 -9 l9 2" fill="none" stroke="#29966D" stroke-width="1.2" opacity="0.2"/>
+    <text x="60" y="105" font-size="10" fill="currentColor" opacity="0.4">保存现场</text>
+    <text x="249" y="105" font-size="10" fill="currentColor" opacity="0.4">恢复现场</text>
+  </svg>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>切换后：恢复 B 的寄存器</strong>
+  <svg viewBox="0 0 340 222" role="img" aria-label="切换后：恢复 B 的寄存器">
+    <rect x="100" y="6" width="140" height="75" rx="6" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="170" y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">CPU 寄存器</text>
+    <text x="170" y="44" font-size="12" text-anchor="middle" fill="currentColor">PC = 0x2080</text>
+    <text x="170" y="62" font-size="11" text-anchor="middle" fill="currentColor">R1 = 32</text>
+    <rect x="6" y="133" width="153" height="83" rx="5" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <rect x="181" y="133" width="153" height="83" rx="5" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="82" y="151" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">PCB A</text>
+    <text x="257" y="151" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">PCB B</text>
+    <text x="82" y="173" font-size="11" text-anchor="middle" fill="currentColor">PC = 0x1040</text>
+    <text x="82" y="191" font-size="11" text-anchor="middle" fill="currentColor">R1 = 15</text>
+    <text x="257" y="173" font-size="11" text-anchor="middle" fill="currentColor">PC = 0x2080</text>
+    <text x="257" y="191" font-size="11" text-anchor="middle" fill="currentColor">R1 = 32</text>
+    <path d="M127 81 L82 133 m-1 -9 l1 9 l9 -2" fill="none" stroke="#4D85D4" stroke-width="1.2" opacity="0.2"/>
+    <path d="M257 133 L213 81 m1 9 l-1 -9 l9 2" fill="none" stroke="#29966D" stroke-width="1.2" opacity="0.2"/>
+    <text x="60" y="105" font-size="10" fill="currentColor" opacity="0.4">保存现场</text>
+    <text x="249" y="105" font-size="10" fill="currentColor" opacity="0.4">恢复现场</text>
+  </svg>
+</figure>
+
 上下文切换（Context Switch）的基本过程就是保存旧进程现场，恢复新进程现场。
 
 如果没有保存执行现场，进程重新获得 CPU 时，就无法知道自己之前执行到了什么位置。
@@ -238,18 +282,53 @@ $$
 
 链接方式在 PCB 中增加链接指针，将处于相同状态或等待同类事件的进程组织成不同队列，并设置相应的队列头指针。
 
-| 入口或队头 | 指针与后继 PCB |
-| --- | --- |
-| 执行指针 | PCB5 |
-| 就绪队列 | PCB1 → PCB4 → PCB8 → 空 |
-| 阻塞队列 | PCB2 → PCB3 → 空 |
-| 空闲队列 | PCB6 → PCB7 → PCB9 → 空 |
-
-根据课件第80页的链接队列结构简化绘制，队列编号仅用于说明组织方式。
+<figure class="lesson-visual lesson-layout">
+  <div class="lesson-layout-row">
+    <div class="lesson-flow-node lesson-flow-focus">执行指针</div><div class="lesson-flow-node">→ PCB5</div>
+  </div>
+  <div class="lesson-layout-row">
+    <div class="lesson-flow-node lesson-flow-focus">就绪队列</div><div class="lesson-flow-node">→ PCB1 → PCB4 → PCB8 → 空</div>
+  </div>
+  <div class="lesson-layout-row">
+    <div class="lesson-flow-node lesson-flow-focus">阻塞队列</div><div class="lesson-flow-node">→ PCB2 → PCB3 → 空</div>
+  </div>
+  <div class="lesson-layout-row">
+    <div class="lesson-flow-node lesson-flow-focus">空闲队列</div><div class="lesson-flow-node">→ PCB6 → PCB7 → PCB9 → 空</div>
+  </div>
+  <figcaption>根据课件第 80 页的链接队列结构简化绘制。箭头表示队头指针和 PCB 的后继指针。</figcaption>
+</figure>
 
 这种方式下，操作系统不必遍历所有 PCB，就可以直接找到就绪队列、阻塞队列以及空闲队列。
 
 例如创建进程时，直接从空闲队列头部取出一个空白 PCB。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 163" role="img" aria-label="直接修改空闲链队头指针，摘取首个 PCB 的时间不随队列长度增长。">
+    <text x="5" y="14" font-size="11" fill="currentColor">操作前</text>
+    <text x="8" y="47" font-size="11" fill="currentColor">head</text>
+    <rect x="75" y="27" width="70" height="32" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="110" y="47" text-anchor="middle" font-size="11" fill="currentColor">PCB1</text>
+    <path d="M145 43 h20 m-5 -4 l5 4 l-5 4" stroke="currentColor" opacity=".6" fill="none"/>
+    <rect x="166" y="27" width="70" height="32" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="201" y="47" text-anchor="middle" font-size="11" fill="currentColor">PCB2</text>
+    <path d="M236 43 h20 m-5 -4 l5 4 l-5 4" stroke="currentColor" opacity=".6" fill="none"/>
+    <rect x="257" y="27" width="70" height="32" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="292" y="47" text-anchor="middle" font-size="11" fill="currentColor">PCB3</text>
+    <path d="M41 43 H75 m-5 -4 l5 4 l-5 4" stroke="#29966D" stroke-width="1.7" fill="none"/>
+    <text x="5" y="94" font-size="11" fill="currentColor">操作后</text>
+    <text x="8" y="127" font-size="11" fill="currentColor">head</text>
+    <rect x="75" y="107" width="70" height="32" rx="4" fill="#888888" fill-opacity=".08" stroke="#888888" stroke-dasharray="4 3"/>
+    <text x="110" y="127" text-anchor="middle" font-size="11" fill="currentColor">PCB1</text>
+    <rect x="166" y="107" width="70" height="32" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="201" y="127" text-anchor="middle" font-size="11" fill="currentColor">PCB2</text>
+    <path d="M236 123 h20 m-5 -4 l5 4 l-5 4" stroke="currentColor" opacity=".6" fill="none"/>
+    <rect x="257" y="107" width="70" height="32" rx="4" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="292" y="127" text-anchor="middle" font-size="11" fill="currentColor">PCB3</text>
+    <path d="M41 123 V101 H201 V107 m-4 -5 l4 5 l4 -5" stroke="#29966D" stroke-width="1.7" fill="none"/>
+    <text x="110" y="153" text-anchor="middle" font-size="10" fill="currentColor">已摘取</text>
+  </svg>
+  <figcaption>直接修改空闲链队头指针，摘取首个 PCB 的时间不随队列长度增长。</figcaption>
+</figure>
 
 当进程发生状态转换时，可以将对应 PCB 从原队列移出，再插入目标队列。
 
@@ -354,29 +433,16 @@ $$
 
 ### Windows 的进程与线程管理结构
 
-**EPROCESS**
-进程对象
-进程标识、地址空间、句柄表、安全令牌
-
-**ETHREAD**
-线程 1
-
-KTHREAD
-调度与等待信息
-
-**ETHREAD**
-线程 2
-
-KTHREAD
-调度与等待信息
-
-**ETHREAD**
-线程 3
-
-KTHREAD
-调度与等待信息
-
-Windows 进程对象与线程对象的简化关系。
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-node lesson-flow-focus"><strong>EPROCESS</strong><small>进程标识、地址空间、句柄表、安全令牌</small></div>
+  <svg viewBox="0 0 300 22" aria-hidden="true"><path d="M50 22 V12 H150 M150 22 V12 H150 M250 22 V12 H150 M150 0 V12" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>ETHREAD</strong><small>线程 1 · KTHREAD</small></div>
+    <div class="lesson-flow-node"><strong>ETHREAD</strong><small>线程 2 · KTHREAD</small></div>
+    <div class="lesson-flow-node"><strong>ETHREAD</strong><small>线程 3 · KTHREAD</small></div>
+  </div>
+  <figcaption>每个线程对应一个 ETHREAD，其中的 KTHREAD 维护调度与等待状态。</figcaption>
+</figure>
 
 | 数据结构 | 主要作用 |
 |---|---|
@@ -390,22 +456,18 @@ Windows 进程对象与线程对象的简化关系。
 
 Linux 使用 `task_struct` 描述可调度任务，每个线程也有自己的 `task_struct`。
 
-**task_struct**
-任务标识、状态、优先级、父子关系、调度信息
-
-mm_struct
-地址空间
-
-files_struct
-打开文件表
-
-cred
-身份与权限
-
-**thread_struct 等相关结构**
-体系结构相关的处理机现场
-
-Linux task_struct 及相关结构的简化示意。
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-node lesson-flow-focus"><strong>task_struct</strong><small>任务标识、状态、优先级、父子关系和调度信息</small></div>
+  <svg viewBox="0 0 300 22" aria-hidden="true"><path d="M50 22 V12 H150 M150 22 V12 H150 M250 22 V12 H150 M150 0 V12" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>mm_struct</strong><small>地址空间</small></div>
+    <div class="lesson-flow-node"><strong>files_struct</strong><small>打开文件表</small></div>
+    <div class="lesson-flow-node"><strong>cred</strong><small>身份与权限</small></div>
+  </div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-node"><strong>thread_struct 等相关结构</strong><small>体系结构相关的处理机现场</small></div>
+  <figcaption>Linux 的 task_struct 及关联结构示意。</figcaption>
+</figure>
 
 ### Windows 与 Linux 对比
 

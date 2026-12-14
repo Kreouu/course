@@ -114,27 +114,27 @@ open、read、write、close等操作
 
 如何实现？
 
-用户进程
-系统调用
-系统调用接口
-
-**虚拟文件系统 VFS**
-提供统一的文件操作接口
-
-IBM JFS
-
-DOS FS
-
-ext FS
-
-ext2 FS
-
-Page Cache（页缓存）
-
-设备驱动程序
-
-磁盘控制器
-根据PPT第420页Linux虚拟文件系统原图重绘。
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-node"><strong>用户进程</strong></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span>系统调用</div>
+  <div class="lesson-flow-node"><strong>系统调用接口</strong></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-node lesson-flow-focus"><strong>虚拟文件系统 VFS</strong><small>提供统一的文件操作接口</small></div>
+  <svg viewBox="0 0 400 22" aria-hidden="true"><path d="M50 22 V12 H200 M150 22 V12 H200 M250 22 V12 H200 M350 22 V12 H200 M200 0 V12" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>IBM JFS</strong></div>
+    <div class="lesson-flow-node"><strong>DOS FS</strong></div>
+    <div class="lesson-flow-node"><strong>ext FS</strong></div>
+    <div class="lesson-flow-node"><strong>ext2 FS</strong></div>
+  </div>
+  <svg viewBox="0 0 400 22" aria-hidden="true"><path d="M50 0 V12 H200 M150 0 V12 H200 M250 0 V12 H200 M350 0 V12 H200 M200 12 V22" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>
+  <div class="lesson-flow-node"><strong>Page Cache（页缓存）</strong></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-node"><strong>设备驱动程序</strong></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-node"><strong>磁盘控制器</strong></div>
+  <figcaption>根据课件第 420 页的 Linux 虚拟文件系统原图重绘。</figcaption>
+</figure>
 
 VFS在具体文件系统之上增加一个抽象层，使上层程序不必了解不同文件系统的内部实现。
 
@@ -197,37 +197,41 @@ fclose(fp);
 
 但是磁盘空间可能比较零散，操作系统实际上将这些记录存放到了不同位置。
 
-用户视角：文件的逻辑结构
-
-**A**
-
-**B**
-
-**C**
-
-**D**
-
-系统视角：文件的物理结构
-
-0
-
-1
-
-2
-
-3
-
-4
-
-5
-
-6
-
-7
-
-8
-
-9
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 176" role="img" aria-label="逻辑记录 A、B、C、D 依次存放在物理盘块 1、6、2、8。">
+    <text x="8" y="17" fill="currentColor" font-size="12">用户视角：逻辑记录的顺序</text>
+    <g fill="none" stroke-width="2">
+      <path d="M45 54 C45 86 57 90 57 124" stroke="#4D85D4"/>
+      <path d="M128 54 C128 86 222 90 222 124" stroke="#29966D"/>
+      <path d="M211 54 C211 86 90 90 90 124" stroke="#C18845"/>
+      <path d="M294 54 C294 86 288 90 288 124" stroke="#9270C2"/>
+    </g>
+    <g font-size="13" fill="currentColor" text-anchor="middle">
+      <text x="45" y="45">A</text>
+      <text x="128" y="45">B</text>
+      <text x="211" y="45">C</text>
+      <text x="294" y="45">D</text>
+      <text x="57" y="143">A</text>
+      <text x="90" y="143">C</text>
+      <text x="222" y="143">B</text>
+      <text x="288" y="143">D</text>
+    </g>
+    <path d="M8 124 H338 V151 H8 Z M41 124V151 M74 124V151 M107 124V151 M140 124V151 M173 124V151 M206 124V151 M239 124V151 M272 124V151 M305 124V151" fill="none" stroke="currentColor" opacity=".4"/>
+    <g fill="currentColor" font-size="11" text-anchor="middle">
+      <text x="24" y="166">0</text>
+      <text x="57" y="166">1</text>
+      <text x="90" y="166">2</text>
+      <text x="123" y="166">3</text>
+      <text x="156" y="166">4</text>
+      <text x="189" y="166">5</text>
+      <text x="222" y="166">6</text>
+      <text x="255" y="166">7</text>
+      <text x="288" y="166">8</text>
+      <text x="321" y="166">9</text>
+    </g>
+  </svg>
+  <figcaption>物理盘块中的映射为 A → 1，B → 6，C → 2，D → 8。</figcaption>
+</figure>
 
 逻辑上相邻的记录，其物理存储位置不一定相邻。
 
@@ -405,13 +409,24 @@ $$
 
 索引顺序文件的设计思想是：**不再为每条记录建立索引，而是为一组记录建立一个索引项。**
 
-| 索引项 | 负责的记录 | 指向 |
-| --- | --- | --- |
-| 1 | 1–4 | 第 1 组起点 |
-| 2 | 5–8 | 第 2 组起点 |
-| 3 | 9–12 | 第 3 组起点 |
-
-查找记录7：先通过索引找到第2组，再在组内依次查找5、6、7。
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>索引项 1</strong><small>关键字 1～4</small></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>索引项 2</strong><small>关键字 5～8</small></div>
+    <div class="lesson-flow-node"><strong>索引项 3</strong><small>关键字 9～12</small></div>
+  </div>
+  <div class="lesson-flow-row" aria-hidden="true">
+    <div class="lesson-flow-arrow">↓</div>
+    <div class="lesson-flow-arrow">↓</div>
+    <div class="lesson-flow-arrow">↓</div>
+  </div>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><span>记录 1</span><span>记录 2</span><span>记录 3</span><span>记录 4</span></div>
+    <div class="lesson-flow-node"><span>记录 5</span><span>记录 6</span><strong>记录 7</strong><span>记录 8</span></div>
+    <div class="lesson-flow-node"><span>记录 9</span><span>记录 10</span><span>记录 11</span><span>记录 12</span></div>
+  </div>
+  <figcaption>查找记录 7 时，先用索引项 2 找到第 2 组起点，再依次检查组内的记录 5、6、7。</figcaption>
+</figure>
 
 例如原来12条记录需要12个索引项，现在每4条记录分为一组，只需要3个索引项。
 

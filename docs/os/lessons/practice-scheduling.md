@@ -180,6 +180,28 @@ kind: practice
 
     执行过程为A(0～2)、B(2～4)、A(4～6)、C(6～7)、B(7～8)。
 
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 340 80" role="img" aria-label="RR 调度甘特图：C 在时刻7完成，B 在时刻8完成。">
+        <rect x="14" y="8" width="78" height="35" rx="2" fill="#4D85D4"/>
+        <text x="53" y="30" font-size="13" text-anchor="middle" fill="white">A</text>
+        <text x="14" y="60" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+        <rect x="92" y="8" width="78" height="35" rx="2" fill="#8191A3"/>
+        <text x="131" y="30" font-size="13" text-anchor="middle" fill="white">B</text>
+        <text x="92" y="60" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+        <rect x="170" y="8" width="78" height="35" rx="2" fill="#4D85D4"/>
+        <text x="209" y="30" font-size="13" text-anchor="middle" fill="white">A</text>
+        <text x="170" y="60" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+        <rect x="248" y="8" width="39" height="35" rx="2" fill="#29966D"/>
+        <text x="267.5" y="30" font-size="13" text-anchor="middle" fill="white">C</text>
+        <text x="248" y="60" font-size="11" text-anchor="middle" fill="currentColor">6</text>
+        <rect x="287" y="8" width="39" height="35" rx="2" fill="#8191A3"/>
+        <text x="306.5" y="30" font-size="13" text-anchor="middle" fill="white">B</text>
+        <text x="287" y="60" font-size="11" text-anchor="middle" fill="currentColor">7</text>
+        <text x="326" y="60" font-size="11" text-anchor="middle" fill="currentColor">8</text>
+      </svg>
+      <figcaption>RR 调度甘特图：C 在时刻7完成，B 在时刻8完成。</figcaption>
+    </figure>
+
 ### 自测 11 { #self-11 }
 
 多级反馈队列调度算法中通常作业/进程的优先级越高分到的时间片越小。
@@ -343,3 +365,91 @@ kind: practice
     **参考答案：** B · Request和Need
 
     死锁检测关注当前请求，银行家安全性检查关注最大剩余需求。
+
+## 往年题图解：同一组进程采用四种调度
+
+四个进程 P1、P2、P3、P4 的到达时刻分别为 0、1、2、3，服务时间分别为 5、3、6、4。RR 时间片为 2，新进程若恰好在时间片结束时到达，先于被抢占进程入队。
+
+??? note "展开甘特图"
+
+    HRRN 和 SPF 在这组数据中都按 P1 → P2 → P4 → P3 执行。
+
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 350 235" role="img" aria-label="同一组进程在 FCFS、SPF、HRRN、RR 下的甘特图。">
+        <text x="5" y="12" font-size="11" font-weight="bold" fill="currentColor">FCFS</text>
+        <rect x="12" y="18" width="90" height="25" rx="1" fill="#4D85D4"/>
+        <text x="57" y="34" font-size="9" fill="white" text-anchor="middle">P1</text>
+        <text x="12" y="55" font-size="9" fill="currentColor" text-anchor="middle">0</text>
+        <rect x="102" y="18" width="54" height="25" rx="1" fill="#29966D"/>
+        <text x="129" y="34" font-size="9" fill="white" text-anchor="middle">P2</text>
+        <text x="102" y="55" font-size="9" fill="currentColor" text-anchor="middle">5</text>
+        <rect x="156" y="18" width="108" height="25" rx="1" fill="#9270C2"/>
+        <text x="210" y="34" font-size="9" fill="white" text-anchor="middle">P3</text>
+        <text x="156" y="55" font-size="9" fill="currentColor" text-anchor="middle">8</text>
+        <rect x="264" y="18" width="72" height="25" rx="1" fill="#C18845"/>
+        <text x="300" y="34" font-size="9" fill="white" text-anchor="middle">P4</text>
+        <text x="264" y="55" font-size="9" fill="currentColor" text-anchor="middle">14</text>
+        <text x="336" y="55" font-size="9" text-anchor="middle" fill="currentColor">18</text>
+        <text x="5" y="70" font-size="11" font-weight="bold" fill="currentColor">SPF</text>
+        <rect x="12" y="76" width="90" height="25" rx="1" fill="#4D85D4"/>
+        <text x="57" y="92" font-size="9" fill="white" text-anchor="middle">P1</text>
+        <text x="12" y="113" font-size="9" fill="currentColor" text-anchor="middle">0</text>
+        <rect x="102" y="76" width="54" height="25" rx="1" fill="#29966D"/>
+        <text x="129" y="92" font-size="9" fill="white" text-anchor="middle">P2</text>
+        <text x="102" y="113" font-size="9" fill="currentColor" text-anchor="middle">5</text>
+        <rect x="156" y="76" width="72" height="25" rx="1" fill="#C18845"/>
+        <text x="192" y="92" font-size="9" fill="white" text-anchor="middle">P4</text>
+        <text x="156" y="113" font-size="9" fill="currentColor" text-anchor="middle">8</text>
+        <rect x="228" y="76" width="108" height="25" rx="1" fill="#9270C2"/>
+        <text x="282" y="92" font-size="9" fill="white" text-anchor="middle">P3</text>
+        <text x="228" y="113" font-size="9" fill="currentColor" text-anchor="middle">12</text>
+        <text x="336" y="113" font-size="9" text-anchor="middle" fill="currentColor">18</text>
+        <text x="5" y="128" font-size="11" font-weight="bold" fill="currentColor">HRRN</text>
+        <rect x="12" y="134" width="90" height="25" rx="1" fill="#4D85D4"/>
+        <text x="57" y="150" font-size="9" fill="white" text-anchor="middle">P1</text>
+        <text x="12" y="171" font-size="9" fill="currentColor" text-anchor="middle">0</text>
+        <rect x="102" y="134" width="54" height="25" rx="1" fill="#29966D"/>
+        <text x="129" y="150" font-size="9" fill="white" text-anchor="middle">P2</text>
+        <text x="102" y="171" font-size="9" fill="currentColor" text-anchor="middle">5</text>
+        <rect x="156" y="134" width="72" height="25" rx="1" fill="#C18845"/>
+        <text x="192" y="150" font-size="9" fill="white" text-anchor="middle">P4</text>
+        <text x="156" y="171" font-size="9" fill="currentColor" text-anchor="middle">8</text>
+        <rect x="228" y="134" width="108" height="25" rx="1" fill="#9270C2"/>
+        <text x="282" y="150" font-size="9" fill="white" text-anchor="middle">P3</text>
+        <text x="228" y="171" font-size="9" fill="currentColor" text-anchor="middle">12</text>
+        <text x="336" y="171" font-size="9" text-anchor="middle" fill="currentColor">18</text>
+        <text x="5" y="186" font-size="11" font-weight="bold" fill="currentColor">RR</text>
+        <rect x="12" y="192" width="36" height="25" rx="1" fill="#4D85D4"/>
+        <text x="30" y="208" font-size="9" fill="white" text-anchor="middle">P1</text>
+        <text x="12" y="229" font-size="9" fill="currentColor" text-anchor="middle">0</text>
+        <rect x="48" y="192" width="36" height="25" rx="1" fill="#29966D"/>
+        <text x="66" y="208" font-size="9" fill="white" text-anchor="middle">P2</text>
+        <text x="48" y="229" font-size="9" fill="currentColor" text-anchor="middle">2</text>
+        <rect x="84" y="192" width="36" height="25" rx="1" fill="#9270C2"/>
+        <text x="102" y="208" font-size="9" fill="white" text-anchor="middle">P3</text>
+        <text x="84" y="229" font-size="9" fill="currentColor" text-anchor="middle">4</text>
+        <rect x="120" y="192" width="36" height="25" rx="1" fill="#4D85D4"/>
+        <text x="138" y="208" font-size="9" fill="white" text-anchor="middle">P1</text>
+        <text x="120" y="229" font-size="9" fill="currentColor" text-anchor="middle">6</text>
+        <rect x="156" y="192" width="36" height="25" rx="1" fill="#C18845"/>
+        <text x="174" y="208" font-size="9" fill="white" text-anchor="middle">P4</text>
+        <text x="156" y="229" font-size="9" fill="currentColor" text-anchor="middle">8</text>
+        <rect x="192" y="192" width="18" height="25" rx="1" fill="#29966D"/>
+        <text x="201" y="208" font-size="9" fill="white" text-anchor="middle">P2</text>
+        <text x="192" y="229" font-size="9" fill="currentColor" text-anchor="middle">10</text>
+        <rect x="210" y="192" width="36" height="25" rx="1" fill="#9270C2"/>
+        <text x="228" y="208" font-size="9" fill="white" text-anchor="middle">P3</text>
+        <text x="210" y="229" font-size="9" fill="currentColor" text-anchor="middle">11</text>
+        <rect x="246" y="192" width="18" height="25" rx="1" fill="#4D85D4"/>
+        <text x="255" y="208" font-size="9" fill="white" text-anchor="middle">P1</text>
+        <text x="246" y="229" font-size="9" fill="currentColor" text-anchor="middle">13</text>
+        <rect x="264" y="192" width="36" height="25" rx="1" fill="#C18845"/>
+        <text x="282" y="208" font-size="9" fill="white" text-anchor="middle">P4</text>
+        <text x="264" y="229" font-size="9" fill="currentColor" text-anchor="middle">14</text>
+        <rect x="300" y="192" width="36" height="25" rx="1" fill="#9270C2"/>
+        <text x="318" y="208" font-size="9" fill="white" text-anchor="middle">P3</text>
+        <text x="300" y="229" font-size="9" fill="currentColor" text-anchor="middle">16</text>
+        <text x="336" y="229" font-size="9" text-anchor="middle" fill="currentColor">18</text>
+      </svg>
+      <figcaption>同一组进程在 FCFS、SPF、HRRN、RR 下的甘特图。</figcaption>
+    </figure>

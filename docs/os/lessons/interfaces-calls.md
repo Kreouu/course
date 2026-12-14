@@ -14,6 +14,31 @@ kind: knowledge
 
 不同类型的用户具有不同需求，因此操作系统提供了不同的接口。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 207" role="img" aria-label="命令接口、图形用户接口和程序接口的分类。">
+    <rect x="108" y="5" width="124" height="32" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="170" y="25" text-anchor="middle" font-size="12" fill="currentColor">操作系统接口</text>
+    <rect x="40" y="60" width="150" height="32" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="115" y="80" text-anchor="middle" font-size="12" fill="currentColor">面向操作员</text>
+    <rect x="220" y="60" width="115" height="32" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="277.5" y="80" text-anchor="middle" font-size="12" fill="currentColor">面向程序员</text>
+    <rect x="5" y="116" width="120" height="32" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="65" y="136" text-anchor="middle" font-size="12" fill="currentColor">命令接口</text>
+    <rect x="137" y="116" width="74" height="32" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="174" y="136" text-anchor="middle" font-size="12" fill="currentColor">GUI</text>
+    <rect x="230" y="116" width="105" height="32" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="282.5" y="136" text-anchor="middle" font-size="12" fill="currentColor">程序接口</text>
+    <rect x="5" y="173" width="59" height="28" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="34.5" y="191" text-anchor="middle" font-size="12" fill="currentColor">联机</text>
+    <rect x="70" y="173" width="59" height="28" rx="4" fill="#6489B6" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="99.5" y="191" text-anchor="middle" font-size="12" fill="currentColor">脱机</text>
+    <rect x="230" y="173" width="105" height="28" rx="4" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="282.5" y="191" text-anchor="middle" font-size="12" fill="currentColor">系统调用</text>
+    <path d="M170 37 V48 H115 V60 M170 48 H277 V60 M115 92 V104 H65 V116 M115 104 H174 V116 M277 92 V116 M65 148 V160 H34 V173 M65 160 H99 V173 M282 148 V173" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+  </svg>
+  <figcaption>命令接口、图形用户接口和程序接口的分类。</figcaption>
+</figure>
+
 这里要理解分类依据，而不是死记名称。
 
 命令接口和图形用户接口主要面向直接操作计算机的用户；程序接口则面向程序员，让程序在运行过程中主动请求操作系统服务。
@@ -222,6 +247,20 @@ CPU能够执行大量机器指令，但并不是所有指令都应该允许普�
 
 为了在硬件层面限制指令权限，CPU设置不同的特权级。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 196" role="img" aria-label="用户态执行普通指令，核心态可以执行特权指令。">
+    <rect x="7" y="7" width="326" height="180" rx="8" fill="#6489B6" fill-opacity=".07" stroke="#6489B6"/>
+    <text x="170" y="28" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">用户态（目态）</text>
+    <text x="170" y="46" font-size="11" text-anchor="middle" fill="currentColor">普通应用程序 · 只能执行非特权指令</text>
+    <rect x="64" y="66" width="212" height="105" rx="7" fill="#C18845" fill-opacity=".13" stroke="#C18845"/>
+    <text x="170" y="90" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">核心态（管态）</text>
+    <text x="170" y="108" font-size="11" text-anchor="middle" fill="currentColor">操作系统内核 · 可执行特权指令</text>
+    <rect x="91" y="123" width="158" height="30" rx="3" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <text x="170" y="142" font-size="12" text-anchor="middle" fill="currentColor">硬件资源管理</text>
+  </svg>
+  <figcaption>用户态执行普通指令，核心态可以执行特权指令。</figcaption>
+</figure>
+
 核心态也称系统态、管态、内核态、特权态；用户态也称目态、普通态。
 
 老师强调，这里讨论的是CPU的**运行权限**，而不是进程调度中的运行态、就绪态和阻塞态。
@@ -378,6 +417,33 @@ write(fd, buffer, length);
 | CPU状态 | 不发生特权级切换 | 用户态→核心态→用户态 |
 | 执行开销 | 通常较小 | 通常较大 |
 | 参数传递 | 遵循普通调用约定 | 遵循系统调用约定 |
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 183" role="img" aria-label="普通函数调用留在原特权级，图中系统调用从用户态进入内核态后返回。">
+    <text x="85" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">普通函数调用</text>
+    <text x="255" y="15" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">系统调用</text>
+    <rect x="5" y="24" width="330" height="71" fill="#6489B6" fill-opacity=".08" rx="4"/>
+    <rect x="5" y="95" width="330" height="80" fill="#C18845" fill-opacity=".08" rx="4"/>
+    <path d="M5 95 H335 M170 25 V175" stroke="#8191A3" stroke-dasharray="4 3"/>
+    <text x="10" y="38" font-size="9" fill="currentColor">用户态</text>
+    <text x="10" y="108" font-size="9" fill="currentColor">核心态</text>
+    <rect x="25" y="49" width="49" height="30" rx="3" stroke="#6489B6" fill="#6489B6" fill-opacity=".14"/>
+    <text x="49" y="68" font-size="11" text-anchor="middle" fill="currentColor">主程序</text>
+    <rect x="108" y="49" width="50" height="30" rx="3" stroke="#6489B6" fill="#6489B6" fill-opacity=".14"/>
+    <text x="133" y="68" font-size="11" text-anchor="middle" fill="currentColor">函数</text>
+    <path d="M74 56 H108 m-4 -3 l4 3 l-4 3 M108 73 H74 m4 -3 l-4 3 l4 3" stroke="#4D85D4" fill="none"/>
+    <text x="91" y="48" font-size="9" text-anchor="middle" fill="currentColor">CALL</text>
+    <text x="91" y="89" font-size="9" text-anchor="middle" fill="currentColor">RET</text>
+    <rect x="203" y="49" width="105" height="30" rx="3" stroke="#6489B6" fill="#6489B6" fill-opacity=".14"/>
+    <text x="255" y="68" font-size="11" text-anchor="middle" fill="currentColor">用户程序</text>
+    <rect x="203" y="130" width="105" height="30" rx="3" stroke="#C18845" fill="#C18845" fill-opacity=".14"/>
+    <text x="255" y="149" font-size="11" text-anchor="middle" fill="currentColor">内核服务</text>
+    <path d="M223 79 V130 m-4 -6 l4 6 l4 -6 M288 130 V79 m-4 6 l4 -6 l4 6" stroke="#C18845" stroke-width="1.5" fill="none"/>
+    <text x="214" y="116" font-size="10" text-anchor="end" fill="currentColor">INT</text>
+    <text x="297" y="116" font-size="10" fill="currentColor">IRET</text>
+  </svg>
+  <figcaption>普通函数调用留在原特权级，图中系统调用从用户态进入内核态后返回。</figcaption>
+</figure>
 
 **最本质的区别是CPU运行权限是否发生变化。**
 

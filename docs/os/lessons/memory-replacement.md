@@ -53,6 +53,70 @@ CLOCK 又称时钟置换算法、最近未用算法的一种实现。PPT第355�
 CLOCK 扫描示例
 访问新页面4，初始指针指向页面1。
 
+<div class="lesson-lab" data-lesson-steps aria-label="CLOCK 扫描示例">
+<div class="lesson-controls" hidden>
+  <button type="button" data-previous>上一步</button>
+  <button type="button" data-next>下一步</button>
+  <button type="button" data-play>播放</button>
+  <button type="button" data-reset>重置</button>
+  <output data-progress aria-live="polite"></output>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <svg viewBox="0 0 300 200" role="img" aria-label="CLOCK 置换算法">
+    <circle cx="150" cy="98" r="66" stroke="#8191A3" stroke-dasharray="5 4" fill="none"/>
+    <circle cx="150" cy="34" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="150" y="31" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P1</text>
+    <text x="150" y="49" font-size="12" text-anchor="middle" fill="currentColor">A="1"</text>
+    <circle cx="216" cy="139" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="216" y="136" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P2</text>
+    <text x="216" y="154" font-size="12" text-anchor="middle" fill="currentColor">A="0"</text>
+    <circle cx="84" cy="139" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="84" y="136" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P3</text>
+    <text x="84" y="154" font-size="12" text-anchor="middle" fill="currentColor">A="1"</text>
+    <path d="M150 98 L150 70" stroke="#C18845" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="150" cy="98" r="5" fill="#C18845"/>
+  </svg>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <svg viewBox="0 0 300 200" role="img" aria-label="CLOCK 置换算法">
+    <circle cx="150" cy="98" r="66" stroke="#8191A3" stroke-dasharray="5 4" fill="none"/>
+    <circle cx="150" cy="34" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="150" y="31" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P1</text>
+    <text x="150" y="49" font-size="12" text-anchor="middle" fill="currentColor">A="0"</text>
+    <circle cx="216" cy="139" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="216" y="136" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P2</text>
+    <text x="216" y="154" font-size="12" text-anchor="middle" fill="currentColor">A="0"</text>
+    <circle cx="84" cy="139" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="84" y="136" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P3</text>
+    <text x="84" y="154" font-size="12" text-anchor="middle" fill="currentColor">A="1"</text>
+    <path d="M150 98 L187 121" stroke="#C18845" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="150" cy="98" r="5" fill="#C18845"/>
+  </svg>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <svg viewBox="0 0 300 200" role="img" aria-label="CLOCK 置换算法">
+    <circle cx="150" cy="98" r="66" stroke="#8191A3" stroke-dasharray="5 4" fill="none"/>
+    <circle cx="150" cy="34" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="150" y="31" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P1</text>
+    <text x="150" y="49" font-size="12" text-anchor="middle" fill="currentColor">A="0"</text>
+    <circle cx="216" cy="139" r="34" fill="#29966D" fill-opacity=".14" stroke="#29966D"/>
+    <text x="216" y="136" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P4</text>
+    <text x="216" y="154" font-size="12" text-anchor="middle" fill="currentColor">A="1"</text>
+    <circle cx="84" cy="139" r="34" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="84" y="136" font-size="15" font-weight="bold" text-anchor="middle" fill="currentColor">P3</text>
+    <text x="84" y="154" font-size="12" text-anchor="middle" fill="currentColor">A="1"</text>
+    <path d="M150 98 L113 121" stroke="#C18845" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="150" cy="98" r="5" fill="#C18845"/>
+  </svg>
+</figure>
+</div>
+</div>
+
 CLOCK 不必精确记录每次访问的时间，因此比精确 LRU 更容易实现。
 
 ## 缺页次数与置换次数
@@ -120,6 +184,462 @@ $$
 | FIFO | 15 | 12 | 75% | 60% |
 | LRU | 12 | 9 | 60% | 45% |
 
+<figure class="lesson-visual">
+  <strong>OPT</strong>
+  <svg viewBox="0 0 350 125" role="img" aria-label="OPT">
+    <text x="27" y="14" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="19" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="27" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <text x="27" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="43.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="35.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="43.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="35.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="43.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="43.2" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="59.4" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="51.4" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="51.4" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="51.4" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="59.4" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="75.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="67.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="67.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="67.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="75.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="91.8" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="83.8" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="83.8" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="83.8" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="108" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="100" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="100" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="100" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="108" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="124.19999999999999" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="116.19999999999999" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="116.19999999999999" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="116.19999999999999" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="140.39999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="132.39999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="132.39999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="132.39999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="140.39999999999998" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="156.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="148.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="148.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="148.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="172.79999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="164.79999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="164.79999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="164.79999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="189" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="181" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="181" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="181" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="189" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="205.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="197.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="197.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="197.2" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="221.39999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="213.39999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="213.39999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="213.39999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="237.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="229.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="229.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="229.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="237.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="253.79999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="245.79999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="245.79999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="245.79999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="270" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="262" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="262" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="262" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="286.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="278.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="278.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="278.2" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="302.4" y="14" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="294.4" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="294.4" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="294.4" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="302.4" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="318.59999999999997" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="310.59999999999997" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="310.59999999999997" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="310.59999999999997" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="334.8" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="326.8" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="326.8" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="326.8" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+  </svg>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>FIFO</strong>
+  <svg viewBox="0 0 350 125" role="img" aria-label="FIFO">
+    <text x="27" y="14" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="19" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="27" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <text x="27" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="43.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="35.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="43.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="35.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="43.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="43.2" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="59.4" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="51.4" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="51.4" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="51.4" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="59.4" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="75.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="67.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="67.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="67.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="75.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="91.8" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="83.8" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="83.8" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="83.8" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="108" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="100" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="100" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="100" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="108" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="124.19999999999999" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="116.19999999999999" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="116.19999999999999" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="116.19999999999999" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="83" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="124.19999999999999" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="140.39999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="132.39999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="132.39999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="132.39999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="140.39999999999998" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="156.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="148.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="148.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="148.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="156.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="172.79999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="164.79999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="164.79999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="164.79999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="172.79999999999998" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="189" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="181" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="181" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="60" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="181" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="189" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="205.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="197.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="197.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="197.2" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="221.39999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="213.39999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="213.39999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="213.39999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="237.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="229.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="229.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="229.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="237.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="253.79999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="245.79999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="245.79999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="245.79999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="253.79999999999998" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="270" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="262" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="262" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="60" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="262" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="286.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="278.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="278.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="278.2" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="302.4" y="14" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="294.4" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="294.4" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="60" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="294.4" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="302.4" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="318.59999999999997" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="310.59999999999997" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="310.59999999999997" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="310.59999999999997" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="318.59999999999997" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="334.8" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="326.8" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="326.8" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="326.8" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="334.8" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+  </svg>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>LRU</strong>
+  <svg viewBox="0 0 350 125" role="img" aria-label="LRU">
+    <text x="27" y="14" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="19" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="27" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <text x="27" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="43.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="35.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="43.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="35.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="43.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="43.2" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="59.4" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="51.4" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="37" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="51.4" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="51.4" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="59.4" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="59.4" y="106" font-size="9" text-anchor="middle" fill="#C84646">F</text>
+    <text x="75.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="67.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="67.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="67.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="75.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="75.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="91.8" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="83.8" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="83.8" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="83.8" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="91.8" y="83" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="108" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="100" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="100" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="100" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="108" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="108" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="124.19999999999999" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="116.19999999999999" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="37" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="116.19999999999999" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="116.19999999999999" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="124.19999999999999" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="140.39999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="132.39999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="132.39999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="132.39999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="140.39999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="140.39999999999998" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="156.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="148.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="148.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="148.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="156.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="156.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="172.79999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="164.79999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="164.79999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="164.79999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="172.79999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="172.79999999999998" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="189" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="181" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="181" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="181" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="189" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="189" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="205.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="197.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="197.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="197.2" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="205.2" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="221.39999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="213.39999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="213.39999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="213.39999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="221.39999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="237.6" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="229.6" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="37" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="229.6" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="229.6" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="237.6" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="237.6" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="253.79999999999998" y="14" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="245.79999999999998" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="37" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="245.79999999999998" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="60" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="245.79999999999998" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="253.79999999999998" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="270" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="262" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="37" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="262" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="262" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="270" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="270" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="286.2" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="278.2" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="37" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="278.2" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="278.2" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="286.2" y="83" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="302.4" y="14" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="294.4" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="37" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="294.4" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="294.4" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="302.4" y="83" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <text x="302.4" y="106" font-size="9" text-anchor="middle" fill="#C84646">R</text>
+    <text x="318.59999999999997" y="14" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="310.59999999999997" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="37" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="310.59999999999997" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="310.59999999999997" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="318.59999999999997" y="83" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <text x="334.8" y="14" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="326.8" y="22" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="37" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="326.8" y="45" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="60" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="326.8" y="68" width="16" height="22" fill="#6489B6" fill-opacity=".15" stroke="#888888" stroke-width=".5"/>
+    <text x="334.8" y="83" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+  </svg>
+</figure>
+
 本例中 OPT 效果最好，LRU 次之，FIFO 最差。但 LRU 并非对任何访问序列都优于 FIFO。
 
 ## 原作业第13题：Belady 异常
@@ -173,6 +693,115 @@ FIFO 可能发生 Belady 异常；OPT 和 LRU 不会发生这种异常。
 | 置换次数 | 实际淘汰页面的次数 |
 
 资料说明：本节依据PPT第355～362页、原作业汇编第7页、往年题汇编第23页整理。三种算法的完整计算已逐步核算。课堂笔记无独立置换算法记录；CLOCK 具体实现为补充内容。2014—2015学年A卷LRU题的访问序列存在扫描缺损，未擅自补全；2022年B卷自定义置换策略综合题留到本章综合测试。
+
+### 补充例题：LRU 命中后调整次序
+
+3 个页框，访问序列为 1、3、2、1、5、2、4、5、3、2、5、2。第 5、7、9、10 次访问分别淘汰 3、1、2、4。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 350 145" role="img" aria-label="按照从最久未使用到最近使用排列，命中时也调整顺序。">
+    <text x="52" y="15" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="41" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="52" y="41" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="41" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.05" stroke="#888888" stroke-width=".5"/>
+    <text x="52" y="68" font-size="11" text-anchor="middle" fill="currentColor">–</text>
+    <rect x="41" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.05" stroke="#888888" stroke-width=".5"/>
+    <text x="52" y="95" font-size="11" text-anchor="middle" fill="currentColor">–</text>
+    <text x="52" y="123" font-size="10" text-anchor="middle" fill="currentColor">缺</text>
+    <text x="77" y="15" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="66" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="77" y="41" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="66" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="77" y="68" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="66" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.05" stroke="#888888" stroke-width=".5"/>
+    <text x="77" y="95" font-size="11" text-anchor="middle" fill="currentColor">–</text>
+    <text x="77" y="123" font-size="10" text-anchor="middle" fill="currentColor">缺</text>
+    <text x="102" y="15" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="91" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="102" y="41" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="91" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="102" y="68" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="91" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="102" y="95" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <text x="102" y="123" font-size="10" text-anchor="middle" fill="currentColor">缺</text>
+    <text x="127" y="15" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="116" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="127" y="41" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="116" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="127" y="68" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="116" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="127" y="95" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <text x="127" y="123" font-size="10" text-anchor="middle" fill="currentColor">–</text>
+    <text x="152" y="15" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="141" y="24" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="152" y="41" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="141" y="51" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="152" y="68" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="141" y="78" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="152" y="95" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <text x="152" y="123" font-size="10" text-anchor="middle" fill="#C84646">换</text>
+    <text x="177" y="15" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="166" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="177" y="41" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="166" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="177" y="68" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="166" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="177" y="95" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <text x="177" y="123" font-size="10" text-anchor="middle" fill="currentColor">–</text>
+    <text x="202" y="15" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="191" y="24" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="202" y="41" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="191" y="51" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="202" y="68" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="191" y="78" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="202" y="95" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+    <text x="202" y="123" font-size="10" text-anchor="middle" fill="#C84646">换</text>
+    <text x="227" y="15" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="216" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="227" y="41" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="216" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="227" y="68" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="216" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="227" y="95" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <text x="227" y="123" font-size="10" text-anchor="middle" fill="currentColor">–</text>
+    <text x="252" y="15" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="241" y="24" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="252" y="41" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="241" y="51" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="252" y="68" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="241" y="78" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="252" y="95" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <text x="252" y="123" font-size="10" text-anchor="middle" fill="#C84646">换</text>
+    <text x="277" y="15" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="266" y="24" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="277" y="41" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="266" y="51" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="277" y="68" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="266" y="78" width="23" height="25" rx="2" fill="#C18845" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="277" y="95" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <text x="277" y="123" font-size="10" text-anchor="middle" fill="#C84646">换</text>
+    <text x="302" y="15" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="291" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="302" y="41" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="291" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="302" y="68" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="291" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="302" y="95" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <text x="302" y="123" font-size="10" text-anchor="middle" fill="currentColor">–</text>
+    <text x="327" y="15" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="316" y="24" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="327" y="41" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="316" y="51" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="327" y="68" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <rect x="316" y="78" width="23" height="25" rx="2" fill="#6489B6" fill-opacity="0.18" stroke="#888888" stroke-width=".5"/>
+    <text x="327" y="95" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <text x="327" y="123" font-size="10" text-anchor="middle" fill="currentColor">–</text>
+    <text x="2" y="15" font-size="10" fill="currentColor">访问</text>
+    <text x="2" y="41" font-size="9" fill="currentColor">最久</text>
+    <text x="2" y="95" font-size="9" fill="currentColor">最近</text>
+  </svg>
+  <figcaption>按照从最久未使用到最近使用排列，命中时也调整顺序。</figcaption>
+</figure>
 
 ## 专项自测
 

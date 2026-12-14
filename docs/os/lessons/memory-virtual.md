@@ -33,6 +33,42 @@ for (int i = 0; i < 1000; i++) {
 
 虚拟存储器是具有请求调入和置换功能，能够从逻辑上扩充内存容量的存储器系统。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 208" role="img" aria-label="虚拟存储中，页面按请求从外存调入，并可按需从内存置换出去。">
+    <text x="170" y="14" font-size="12" text-anchor="middle" fill="currentColor">主存：当前驻留页面</text>
+    <rect x="42" y="25" width="60" height="36" rx="3" fill="#4D85D4" fill-opacity=".75"/>
+    <text x="72" y="47" text-anchor="middle" font-size="12" fill="white">P0</text>
+    <rect x="106" y="25" width="60" height="36" rx="3" fill="#4D85D4" fill-opacity=".75"/>
+    <text x="136" y="47" text-anchor="middle" font-size="12" fill="white">P3</text>
+    <rect x="170" y="25" width="60" height="36" rx="3" fill="#4D85D4" fill-opacity=".75"/>
+    <text x="200" y="47" text-anchor="middle" font-size="12" fill="white">P5</text>
+    <rect x="234" y="25" width="60" height="36" rx="3" fill="#4D85D4" fill-opacity=".75"/>
+    <text x="264" y="47" text-anchor="middle" font-size="12" fill="white">P7</text>
+    <path d="M90 70 V119 m-6 -8 l6 8 l6 -8" stroke="#C18845" stroke-width="2" fill="none"/>
+    <path d="M250 119 V70 m-6 8 l6 -8 l6 8" stroke="#29966D" stroke-width="2" fill="none"/>
+    <text x="101" y="100" font-size="11" fill="currentColor">自动置换</text>
+    <text x="239" y="100" text-anchor="end" font-size="11" fill="currentColor">请求调入</text>
+    <rect x="34" y="130" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="66" y="147" text-anchor="middle" font-size="11" fill="currentColor">P0</text>
+    <rect x="102" y="130" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="134" y="147" text-anchor="middle" font-size="11" fill="currentColor">P1</text>
+    <rect x="170" y="130" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="202" y="147" text-anchor="middle" font-size="11" fill="currentColor">P2</text>
+    <rect x="238" y="130" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="270" y="147" text-anchor="middle" font-size="11" fill="currentColor">P3</text>
+    <rect x="34" y="159" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="66" y="176" text-anchor="middle" font-size="11" fill="currentColor">P4</text>
+    <rect x="102" y="159" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="134" y="176" text-anchor="middle" font-size="11" fill="currentColor">P5</text>
+    <rect x="170" y="159" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="202" y="176" text-anchor="middle" font-size="11" fill="currentColor">P6</text>
+    <rect x="238" y="159" width="64" height="26" rx="2" fill="#888888" fill-opacity=".13" stroke="#888888"/>
+    <text x="270" y="176" text-anchor="middle" font-size="11" fill="currentColor">P7</text>
+    <text x="170" y="201" text-anchor="middle" font-size="12" fill="currentColor">外存：程序的后备存储</text>
+  </svg>
+  <figcaption>虚拟存储中，页面按请求从外存调入，并可按需从内存置换出去。</figcaption>
+</figure>
+
 课件第340页给出三个基本特征：
 
 | 特征 | 含义 |

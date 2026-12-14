@@ -163,6 +163,32 @@ $$
 
 **为什么能够预防死锁？**
 
+<figure class="lesson-visual">
+  <strong>不允许的循环申请顺序</strong>
+  <svg viewBox="0 0 330 89" role="img" aria-label="不允许的循环申请顺序">
+    <defs>
+      <marker id="deadlock-prevention-169-0-orderarr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C84646"/>
+      </marker>
+    </defs>
+    <rect x="5" y="5" width="70" height="34" rx="4" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="40" y="26" font-size="12" text-anchor="middle" fill="currentColor">R1</text>
+    <path d="M75 22 H88" stroke="#8191A3"/>
+    <rect x="88" y="5" width="70" height="34" rx="4" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="123" y="26" font-size="12" text-anchor="middle" fill="currentColor">R2</text>
+    <path d="M158 22 H171" stroke="#8191A3"/>
+    <rect x="171" y="5" width="70" height="34" rx="4" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="206" y="26" font-size="12" text-anchor="middle" fill="currentColor">R3</text>
+    <path d="M241 22 H254" stroke="#8191A3"/>
+    <rect x="254" y="5" width="70" height="34" rx="4" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="289" y="26" font-size="12" text-anchor="middle" fill="currentColor">R4</text>
+    <path d="M289 39 V61 H40 V39" stroke="#C84646" stroke-width="1.5" fill="none" marker-end="url(#deadlock-prevention-169-0-orderarr)"/>
+    <text x="165" y="81" font-size="11" text-anchor="middle" fill="#C84646">禁止持有高编号资源后申请低编号资源</text>
+    <path d="M158 53 L172 69 M172 53 L158 69" stroke="#C84646" stroke-width="2.5"/>
+  </svg>
+  <figcaption>若允许从高编号资源回头申请低编号资源，就可能形成循环等待。</figcaption>
+</figure>
+
 假设存在循环等待，那么沿等待链所涉及的资源编号必须不断增大。然而最终又必须回到起点：
 
 $$

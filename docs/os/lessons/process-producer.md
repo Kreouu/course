@@ -22,6 +22,42 @@ kind: knowledge
 | 缓冲池空时，消费者不能继续读取 | 同步 | 等待满缓冲区 |
 | 多个进程竞争访问共享缓冲池 | 互斥 | 保护缓冲池及相关指针 |
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 350 180" role="img" aria-label="生产进程经共享缓冲池把数据交给消费者。每条数据只被一个消费者取走。">
+    <rect x="4" y="8" width="81" height="43" rx="5" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="44" y="33" font-size="11" text-anchor="middle" fill="currentColor">生产者 1</text>
+    <path d="M85 29 L113 85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="265" y="8" width="81" height="43" rx="5" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="305" y="33" font-size="11" text-anchor="middle" fill="currentColor">消费者 1</text>
+    <path d="M237 85 L265 29" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="4" y="65" width="81" height="43" rx="5" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="44" y="90" font-size="11" text-anchor="middle" fill="currentColor">生产者 2</text>
+    <path d="M85 86 L113 85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="265" y="65" width="81" height="43" rx="5" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="305" y="90" font-size="11" text-anchor="middle" fill="currentColor">消费者 2</text>
+    <path d="M237 85 L265 86" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="4" y="122" width="81" height="43" rx="5" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="44" y="147" font-size="11" text-anchor="middle" fill="currentColor">生产者 3</text>
+    <path d="M85 143 L113 85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="265" y="122" width="81" height="43" rx="5" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="305" y="147" font-size="11" text-anchor="middle" fill="currentColor">消费者 3</text>
+    <path d="M237 85 L265 143" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="113" y="45" width="124" height="80" rx="6" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="175" y="35" font-size="12" text-anchor="middle" font-weight="bold" fill="currentColor">共享缓冲池</text>
+    <rect x="120" y="59" width="26" height="39" rx="3" fill="#C18845" fill-opacity=".25" stroke="#C18845"/>
+    <text x="133" y="83" font-size="11" text-anchor="middle" fill="currentColor">A</text>
+    <rect x="148" y="59" width="26" height="39" rx="3" fill="#C18845" fill-opacity=".25" stroke="#C18845"/>
+    <text x="161" y="83" font-size="11" text-anchor="middle" fill="currentColor">B</text>
+    <rect x="176" y="59" width="26" height="39" rx="3" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="189" y="83" font-size="11" text-anchor="middle" fill="currentColor">空</text>
+    <rect x="204" y="59" width="26" height="39" rx="3" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="217" y="83" font-size="11" text-anchor="middle" fill="currentColor">空</text>
+    <text x="175" y="115" font-size="10" text-anchor="middle" fill="currentColor">容量 n = 4</text>
+    <text x="175" y="150" font-size="10" text-anchor="middle" fill="currentColor">每条数据必须且只被消费一次</text>
+  </svg>
+  <figcaption>生产进程经共享缓冲池把数据交给消费者。每条数据只被一个消费者取走。</figcaption>
+</figure>
+
 标准生产者—消费者问题要求每份数据只被某一个消费者消费一次，而不是所有消费者分别消费一次。
 
 这两种要求的区别会在课件最后一道思考题中涉及。
@@ -57,7 +93,71 @@ out = (out + 1) % n;
 
 ### 循环下标演算
 
-容量为 3，in 与 out 初始都是 0。连续写 A、B 后 in=2。取出 A 后 out=1，写 C 后 in 回到 0，下一次生产可以复用槽 0。判定满和空要看计数或附加状态，仅看两个下标相等无法区分。
+<div class="lesson-lab" data-lesson-steps aria-label="循环缓冲区中的读写指针">
+<div class="lesson-controls" hidden>
+  <button type="button" data-previous>上一步</button>
+  <button type="button" data-next>下一步</button>
+  <button type="button" data-play>播放</button>
+  <button type="button" data-reset>重置</button>
+  <output data-progress aria-live="polite"></output>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>初始为空，in 和 out 都指向槽 0</strong>
+  <svg viewBox="0 0 340 250" role="img" aria-label="初始为空，in 和 out 都指向槽 0">
+    <circle cx="170" cy="121" r="77" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="28"/>
+    <rect x="146" y="22" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="170" y="37" text-anchor="middle" font-size="9" fill="currentColor">[0]</text>
+    <text x="170" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <text x="170" y="12" text-anchor="middle" font-size="11" font-weight="bold" fill="#4D85D4">in</text>
+    <text x="170" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#29966D">out</text>
+    <rect x="219.2313517547268" y="75.20569143312905" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="243.2313517547268" y="90.20569143312905" text-anchor="middle" font-size="9" fill="currentColor">[1]</text>
+    <text x="243.2313517547268" y="108.20569143312905" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <rect x="191.25946442652042" y="161.29430856687094" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="215.25946442652042" y="176.29430856687094" text-anchor="middle" font-size="9" fill="currentColor">[2]</text>
+    <text x="215.25946442652042" y="194.29430856687094" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <rect x="100.74053557347958" y="161.29430856687094" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="124.74053557347958" y="176.29430856687094" text-anchor="middle" font-size="9" fill="currentColor">[3]</text>
+    <text x="124.74053557347958" y="194.29430856687094" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <rect x="72.76864824527318" y="75.20569143312903" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="96.76864824527318" y="90.20569143312903" text-anchor="middle" font-size="9" fill="currentColor">[4]</text>
+    <text x="96.76864824527318" y="108.20569143312903" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <text x="170" y="117" font-size="12" text-anchor="middle" fill="currentColor">缓冲池</text>
+    <text x="170" y="135" font-size="11" text-anchor="middle" fill="currentColor">n = 5</text>
+  </svg>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>写入 1、2，再取出 1，in 指向槽 2，out 指向槽 1</strong>
+  <svg viewBox="0 0 340 250" role="img" aria-label="写入 1、2，再取出 1，in 指向槽 2，out 指向槽 1">
+    <circle cx="170" cy="121" r="77" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="28"/>
+    <rect x="146" y="22" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="170" y="37" text-anchor="middle" font-size="9" fill="currentColor">[0]</text>
+    <text x="170" y="55" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <rect x="219.2313517547268" y="75.20569143312905" width="48" height="44" rx="5" fill="#4D85D4" fill-opacity=".23" stroke="#4D85D4"/>
+    <text x="243.2313517547268" y="90.20569143312905" text-anchor="middle" font-size="9" fill="currentColor">[1]</text>
+    <text x="243.2313517547268" y="108.20569143312905" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">2</text>
+    <text x="216.60176929846253" y="108.85816727562758" text-anchor="middle" font-size="10" font-weight="bold" fill="#29966D">out</text>
+    <rect x="191.25946442652042" y="161.29430856687094" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="215.25946442652042" y="176.29430856687094" text-anchor="middle" font-size="9" fill="currentColor">[2]</text>
+    <text x="215.25946442652042" y="194.29430856687094" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <text x="235.831948256757" y="214.60990336999413" text-anchor="middle" font-size="11" font-weight="bold" fill="#4D85D4">in</text>
+    <rect x="100.74053557347958" y="161.29430856687094" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="124.74053557347958" y="176.29430856687094" text-anchor="middle" font-size="9" fill="currentColor">[3]</text>
+    <text x="124.74053557347958" y="194.29430856687094" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <rect x="72.76864824527318" y="75.20569143312903" width="48" height="44" rx="5" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="96.76864824527318" y="90.20569143312903" text-anchor="middle" font-size="9" fill="currentColor">[4]</text>
+    <text x="96.76864824527318" y="108.20569143312903" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">空</text>
+    <text x="170" y="117" font-size="12" text-anchor="middle" fill="currentColor">缓冲池</text>
+    <text x="170" y="135" font-size="11" text-anchor="middle" fill="currentColor">n = 5</text>
+  </svg>
+</figure>
+</div>
+</div>
+
+另举容量为 3 的例子。in 与 out 初始都是 0。连续写 A、B 后 in=2。取出 A 后 out=1，写 C 后 in 回到 0，下一次生产可以复用槽 0。判定满和空要看计数或附加状态，仅看两个下标相等无法区分。
 
 ## 标准生产者—消费者算法
 
@@ -228,6 +328,32 @@ P(full);
 | 仅调换生产者的 P 顺序 | 缓冲池已满 |
 | 仅调换消费者的 P 顺序 | 缓冲池为空 |
 | 两边均调换 | 缓冲池为空或为满 |
+
+<figure class="lesson-visual">
+  <strong>生产者持有 mutex 并等待空缓冲区</strong>
+  <svg viewBox="0 0 320 112" role="img" aria-label="生产者持有 mutex 并等待空缓冲区">
+    <rect x="3" y="8" width="90" height="96" rx="5" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <rect x="227" y="8" width="90" height="96" rx="5" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="48" y="51" font-size="12" text-anchor="middle" fill="currentColor">生产者</text>
+    <text x="272" y="51" font-size="12" text-anchor="middle" fill="currentColor">消费者</text>
+    <path d="M93 30 H227 m-7 -5 l7 5 l-7 5 M227 81 H93 m7 -5 l-7 5 l7 5" stroke="#C84646" stroke-width="1.8" fill="none"/>
+    <text x="160" y="22" text-anchor="middle" font-size="10" fill="currentColor">等待空缓冲区</text>
+    <text x="160" y="72" text-anchor="middle" font-size="10" fill="currentColor">等待 mutex</text>
+  </svg>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>消费者持有 mutex 并等待满缓冲区</strong>
+  <svg viewBox="0 0 320 112" role="img" aria-label="消费者持有 mutex 并等待满缓冲区">
+    <rect x="3" y="8" width="90" height="96" rx="5" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <rect x="227" y="8" width="90" height="96" rx="5" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <text x="48" y="51" font-size="12" text-anchor="middle" fill="currentColor">生产者</text>
+    <text x="272" y="51" font-size="12" text-anchor="middle" fill="currentColor">消费者</text>
+    <path d="M93 30 H227 m-7 -5 l7 5 l-7 5 M227 81 H93 m7 -5 l-7 5 l7 5" stroke="#C84646" stroke-width="1.8" fill="none"/>
+    <text x="160" y="22" text-anchor="middle" font-size="10" fill="currentColor">等待 mutex</text>
+    <text x="160" y="72" text-anchor="middle" font-size="10" fill="currentColor">等待满缓冲区</text>
+  </svg>
+</figure>
 
 核心原因不是 P 操作本身有问题，而是进程**持有互斥锁时，等待一个必须由其他竞争该锁的进程提供的资源。**
 
@@ -493,6 +619,42 @@ while (true) {
 
 标准模型是竞争消费，而这里要求的是广播消费。
 
+<figure class="lesson-visual">
+  <strong>竞争消费（标准模型）</strong>
+  <svg viewBox="0 0 330 112" role="img" aria-label="竞争消费（标准模型）">
+    <rect x="3" y="35" width="88" height="38" rx="5" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="47" y="58" font-size="12" text-anchor="middle" fill="currentColor">消息 A</text>
+    <path d="M91 54 L221 17" stroke="#888888" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.3"/>
+    <rect x="221" y="3" width="105" height="29" rx="4" fill="#29966D" fill-opacity=".03" stroke="#29966D" stroke-opacity="0.25"/>
+    <text x="273" y="21" text-anchor="middle" font-size="11" fill="currentColor">消费者 1</text>
+    <path d="M91 54 L221 56" stroke="#29966D" stroke-width="1.6" opacity="1"/>
+    <rect x="221" y="42" width="105" height="29" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D" stroke-opacity="1"/>
+    <text x="273" y="60" text-anchor="middle" font-size="11" fill="currentColor">消费者 2</text>
+    <path d="M91 54 L221 95" stroke="#888888" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.3"/>
+    <rect x="221" y="81" width="105" height="29" rx="4" fill="#29966D" fill-opacity=".03" stroke="#29966D" stroke-opacity="0.25"/>
+    <text x="273" y="99" text-anchor="middle" font-size="11" fill="currentColor">消费者 3</text>
+  </svg>
+  <figcaption>同一条消息只能被其中一个消费者读取。</figcaption>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>广播消费（思考题）</strong>
+  <svg viewBox="0 0 330 112" role="img" aria-label="广播消费（思考题）">
+    <rect x="3" y="35" width="88" height="38" rx="5" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="47" y="58" font-size="12" text-anchor="middle" fill="currentColor">消息 A</text>
+    <path d="M91 54 L221 17" stroke="#29966D" stroke-width="1.6" opacity="1"/>
+    <rect x="221" y="3" width="105" height="29" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D" stroke-opacity="1"/>
+    <text x="273" y="21" text-anchor="middle" font-size="11" fill="currentColor">消费者 1</text>
+    <path d="M91 54 L221 56" stroke="#29966D" stroke-width="1.6" opacity="1"/>
+    <rect x="221" y="42" width="105" height="29" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D" stroke-opacity="1"/>
+    <text x="273" y="60" text-anchor="middle" font-size="11" fill="currentColor">消费者 2</text>
+    <path d="M91 54 L221 95" stroke="#29966D" stroke-width="1.6" opacity="1"/>
+    <rect x="221" y="81" width="105" height="29" rx="4" fill="#29966D" fill-opacity=".15" stroke="#29966D" stroke-opacity="1"/>
+    <text x="273" y="99" text-anchor="middle" font-size="11" fill="currentColor">消费者 3</text>
+  </svg>
+  <figcaption>同一条消息必须被每个消费者分别读取一次。</figcaption>
+</figure>
+
 假设有 m 个消费者，缓冲池容量为 n。
 
 可以为每个消费者设置独立的读取指针 `out[i]` 和同步信号量 `full[i]`，为每个缓冲区设置剩余读取次数 `remain[k]`。
@@ -685,6 +847,7 @@ Signal(S);
 | 允许读写并发 | mutex 拆为 mutexP、mutexC |
 | 无限缓冲池 | 删除 empty |
 | 广播消费 | 最后一个消费者读完才释放缓冲区 |
+
 
 ## 专项自测
 

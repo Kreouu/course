@@ -212,6 +212,44 @@ Process Philosopher_i {
 }
 ```
 
+<figure class="lesson-visual">
+  <strong>普通 P 操作申请</strong>
+  <svg viewBox="0 0 340 95" role="img" aria-label="普通 P 操作申请">
+    <circle cx="60" cy="45" r="24" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="60" y="49" font-size="12" text-anchor="middle" fill="currentColor">P0</text>
+    <rect x="187" y="23" width="59" height="44" rx="4" fill="#29966D" fill-opacity=".16" stroke="#29966D"/>
+    <text x="216" y="40" font-size="12" text-anchor="middle" fill="currentColor">C0</text>
+    <text x="216" y="55" font-size="10" text-anchor="middle" fill="currentColor">空闲</text>
+    <rect x="264" y="23" width="59" height="44" rx="4" fill="#C18845" fill-opacity=".16" stroke="#C18845"/>
+    <text x="293" y="40" font-size="12" text-anchor="middle" fill="currentColor">C1</text>
+    <text x="293" y="55" font-size="10" text-anchor="middle" fill="currentColor">被占用</text>
+    <path d="M84 40 H187" stroke="#29966D" stroke-width="1.7"/>
+    <path d="M84 50 L264 73 V67" stroke="#888888" stroke-dasharray="4 3" fill="none"/>
+    <text x="136" y="29" font-size="10" text-anchor="middle" fill="currentColor">获得 C0</text>
+    <text x="136" y="85" font-size="10" text-anchor="middle" fill="currentColor">等待 C1</text>
+  </svg>
+  <figcaption>可能形成持有资源并相互等待的环路。</figcaption>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>AND 型信号量申请</strong>
+  <svg viewBox="0 0 340 95" role="img" aria-label="AND 型信号量申请">
+    <circle cx="60" cy="45" r="24" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4"/>
+    <text x="60" y="49" font-size="12" text-anchor="middle" fill="currentColor">P0</text>
+    <rect x="187" y="23" width="59" height="44" rx="4" fill="#29966D" fill-opacity=".16" stroke="#29966D"/>
+    <text x="216" y="40" font-size="12" text-anchor="middle" fill="currentColor">C0</text>
+    <text x="216" y="55" font-size="10" text-anchor="middle" fill="currentColor">空闲</text>
+    <rect x="264" y="23" width="59" height="44" rx="4" fill="#C18845" fill-opacity=".16" stroke="#C18845"/>
+    <text x="293" y="40" font-size="12" text-anchor="middle" fill="currentColor">C1</text>
+    <text x="293" y="55" font-size="10" text-anchor="middle" fill="currentColor">被占用</text>
+    <path d="M84 40 H187" stroke="#888888" stroke-dasharray="4 3" stroke-width="1.7"/>
+    <path d="M84 50 L264 73 V67" stroke="#888888" stroke-dasharray="4 3" fill="none"/>
+    <text x="136" y="29" font-size="10" text-anchor="middle" fill="currentColor">不获取</text>
+    <text x="136" y="85" font-size="10" text-anchor="middle" fill="currentColor">两只都不获得</text>
+  </svg>
+  <figcaption>不会出现只拿一只筷子等待另一只筷子的情况。</figcaption>
+</figure>
+
 所有哲学家都可以使用完全相同的代码，不需要再对 P4 单独改变筷子申请顺序。
 
 这里破坏的是**请求和保持条件**。上一节课件中的按序申请算法破坏的则是循环等待条件。考试要区分两种算法的原理。
@@ -427,6 +465,30 @@ PPT 第 151 页最后提出了这个问题，但没有给出答案。
 
 - 每个读者申请一个单位。
 - 每个写者一次性申请全部 RN 个单位。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 145" role="img" aria-label="每个读者使用一个资源名额，写者独占全部名额。">
+    <text x="5" y="17" font-size="11" font-weight="bold" fill="currentColor">读者访问：每个读者占用一个名额</text>
+    <rect x="5" y="28" width="60" height="34" rx="4" fill="#4D85D4" fill-opacity=".22" stroke="#4D85D4"/>
+    <text x="35" y="49" font-size="11" text-anchor="middle" fill="currentColor">R1</text>
+    <rect x="70" y="28" width="60" height="34" rx="4" fill="#4D85D4" fill-opacity=".22" stroke="#4D85D4"/>
+    <text x="100" y="49" font-size="11" text-anchor="middle" fill="currentColor">R2</text>
+    <rect x="135" y="28" width="60" height="34" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="165" y="49" font-size="11" text-anchor="middle" fill="currentColor">空闲</text>
+    <rect x="200" y="28" width="60" height="34" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="230" y="49" font-size="11" text-anchor="middle" fill="currentColor">空闲</text>
+    <rect x="265" y="28" width="60" height="34" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="295" y="49" font-size="11" text-anchor="middle" fill="currentColor">空闲</text>
+    <text x="5" y="91" font-size="11" font-weight="bold" fill="currentColor">写者访问：独占全部名额</text>
+    <rect x="5" y="102" width="320" height="35" rx="4" fill="#C18845" fill-opacity=".18" stroke="#C18845"/>
+    <path d="M69 102 V137" stroke="#C18845" stroke-dasharray="3 3"/>
+    <path d="M133 102 V137" stroke="#C18845" stroke-dasharray="3 3"/>
+    <path d="M197 102 V137" stroke="#C18845" stroke-dasharray="3 3"/>
+    <path d="M261 102 V137" stroke="#C18845" stroke-dasharray="3 3"/>
+    <text x="165" y="124" font-size="12" text-anchor="middle" fill="currentColor">Writer 占用全部 RN 个名额</text>
+  </svg>
+  <figcaption>每个读者使用一个资源名额，写者独占全部名额。</figcaption>
+</figure>
 
 **请写出仅使用一个信号量的一般信号量集算法。**
 

@@ -111,6 +111,29 @@ D
 
 ### FCFS 调度过程
 
+<figure class="lesson-visual">
+  <strong>FCFS 甘特图</strong>
+  <svg viewBox="0 0 350 76" role="img" aria-label="FCFS 甘特图">
+    <rect x="14" y="10" width="71.2" height="36" rx="2" fill="#4D85D4"/>
+    <text x="49.6" y="32" font-size="13" text-anchor="middle" fill="white">A</text>
+    <text x="14" y="64" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="85.2" y="10" width="53.400000000000006" height="36" rx="2" fill="#29966D"/>
+    <text x="111.9" y="32" font-size="13" text-anchor="middle" fill="white">B</text>
+    <text x="85.2" y="64" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="138.60000000000002" y="10" width="89" height="36" rx="2" fill="#9270C2"/>
+    <text x="183.1" y="32" font-size="13" text-anchor="middle" fill="white">C</text>
+    <text x="138.60000000000002" y="64" font-size="11" text-anchor="middle" fill="currentColor">7</text>
+    <rect x="227.60000000000002" y="10" width="35.6" height="36" rx="2" fill="#C18845"/>
+    <text x="245.4" y="32" font-size="13" text-anchor="middle" fill="white">D</text>
+    <text x="227.60000000000002" y="64" font-size="11" text-anchor="middle" fill="currentColor">12</text>
+    <rect x="263.20000000000005" y="10" width="71.2" height="36" rx="2" fill="#607C91"/>
+    <text x="298.8" y="32" font-size="13" text-anchor="middle" fill="white">E</text>
+    <text x="263.20000000000005" y="64" font-size="11" text-anchor="middle" fill="currentColor">14</text>
+    <text x="334.4" y="64" font-size="11" text-anchor="middle" fill="currentColor">18</text>
+  </svg>
+  <figcaption>从 A 到 E 依次运行，最后一个进程在时刻 18 完成。</figcaption>
+</figure>
+
 按到达时间排列即可。
 
 FCFS 甘特图
@@ -280,6 +303,53 @@ $$
 | 长作业 | 按序执行 | 可能饥饿 | 随等待时间提高优先权 |
 | 抢占方式 | 通常非抢占 | 默认非抢占 | 通常非抢占 |
 
+<figure class="lesson-visual">
+  <strong>同一组进程的调度结果</strong>
+  <svg viewBox="0 0 350 186" role="img" aria-label="同一组进程的调度结果">
+    <text x="4" y="13" font-size="11" font-weight="bold" fill="currentColor">FCFS</text>
+    <rect x="12" y="20" width="72" height="27" rx="2" fill="#4D85D4"/>
+    <text x="48" y="37" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="84" y="20" width="54" height="27" rx="2" fill="#29966D"/>
+    <text x="111" y="37" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="138" y="20" width="90" height="27" rx="2" fill="#9270C2"/>
+    <text x="183" y="37" font-size="11" text-anchor="middle" fill="white">C</text>
+    <rect x="228" y="20" width="36" height="27" rx="2" fill="#C18845"/>
+    <text x="246" y="37" font-size="11" text-anchor="middle" fill="white">D</text>
+    <rect x="264" y="20" width="72" height="27" rx="2" fill="#607C91"/>
+    <text x="300" y="37" font-size="11" text-anchor="middle" fill="white">E</text>
+    <text x="4" y="67" font-size="11" font-weight="bold" fill="currentColor">SPF</text>
+    <rect x="12" y="74" width="72" height="27" rx="2" fill="#4D85D4"/>
+    <text x="48" y="91" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="84" y="74" width="36" height="27" rx="2" fill="#C18845"/>
+    <text x="102" y="91" font-size="11" text-anchor="middle" fill="white">D</text>
+    <rect x="120" y="74" width="54" height="27" rx="2" fill="#29966D"/>
+    <text x="147" y="91" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="174" y="74" width="72" height="27" rx="2" fill="#607C91"/>
+    <text x="210" y="91" font-size="11" text-anchor="middle" fill="white">E</text>
+    <rect x="246" y="74" width="90" height="27" rx="2" fill="#9270C2"/>
+    <text x="291" y="91" font-size="11" text-anchor="middle" fill="white">C</text>
+    <text x="4" y="121" font-size="11" font-weight="bold" fill="currentColor">HRRN</text>
+    <rect x="12" y="128" width="72" height="27" rx="2" fill="#4D85D4"/>
+    <text x="48" y="145" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="84" y="128" width="54" height="27" rx="2" fill="#29966D"/>
+    <text x="111" y="145" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="138" y="128" width="36" height="27" rx="2" fill="#C18845"/>
+    <text x="156" y="145" font-size="11" text-anchor="middle" fill="white">D</text>
+    <rect x="174" y="128" width="90" height="27" rx="2" fill="#9270C2"/>
+    <text x="219" y="145" font-size="11" text-anchor="middle" fill="white">C</text>
+    <rect x="264" y="128" width="72" height="27" rx="2" fill="#607C91"/>
+    <text x="300" y="145" font-size="11" text-anchor="middle" fill="white">E</text>
+    <text x="12" y="178" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="66" y="178" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="120" y="178" font-size="10" text-anchor="middle" fill="currentColor">6</text>
+    <text x="174" y="178" font-size="10" text-anchor="middle" fill="currentColor">9</text>
+    <text x="228" y="178" font-size="10" text-anchor="middle" fill="currentColor">12</text>
+    <text x="282" y="178" font-size="10" text-anchor="middle" fill="currentColor">15</text>
+    <text x="336" y="178" font-size="10" text-anchor="middle" fill="currentColor">18</text>
+  </svg>
+  <figcaption>同一组进程在 FCFS、SPF 和 HRRN 三种算法下的甘特图。</figcaption>
+</figure>
+
 HRRN 本质上是 FCFS 和 SJF 的一种折衷。
 
 ---
@@ -314,6 +384,25 @@ HRRN 本质上是 FCFS 和 SJF 的一种折衷。
     $$
     \overline T=\frac{5+7+16+9}{4}=\boxed{9.25}
     $$
+
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 350 75" role="img" aria-label="这道短进程优先原题的执行顺序为 P1 → P2 → P4 → P3。">
+        <rect x="12" y="8" width="90" height="34" rx="2" fill="#4D85D4"/>
+        <text x="57" y="29" font-size="12" text-anchor="middle" fill="white">P1</text>
+        <text x="12" y="60" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+        <rect x="102" y="8" width="54" height="34" rx="2" fill="#29966D"/>
+        <text x="129" y="29" font-size="12" text-anchor="middle" fill="white">P2</text>
+        <text x="102" y="60" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+        <rect x="156" y="8" width="72" height="34" rx="2" fill="#C18845"/>
+        <text x="192" y="29" font-size="12" text-anchor="middle" fill="white">P4</text>
+        <text x="156" y="60" font-size="11" text-anchor="middle" fill="currentColor">8</text>
+        <rect x="228" y="8" width="108" height="34" rx="2" fill="#9270C2"/>
+        <text x="282" y="29" font-size="12" text-anchor="middle" fill="white">P3</text>
+        <text x="228" y="60" font-size="11" text-anchor="middle" fill="currentColor">12</text>
+        <text x="336" y="60" font-size="11" text-anchor="middle" fill="currentColor">18</text>
+      </svg>
+      <figcaption>这道短进程优先原题的执行顺序为 P1 → P2 → P4 → P3。</figcaption>
+    </figure>
 
 2022年宣城校区A卷选择题第4题、2022年B卷选择题第3题
 **3. 作业8:00到达系统，估计运行时间为1h。若从10:00开始执行该作业，其响应比是多少？**

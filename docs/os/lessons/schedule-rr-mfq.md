@@ -138,7 +138,47 @@ Multilevel Feedback Queue，也常简写为 MLFQ。对应 PPT 第208～210页。
 
 MFQ 将优先权调度与时间片轮转结合起来，并根据进程实际运行情况动态调整其所在队列。
 
-三级反馈队列示例：Q1 优先级最高、时间片最小；Q3 优先级最低、时间片最大。具体时间片数值由题目决定。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 283" role="img" aria-label="三级反馈队列示例：Q1 优先级最高、时间片最小；Q3 优先级最低、时间片最大。具体时间片数值由题目决定。">
+    <defs>
+      <marker id="schedule-rr-mfq-208-0-mfqa" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <text x="102" y="14" font-size="11" text-anchor="middle" fill="currentColor">新创建的进程</text>
+    <path d="M102 20 V41" stroke="#8191A3" marker-end="url(#schedule-rr-mfq-208-0-mfqa)"/>
+    <rect x="5" y="42" width="204" height="58" rx="5" fill="#4D85D4" fill-opacity="0.16" stroke="#4D85D4" stroke-opacity=".7"/>
+    <text x="15" y="58" font-size="11" font-weight="bold" fill="currentColor">Q1 · 时间片 = 2</text>
+    <rect x="15" y="65" width="41" height="24" rx="3" fill="#4D85D4" fill-opacity=".24" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="61" y="65" width="41" height="24" rx="3" fill="#4D85D4" fill-opacity=".24" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="107" y="65" width="41" height="24" rx="3" fill="#4D85D4" fill-opacity=".24" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="153" y="65" width="41" height="24" rx="3" fill="#888888" fill-opacity=".05" stroke="#8191A3" stroke-opacity=".6"/>
+    <path d="M209 71 L267 158" stroke="#8191A3" stroke-width="1.4" marker-end="url(#schedule-rr-mfq-208-0-mfqa)" fill="none"/>
+    <path d="M102 100 V129" stroke="#C18845" stroke-width="1.5" marker-end="url(#schedule-rr-mfq-208-0-mfqa)"/>
+    <text x="110" y="118" font-size="9" fill="currentColor">用完时间片未完成，降级</text>
+    <rect x="5" y="129" width="204" height="58" rx="5" fill="#4D85D4" fill-opacity="0.115" stroke="#4D85D4" stroke-opacity=".7"/>
+    <text x="15" y="145" font-size="11" font-weight="bold" fill="currentColor">Q2 · 时间片 = 4</text>
+    <rect x="15" y="152" width="41" height="24" rx="3" fill="#4D85D4" fill-opacity=".24" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="61" y="152" width="41" height="24" rx="3" fill="#4D85D4" fill-opacity=".24" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="107" y="152" width="41" height="24" rx="3" fill="#888888" fill-opacity=".05" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="153" y="152" width="41" height="24" rx="3" fill="#888888" fill-opacity=".05" stroke="#8191A3" stroke-opacity=".6"/>
+    <path d="M209 158 L267 158" stroke="#8191A3" stroke-width="1.4" marker-end="url(#schedule-rr-mfq-208-0-mfqa)" fill="none"/>
+    <path d="M102 187 V216" stroke="#C18845" stroke-width="1.5" marker-end="url(#schedule-rr-mfq-208-0-mfqa)"/>
+    <text x="110" y="205" font-size="9" fill="currentColor">用完时间片未完成，降级</text>
+    <rect x="5" y="216" width="204" height="58" rx="5" fill="#4D85D4" fill-opacity="0.07" stroke="#4D85D4" stroke-opacity=".7"/>
+    <text x="15" y="232" font-size="11" font-weight="bold" fill="currentColor">Q3 · 时间片 = 8</text>
+    <rect x="15" y="239" width="41" height="24" rx="3" fill="#4D85D4" fill-opacity=".24" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="61" y="239" width="41" height="24" rx="3" fill="#888888" fill-opacity=".05" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="107" y="239" width="41" height="24" rx="3" fill="#888888" fill-opacity=".05" stroke="#8191A3" stroke-opacity=".6"/>
+    <rect x="153" y="239" width="41" height="24" rx="3" fill="#888888" fill-opacity=".05" stroke="#8191A3" stroke-opacity=".6"/>
+    <path d="M209 245 L267 158" stroke="#8191A3" stroke-width="1.4" marker-end="url(#schedule-rr-mfq-208-0-mfqa)" fill="none"/>
+    <rect x="268" y="136" width="68" height="45" rx="5" fill="#29966D" fill-opacity=".17" stroke="#29966D"/>
+    <text x="302" y="163" font-size="13" text-anchor="middle" font-weight="bold" fill="currentColor">CPU</text>
+    <path d="M170 274 H30 V265" stroke="#8191A3" fill="none" marker-end="url(#schedule-rr-mfq-208-0-mfqa)"/>
+    <text x="100" y="282" font-size="9" text-anchor="middle" fill="currentColor">末级队列内部轮转</text>
+  </svg>
+  <figcaption>三级反馈队列示例：Q1 优先级最高、时间片最小；Q3 优先级最低、时间片最大。具体时间片数值由题目决定。</figcaption>
+</figure>
 
 ### 六条调度规则（必记）
 
@@ -298,6 +338,31 @@ MFQ 不需要事先估计进程的执行时间，可以根据进程实际运行�
 | 被高优先级进程抢占 | 返回原队列末尾 |
 | 最后一级队列 | RR调度 |
 | MFQ优势 | 不需要预先估计服务时间 |
+
+### 补充例题：时间片结束时的入队顺序
+
+<figure class="lesson-visual">
+  <strong>时间片轮转：先完成 B，再完成 C</strong>
+  <svg viewBox="0 0 340 74" role="img" aria-label="时间片轮转：先完成 B，再完成 C">
+    <rect x="14" y="8" width="78" height="32" rx="2" fill="#4D85D4"/>
+    <text x="53" y="28" font-size="12" text-anchor="middle" fill="white">A</text>
+    <text x="14" y="58" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="92" y="8" width="78" height="32" rx="2" fill="#8191A3"/>
+    <text x="131" y="28" font-size="12" text-anchor="middle" fill="white">B</text>
+    <text x="92" y="58" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="170" y="8" width="78" height="32" rx="2" fill="#4D85D4"/>
+    <text x="209" y="28" font-size="12" text-anchor="middle" fill="white">A</text>
+    <text x="170" y="58" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+    <rect x="248" y="8" width="39" height="32" rx="2" fill="#8191A3"/>
+    <text x="267.5" y="28" font-size="12" text-anchor="middle" fill="white">B</text>
+    <text x="248" y="58" font-size="11" text-anchor="middle" fill="currentColor">6</text>
+    <rect x="287" y="8" width="39" height="32" rx="2" fill="#29966D"/>
+    <text x="306.5" y="28" font-size="12" text-anchor="middle" fill="white">C</text>
+    <text x="287" y="58" font-size="11" text-anchor="middle" fill="currentColor">7</text>
+    <text x="326" y="58" font-size="11" text-anchor="middle" fill="currentColor">8</text>
+  </svg>
+  <figcaption>另一个时间片轮转例题中，已有等待进程 B 在 C 之前入队。</figcaption>
+</figure>
 
 ## 专项自测
 

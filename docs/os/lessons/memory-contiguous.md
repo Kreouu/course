@@ -12,7 +12,44 @@ kind: knowledge
 
 连续分配是指为一个程序分配一段连续的内存空间；离散分配则允许程序分散存放在多个区域。
 
-三种连续分配方式的典型内存布局。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 240" role="img" aria-label="三种连续分配方式的典型内存布局。">
+    <text x="60" y="14" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">单一连续分配</text>
+    <rect x="20" y="28" width="80" height="28.5" fill="#777777" stroke="#888888" stroke-width=".6"/>
+    <text x="60" y="46.25" font-size="10" text-anchor="middle" fill="white">OS</text>
+    <rect x="20" y="56.5" width="80" height="123.5" fill="#4D85D4" stroke="#888888" stroke-width=".6"/>
+    <text x="60" y="122.25" font-size="10" text-anchor="middle" fill="white">进程A</text>
+    <rect x="20" y="180" width="80" height="38" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="60" y="203" font-size="10" text-anchor="middle" fill="currentColor">空闲</text>
+    <text x="170" y="14" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">固定分区</text>
+    <rect x="130" y="28" width="80" height="28.5" fill="#777777" stroke="#888888" stroke-width=".6"/>
+    <text x="170" y="46.25" font-size="10" text-anchor="middle" fill="white">OS</text>
+    <rect x="130" y="56.5" width="80" height="38" fill="#4D85D4" stroke="#888888" stroke-width=".6"/>
+    <text x="170" y="79.5" font-size="10" text-anchor="middle" fill="white">进程A</text>
+    <rect x="130" y="94.5" width="80" height="19" fill="#C18845" stroke="#888888" stroke-width=".6"/>
+    <text x="170" y="108" font-size="10" text-anchor="middle" fill="white">内零头</text>
+    <rect x="130" y="113.5" width="80" height="28.5" fill="#29966D" stroke="#888888" stroke-width=".6"/>
+    <text x="170" y="131.75" font-size="10" text-anchor="middle" fill="white">进程B</text>
+    <rect x="130" y="142" width="80" height="19" fill="#C18845" stroke="#888888" stroke-width=".6"/>
+    <text x="170" y="155.5" font-size="10" text-anchor="middle" fill="white">内零头</text>
+    <rect x="130" y="161" width="80" height="57" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="170" y="193.5" font-size="10" text-anchor="middle" fill="currentColor">空闲分区</text>
+    <text x="280" y="14" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">动态分区</text>
+    <rect x="240" y="28" width="80" height="28.5" fill="#777777" stroke="#888888" stroke-width=".6"/>
+    <text x="280" y="46.25" font-size="10" text-anchor="middle" fill="white">OS</text>
+    <rect x="240" y="56.5" width="80" height="41.8" fill="#4D85D4" stroke="#888888" stroke-width=".6"/>
+    <text x="280" y="81.4" font-size="10" text-anchor="middle" fill="white">进程A</text>
+    <rect x="240" y="98.3" width="80" height="22.799999999999997" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="280" y="113.7" font-size="10" text-anchor="middle" fill="currentColor">外零头</text>
+    <rect x="240" y="121.1" width="80" height="39.9" fill="#29966D" stroke="#888888" stroke-width=".6"/>
+    <text x="280" y="145.05" font-size="10" text-anchor="middle" fill="white">进程B</text>
+    <rect x="240" y="161" width="80" height="19" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="280" y="174.5" font-size="10" text-anchor="middle" fill="currentColor">外零头</text>
+    <rect x="240" y="180" width="80" height="38" fill="#9270C2" stroke="#888888" stroke-width=".6"/>
+    <text x="280" y="203" font-size="10" text-anchor="middle" fill="white">进程C</text>
+  </svg>
+  <figcaption>三种连续分配方式的典型内存布局。</figcaption>
+</figure>
 
 | 比较项 | 单一连续分配 | 固定分区 | 动态分区 |
 |---|---|---|---|
@@ -119,7 +156,35 @@ $$
 
 通过移动已有进程，将分散的空闲区合并为一整个大空闲区，这就是紧凑，也称拼接、紧缩。
 
-移动程序可以合并外部碎片，但不会增加实际内存容量。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 206" role="img" aria-label="移动程序可以合并外部碎片，但不会增加实际内存容量。">
+    <text x="83" y="14" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">紧凑前</text>
+    <rect x="43" y="23" width="80" height="34" fill="#4D85D4" stroke="#888888" stroke-width=".6"/>
+    <text x="83" y="44" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="43" y="57" width="80" height="25.5" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="83" y="73.75" font-size="11" text-anchor="middle" fill="currentColor">15K</text>
+    <rect x="43" y="82.5" width="80" height="25.5" fill="#29966D" stroke="#888888" stroke-width=".6"/>
+    <text x="83" y="99.25" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="43" y="108" width="80" height="17" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="83" y="120.5" font-size="11" text-anchor="middle" fill="currentColor">10K</text>
+    <rect x="43" y="125" width="80" height="25.5" fill="#9270C2" stroke="#888888" stroke-width=".6"/>
+    <text x="83" y="141.75" font-size="11" text-anchor="middle" fill="white">C</text>
+    <rect x="43" y="150.5" width="80" height="42.5" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="83" y="175.75" font-size="11" text-anchor="middle" fill="currentColor">25K</text>
+    <text x="256" y="14" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor">紧凑后</text>
+    <rect x="216" y="23" width="80" height="34" fill="#4D85D4" stroke="#888888" stroke-width=".6"/>
+    <text x="256" y="44" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="216" y="57" width="80" height="25.5" fill="#29966D" stroke="#888888" stroke-width=".6"/>
+    <text x="256" y="73.75" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="216" y="82.5" width="80" height="25.5" fill="#9270C2" stroke="#888888" stroke-width=".6"/>
+    <text x="256" y="99.25" font-size="11" text-anchor="middle" fill="white">C</text>
+    <rect x="216" y="108" width="80" height="85" fill="#99999922" stroke="#888888" stroke-width=".6"/>
+    <text x="256" y="154.5" font-size="11" text-anchor="middle" fill="currentColor">50K</text>
+    <path d="M138 105 H201 m-7 -5 l7 5 l-7 5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    <text x="169" y="95" font-size="11" text-anchor="middle" fill="currentColor">紧凑</text>
+  </svg>
+  <figcaption>移动程序可以合并外部碎片，但不会增加实际内存容量。</figcaption>
+</figure>
 
 可重定位分区分配 = 动态分区分配 + 紧凑技术 + 动态地址重定位。
 

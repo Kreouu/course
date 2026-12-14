@@ -287,6 +287,96 @@ kind: knowledge
 
 CPU 分别为 A、B 各工作 4 个单位。单道总耗时 12，多道总耗时 8，CPU 利用率分别为 8/12 和 8/8。
 
+<figure class="lesson-visual">
+  <strong>单道程序运行</strong>
+  <svg viewBox="0 0 340 153" role="img" aria-label="单道程序运行">
+    <text x="40" y="37" text-anchor="end" font-size="11" fill="currentColor">CPU</text>
+    <text x="40" y="77" text-anchor="end" font-size="11" fill="currentColor">I/O</text>
+    <line x1="48" y1="16" x2="48" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="71" y1="16" x2="71" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="94" y1="16" x2="94" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="117" y1="16" x2="117" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="140" y1="16" x2="140" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="163" y1="16" x2="163" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="186" y1="16" x2="186" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="209" y1="16" x2="209" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="232" y1="16" x2="232" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="255" y1="16" x2="255" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="278" y1="16" x2="278" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="301" y1="16" x2="301" y2="103" stroke="currentColor" opacity=".08"/>
+    <rect x="48" y="20" width="45" height="28" rx="3" fill="#4D85D4" fill-opacity="1"/>
+    <text x="71" y="38" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="94" y="20" width="45" height="28" rx="3" fill="#888888" fill-opacity="0.12"/>
+    <text x="117" y="38" font-size="11" text-anchor="middle" fill="currentColor">空闲</text>
+    <rect x="140" y="20" width="45" height="28" rx="3" fill="#4D85D4" fill-opacity="1"/>
+    <text x="163" y="38" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="186" y="20" width="45" height="28" rx="3" fill="#29966D" fill-opacity="1"/>
+    <text x="209" y="38" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="232" y="20" width="45" height="28" rx="3" fill="#888888" fill-opacity="0.12"/>
+    <text x="255" y="38" font-size="11" text-anchor="middle" fill="currentColor">空闲</text>
+    <rect x="278" y="20" width="45" height="28" rx="3" fill="#29966D" fill-opacity="1"/>
+    <text x="301" y="38" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="94" y="60" width="45" height="28" rx="3" fill="#4D85D4"/>
+    <text x="117" y="78" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="232" y="60" width="45" height="28" rx="3" fill="#29966D"/>
+    <text x="255" y="78" font-size="11" text-anchor="middle" fill="white">B</text>
+    <line x1="48" y1="103" x2="324" y2="103" stroke="currentColor" opacity=".5"/>
+    <text x="48" y="119" text-anchor="middle" font-size="10" fill="currentColor">0</text>
+    <text x="94" y="119" text-anchor="middle" font-size="10" fill="currentColor">2</text>
+    <text x="140" y="119" text-anchor="middle" font-size="10" fill="currentColor">4</text>
+    <text x="186" y="119" text-anchor="middle" font-size="10" fill="currentColor">6</text>
+    <text x="232" y="119" text-anchor="middle" font-size="10" fill="currentColor">8</text>
+    <text x="278" y="119" text-anchor="middle" font-size="10" fill="currentColor">10</text>
+    <text x="324" y="119" text-anchor="middle" font-size="10" fill="currentColor">12</text>
+    <line x1="324" y1="13" x2="324" y2="103" stroke="#29966D" stroke-dasharray="4 3"/>
+    <text x="185" y="142" text-anchor="middle" font-size="10" fill="currentColor">时间单位</text>
+  </svg>
+  <figcaption>CPU 与 I/O 分别占用的时间段。</figcaption>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>多道程序运行</strong>
+  <svg viewBox="0 0 340 153" role="img" aria-label="多道程序运行">
+    <text x="40" y="37" text-anchor="end" font-size="11" fill="currentColor">CPU</text>
+    <text x="40" y="77" text-anchor="end" font-size="11" fill="currentColor">I/O</text>
+    <line x1="48" y1="16" x2="48" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="71" y1="16" x2="71" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="94" y1="16" x2="94" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="117" y1="16" x2="117" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="140" y1="16" x2="140" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="163" y1="16" x2="163" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="186" y1="16" x2="186" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="209" y1="16" x2="209" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="232" y1="16" x2="232" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="255" y1="16" x2="255" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="278" y1="16" x2="278" y2="103" stroke="currentColor" opacity=".08"/>
+    <line x1="301" y1="16" x2="301" y2="103" stroke="currentColor" opacity=".08"/>
+    <rect x="48" y="20" width="45" height="28" rx="3" fill="#4D85D4" fill-opacity="1"/>
+    <text x="71" y="38" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="94" y="20" width="45" height="28" rx="3" fill="#29966D" fill-opacity="1"/>
+    <text x="117" y="38" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="140" y="20" width="45" height="28" rx="3" fill="#4D85D4" fill-opacity="1"/>
+    <text x="163" y="38" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="186" y="20" width="45" height="28" rx="3" fill="#29966D" fill-opacity="1"/>
+    <text x="209" y="38" font-size="11" text-anchor="middle" fill="white">B</text>
+    <rect x="94" y="60" width="45" height="28" rx="3" fill="#4D85D4"/>
+    <text x="117" y="78" font-size="11" text-anchor="middle" fill="white">A</text>
+    <rect x="140" y="60" width="45" height="28" rx="3" fill="#29966D"/>
+    <text x="163" y="78" font-size="11" text-anchor="middle" fill="white">B</text>
+    <line x1="48" y1="103" x2="324" y2="103" stroke="currentColor" opacity=".5"/>
+    <text x="48" y="119" text-anchor="middle" font-size="10" fill="currentColor">0</text>
+    <text x="94" y="119" text-anchor="middle" font-size="10" fill="currentColor">2</text>
+    <text x="140" y="119" text-anchor="middle" font-size="10" fill="currentColor">4</text>
+    <text x="186" y="119" text-anchor="middle" font-size="10" fill="currentColor">6</text>
+    <text x="232" y="119" text-anchor="middle" font-size="10" fill="currentColor">8</text>
+    <text x="278" y="119" text-anchor="middle" font-size="10" fill="currentColor">10</text>
+    <text x="324" y="119" text-anchor="middle" font-size="10" fill="currentColor">12</text>
+    <line x1="232" y1="13" x2="232" y2="103" stroke="#29966D" stroke-dasharray="4 3"/>
+    <text x="185" y="142" text-anchor="middle" font-size="10" fill="currentColor">时间单位</text>
+  </svg>
+  <figcaption>CPU 与 I/O 分别占用的时间段。</figcaption>
+</figure>
+
 忽略调度开销时：
 
 $$
@@ -402,17 +492,47 @@ $$
 
 例如要求无人机姿态控制任务每 10 ms 完成一次计算。
 
-**系统 A**
+<figure class="lesson-visual">
+  <strong>系统 A · 截止时间 10 ms</strong>
+  <svg viewBox="0 0 320 105" role="img" aria-label="系统 A · 截止时间 10 ms">
+    <text x="32" y="16" text-anchor="end" font-size="10" fill="currentColor">T1</text>
+    <rect x="42" y="3" width="60" height="16" rx="3" fill="#29966D"/>
+    <text x="107" y="15" font-size="10" fill="currentColor">3ms</text>
+    <text x="32" y="38" text-anchor="end" font-size="10" fill="currentColor">T2</text>
+    <rect x="42" y="25" width="40" height="16" rx="3" fill="#29966D"/>
+    <text x="87" y="37" font-size="10" fill="currentColor">2ms</text>
+    <text x="32" y="60" text-anchor="end" font-size="10" fill="currentColor">T3</text>
+    <rect x="42" y="47" width="240" height="16" rx="3" fill="#C84646"/>
+    <text x="287" y="59" font-size="10" fill="currentColor">12ms</text>
+    <text x="32" y="82" text-anchor="end" font-size="10" fill="currentColor">T4</text>
+    <rect x="42" y="69" width="60" height="16" rx="3" fill="#29966D"/>
+    <text x="107" y="81" font-size="10" fill="currentColor">3ms</text>
+    <line x1="242" y1="0" x2="242" y2="90" stroke="#C84646" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <text x="242" y="101" font-size="10" text-anchor="middle" fill="#C84646">Deadline</text>
+  </svg>
+  <figcaption>平均耗时较短，但存在超时</figcaption>
+</figure>
 
-截止时间：10 ms
-
-平均耗时较短，但存在超时
-
-**系统 B**
-
-截止时间：10 ms
-
-每次均能在规定时限内完成
+<figure class="lesson-visual">
+  <strong>系统 B · 截止时间 10 ms</strong>
+  <svg viewBox="0 0 320 105" role="img" aria-label="系统 B · 截止时间 10 ms">
+    <text x="32" y="16" text-anchor="end" font-size="10" fill="currentColor">T1</text>
+    <rect x="42" y="3" width="160" height="16" rx="3" fill="#29966D"/>
+    <text x="207" y="15" font-size="10" fill="currentColor">8ms</text>
+    <text x="32" y="38" text-anchor="end" font-size="10" fill="currentColor">T2</text>
+    <rect x="42" y="25" width="160" height="16" rx="3" fill="#29966D"/>
+    <text x="207" y="37" font-size="10" fill="currentColor">8ms</text>
+    <text x="32" y="60" text-anchor="end" font-size="10" fill="currentColor">T3</text>
+    <rect x="42" y="47" width="160" height="16" rx="3" fill="#29966D"/>
+    <text x="207" y="59" font-size="10" fill="currentColor">8ms</text>
+    <text x="32" y="82" text-anchor="end" font-size="10" fill="currentColor">T4</text>
+    <rect x="42" y="69" width="160" height="16" rx="3" fill="#29966D"/>
+    <text x="207" y="81" font-size="10" fill="currentColor">8ms</text>
+    <line x1="242" y1="0" x2="242" y2="90" stroke="#C84646" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <text x="242" y="101" font-size="10" text-anchor="middle" fill="#C84646">Deadline</text>
+  </svg>
+  <figcaption>每次均能在规定时限内完成</figcaption>
+</figure>
 
 系统 A 平均耗时为 5 ms，系统 B 平均耗时为 8 ms，但就这个例子而言，系统 B 更符合任务的实时性要求。
 

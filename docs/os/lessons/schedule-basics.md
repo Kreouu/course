@@ -123,7 +123,36 @@ kind: knowledge
 
 假设进程 A 正在运行，此时优先级更高的进程 B 到达。
 
-假设 A 需要6个时间单位，B需要2个时间单位，B在t=2到达，且优先级高于A。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 180" role="img" aria-label="假设 A 需要6个时间单位，B需要2个时间单位，B在t=2到达，且优先级高于A。">
+    <text x="10" y="15" font-size="12" font-weight="bold" fill="currentColor">非抢占式调度</text>
+    <rect x="25" y="27" width="216" height="30" rx="2" fill="#4D85D4"/>
+    <text x="133" y="46" font-size="12" text-anchor="middle" fill="white">A</text>
+    <rect x="241" y="27" width="72" height="30" rx="2" fill="#29966D"/>
+    <text x="277" y="46" font-size="12" text-anchor="middle" fill="white">B</text>
+    <text x="25" y="70" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="97" y="70" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="169" y="70" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <text x="241" y="70" font-size="10" text-anchor="middle" fill="currentColor">6</text>
+    <text x="313" y="70" font-size="10" text-anchor="middle" fill="currentColor">8</text>
+    <path d="M97 20 V60" stroke="#C18845" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="10" y="98" font-size="12" font-weight="bold" fill="currentColor">抢占式调度</text>
+    <rect x="25" y="110" width="72" height="30" rx="2" fill="#4D85D4"/>
+    <text x="61" y="129" font-size="12" text-anchor="middle" fill="white">A</text>
+    <rect x="97" y="110" width="72" height="30" rx="2" fill="#29966D"/>
+    <text x="133" y="129" font-size="12" text-anchor="middle" fill="white">B</text>
+    <rect x="169" y="110" width="144" height="30" rx="2" fill="#4D85D4"/>
+    <text x="241" y="129" font-size="12" text-anchor="middle" fill="white">A</text>
+    <text x="25" y="153" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="97" y="153" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="169" y="153" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <text x="241" y="153" font-size="10" text-anchor="middle" fill="currentColor">6</text>
+    <text x="313" y="153" font-size="10" text-anchor="middle" fill="currentColor">8</text>
+    <path d="M97 103 V143" stroke="#C18845" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="97" y="177" font-size="10" text-anchor="middle" fill="#C18845">B到达</text>
+  </svg>
+  <figcaption>假设 A 需要6个时间单位，B需要2个时间单位，B在t=2到达，且优先级高于A。</figcaption>
+</figure>
 
 | 比较项 | 非抢占式 | 抢占式 |
 |---|---|---|
@@ -132,6 +161,27 @@ kind: knowledge
 | 系统开销 | 较小 | 相对较大 |
 | 实时性 | 较差 | 较好 |
 | 实现难度 | 简单 | 相对复杂 |
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 148" role="img" aria-label="高优先级任务到达后，立即抢占与等到时钟中断再抢占的时间对照。">
+    <text x="8" y="13" font-size="11" font-weight="bold" fill="currentColor">基于时钟中断的抢占</text>
+    <rect x="15" y="23" width="180" height="28" rx="2" fill="#8191A3"/>
+    <rect x="195" y="23" width="130" height="28" rx="2" fill="#4D85D4"/>
+    <text x="90" y="41" font-size="10" text-anchor="middle" fill="white">低优先级</text>
+    <text x="260" y="41" font-size="10" text-anchor="middle" fill="white">高优先级</text>
+    <path d="M105 19 V55" stroke="#C18845" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="105" y="65" font-size="10" text-anchor="middle" fill="currentColor">高优先级任务到达</text>
+    <text x="225" y="65" font-size="10" text-anchor="middle" fill="currentColor">时钟中断后切换</text>
+    <text x="8" y="86" font-size="11" font-weight="bold" fill="currentColor">立即抢占（允许抢占时）</text>
+    <rect x="15" y="96" width="90" height="28" rx="2" fill="#8191A3"/>
+    <rect x="105" y="96" width="220" height="28" rx="2" fill="#4D85D4"/>
+    <text x="57" y="114" font-size="10" text-anchor="middle" fill="white">低优先级</text>
+    <text x="215" y="114" font-size="10" text-anchor="middle" fill="white">高优先级</text>
+    <path d="M105 92 V128" stroke="#C18845" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="105" y="138" font-size="10" text-anchor="middle" fill="currentColor">高优先级任务到达</text>
+  </svg>
+  <figcaption>高优先级任务到达后，立即抢占与等到时钟中断再抢占的时间对照。</figcaption>
+</figure>
 
 课件把非抢占式描述为可能霸占 CPU，把抢占式描述为不会霸占 CPU。其含义是抢占机制可以强制收回处理机，但并不意味着抢占式算法一定能够消除饥饿。
 
@@ -150,6 +200,59 @@ kind: knowledge
 对应 PPT 第186～188页。
 
 课件通过逐步增加队列，展示三种不同的调度系统。
+
+<figure class="lesson-visual">
+  <strong>模型一：仅有低级调度</strong>
+  <svg viewBox="0 0 340 95" role="img" aria-label="模型一：仅有低级调度">
+    <rect x="120" y="15" width="100" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="170" y="32" font-size="11" text-anchor="middle" fill="currentColor">就绪队列</text>
+    <rect x="256" y="15" width="65" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="288.5" y="32" font-size="11" text-anchor="middle" fill="currentColor">CPU</text>
+    <rect x="120" y="65" width="100" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="170" y="82" font-size="11" text-anchor="middle" fill="currentColor">阻塞队列</text>
+    <path d="M220 28 H256 m-5 -4 l5 4 l-5 4 M288 42 V78 H220 m5 -4 l-5 4 l5 4 M170 65 V42 m-4 5 l4 -5 l4 5 M288 15 V5 H170 V15" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+  </svg>
+  <figcaption>只有就绪、执行及阻塞相关的队列转换。</figcaption>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>模型二：高级＋低级调度</strong>
+  <svg viewBox="0 0 340 95" role="img" aria-label="模型二：高级＋低级调度">
+    <rect x="5" y="15" width="84" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="47" y="32" font-size="11" text-anchor="middle" fill="currentColor">后备队列</text>
+    <rect x="120" y="15" width="100" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="170" y="32" font-size="11" text-anchor="middle" fill="currentColor">就绪队列</text>
+    <rect x="256" y="15" width="65" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="288.5" y="32" font-size="11" text-anchor="middle" fill="currentColor">CPU</text>
+    <rect x="120" y="65" width="100" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="170" y="82" font-size="11" text-anchor="middle" fill="currentColor">阻塞队列</text>
+    <path d="M220 28 H256 m-5 -4 l5 4 l-5 4 M288 42 V78 H220 m5 -4 l-5 4 l5 4 M170 65 V42 m-4 5 l4 -5 l4 5 M288 15 V5 H170 V15" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <path d="M89 28 H120 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+  </svg>
+  <figcaption>增加后备队列，由作业调度决定哪些作业进入内存。</figcaption>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>模型三：高级＋中级＋低级调度</strong>
+  <svg viewBox="0 0 340 145" role="img" aria-label="模型三：高级＋中级＋低级调度">
+    <rect x="5" y="15" width="84" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="47" y="32" font-size="11" text-anchor="middle" fill="currentColor">后备队列</text>
+    <rect x="120" y="15" width="100" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="170" y="32" font-size="11" text-anchor="middle" fill="currentColor">就绪队列</text>
+    <rect x="256" y="15" width="65" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="288.5" y="32" font-size="11" text-anchor="middle" fill="currentColor">CPU</text>
+    <rect x="120" y="65" width="100" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="170" y="82" font-size="11" text-anchor="middle" fill="currentColor">阻塞队列</text>
+    <rect x="5" y="65" width="84" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="47" y="82" font-size="11" text-anchor="middle" fill="currentColor">就绪挂起</text>
+    <rect x="5" y="113" width="84" height="27" rx="4" fill="#4D85D4" fill-opacity=".11" stroke="#8191A3"/>
+    <text x="47" y="130" font-size="11" text-anchor="middle" fill="currentColor">阻塞挂起</text>
+    <path d="M220 28 H256 m-5 -4 l5 4 l-5 4 M288 42 V78 H220 m5 -4 l-5 4 l5 4 M170 65 V42 m-4 5 l4 -5 l4 5 M288 15 V5 H170 V15" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <path d="M89 28 H120 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <path d="M89 75 H101 V35 H120 M120 39 H108 V85 H89 M89 126 H170 V92 M165 92 V134 H89 M47 113 V92" stroke="#9270C2" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+  </svg>
+  <figcaption>进一步增加就绪挂起与阻塞挂起队列，支持进程换入换出。</figcaption>
+</figure>
 
 结合第二章的进程状态知识，需要区分两个维度：
 

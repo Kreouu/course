@@ -249,6 +249,42 @@ FAT虽然将链表集中存放，但读取文件第100号逻辑块时，仍然�
 
 这就是索引分配。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 238" role="img" aria-label="目录项指向19号索引块，通过逻辑块号直接查到数据所在盘块。">
+    <rect x="5" y="8" width="95" height="49" rx="4" stroke="#8191A3" fill="#888888" fill-opacity=".08"/>
+    <text x="52" y="27" font-size="12" text-anchor="middle" fill="currentColor">文件目录项</text>
+    <text x="52" y="44" font-size="11" text-anchor="middle" fill="currentColor">索引块：19</text>
+    <path d="M100 32 H125 m-5 -4 l5 4 l-5 4" stroke="#8191A3" fill="none" stroke-width="1.5"/>
+    <text x="171" y="16" font-size="11" text-anchor="middle" fill="currentColor">19号索引块</text>
+    <rect x="125" y="22" width="92" height="45" stroke="#8191A3" fill="#6489B6" fill-opacity="0.1"/>
+    <text x="171" y="49" font-size="12" text-anchor="middle" fill="currentColor">[0] = 4</text>
+    <path d="M217 44 H255 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="255" y="25" width="79" height="39" rx="3" stroke="#8191A3" fill="#29966D" fill-opacity="0.07"/>
+    <text x="294" y="41" font-size="11" text-anchor="middle" fill="currentColor">盘块4</text>
+    <text x="294" y="55" font-size="10" text-anchor="middle" fill="currentColor">文件数据</text>
+    <rect x="125" y="67" width="92" height="45" stroke="#8191A3" fill="#6489B6" fill-opacity="0.1"/>
+    <text x="171" y="94" font-size="12" text-anchor="middle" fill="currentColor">[1] = 6</text>
+    <path d="M217 89 H255 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="255" y="70" width="79" height="39" rx="3" stroke="#8191A3" fill="#29966D" fill-opacity="0.07"/>
+    <text x="294" y="86" font-size="11" text-anchor="middle" fill="currentColor">盘块6</text>
+    <text x="294" y="100" font-size="10" text-anchor="middle" fill="currentColor">文件数据</text>
+    <rect x="125" y="112" width="92" height="45" stroke="#8191A3" fill="#6489B6" fill-opacity="0.28"/>
+    <text x="171" y="139" font-size="12" text-anchor="middle" fill="currentColor">[2] = 11</text>
+    <path d="M217 134 H255 m-5 -4 l5 4 l-5 4" stroke="#29966D" stroke-width="1.5" fill="none"/>
+    <rect x="255" y="115" width="79" height="39" rx="3" stroke="#29966D" fill="#29966D" fill-opacity="0.22"/>
+    <text x="294" y="131" font-size="11" text-anchor="middle" fill="currentColor">盘块11</text>
+    <text x="294" y="145" font-size="10" text-anchor="middle" fill="currentColor">文件数据</text>
+    <rect x="125" y="157" width="92" height="45" stroke="#8191A3" fill="#6489B6" fill-opacity="0.1"/>
+    <text x="171" y="184" font-size="12" text-anchor="middle" fill="currentColor">[3] = 23</text>
+    <path d="M217 179 H255 m-5 -4 l5 4 l-5 4" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+    <rect x="255" y="160" width="79" height="39" rx="3" stroke="#8191A3" fill="#29966D" fill-opacity="0.07"/>
+    <text x="294" y="176" font-size="11" text-anchor="middle" fill="currentColor">盘块23</text>
+    <text x="294" y="190" font-size="10" text-anchor="middle" fill="currentColor">文件数据</text>
+    <text x="170" y="222" font-size="11" text-anchor="middle" fill="currentColor">索引下标就是文件的逻辑块号</text>
+  </svg>
+  <figcaption>目录项指向19号索引块，通过逻辑块号直接查到数据所在盘块。</figcaption>
+</figure>
+
 读取第2号逻辑块时，只需查 `index[2]`，立即得到物理块号11。
 
 不需要沿链表寻找前面的磁盘块。
@@ -434,7 +470,91 @@ $$
 
 前10项直接指向数据块，后3项分别指向一次、二次、三次间接索引结构。
 
-PPT第447页结构简化：间接索引的多条分支已省略。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 351" role="img" aria-label="PPT第447页结构简化：间接索引的多条分支已省略。">
+    <text x="57" y="15" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">inode</text>
+    <rect x="5" y="23" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="39" font-size="10" fill="currentColor">[0]</text>
+    <text x="75" y="39" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="47" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="63" font-size="10" fill="currentColor">[1]</text>
+    <text x="75" y="63" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="71" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="87" font-size="10" fill="currentColor">[2]</text>
+    <text x="75" y="87" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="95" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="111" font-size="10" fill="currentColor">[3]</text>
+    <text x="75" y="111" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="119" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="135" font-size="10" fill="currentColor">[4]</text>
+    <text x="75" y="135" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="143" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="159" font-size="10" fill="currentColor">[5]</text>
+    <text x="75" y="159" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="167" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="183" font-size="10" fill="currentColor">[6]</text>
+    <text x="75" y="183" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="191" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="207" font-size="10" fill="currentColor">[7]</text>
+    <text x="75" y="207" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="215" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="231" font-size="10" fill="currentColor">[8]</text>
+    <text x="75" y="231" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="239" width="104" height="24" stroke="#8191A3" fill="#29966D" fill-opacity=".17"/>
+    <text x="15" y="255" font-size="10" fill="currentColor">[9]</text>
+    <text x="75" y="255" font-size="10" text-anchor="middle" fill="currentColor">直接地址</text>
+    <rect x="5" y="263" width="104" height="24" stroke="#8191A3" fill="#4D85D4" fill-opacity=".17"/>
+    <text x="15" y="279" font-size="10" fill="currentColor">[10]</text>
+    <text x="75" y="279" font-size="10" text-anchor="middle" fill="currentColor">一次间接</text>
+    <rect x="5" y="287" width="104" height="24" stroke="#8191A3" fill="#C18845" fill-opacity=".17"/>
+    <text x="15" y="303" font-size="10" fill="currentColor">[11]</text>
+    <text x="75" y="303" font-size="10" text-anchor="middle" fill="currentColor">二次间接</text>
+    <rect x="5" y="311" width="104" height="24" stroke="#8191A3" fill="#9270C2" fill-opacity=".17"/>
+    <text x="15" y="327" font-size="10" fill="currentColor">[12]</text>
+    <text x="75" y="327" font-size="10" text-anchor="middle" fill="currentColor">三次间接</text>
+    <path d="M109 35 H263" stroke="#29966D" stroke-width="1.4" fill="none"/>
+    <rect x="263" y="24" width="72" height="22" rx="2" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="299" y="39" font-size="10" text-anchor="middle" fill="currentColor">数据块0</text>
+    <path d="M109 59 H263" stroke="#29966D" stroke-width="1.4" fill="none"/>
+    <rect x="263" y="48" width="72" height="22" rx="2" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="299" y="63" font-size="10" text-anchor="middle" fill="currentColor">数据块1</text>
+    <path d="M109 83 H263" stroke="#29966D" stroke-width="1.4" fill="none"/>
+    <rect x="263" y="72" width="72" height="22" rx="2" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="299" y="87" font-size="10" text-anchor="middle" fill="currentColor">数据块2</text>
+    <path d="M109 251 H263" stroke="#29966D" stroke-width="1.4" fill="none"/>
+    <rect x="263" y="240" width="72" height="22" rx="2" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="299" y="255" font-size="10" text-anchor="middle" fill="currentColor">数据块9</text>
+    <text x="299" y="150" font-size="18" text-anchor="middle" fill="currentColor">⋮</text>
+    <rect x="124" y="265" width="39" height="20" rx="2" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <text x="143.5" y="279" font-size="9" text-anchor="middle" fill="currentColor">索引</text>
+    <path d="M109 275 H124" stroke="#8191A3"/>
+    <path d="M163 275 H263" stroke="#8191A3"/>
+    <rect x="263" y="264" width="72" height="22" rx="2" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="299" y="279" font-size="10" text-anchor="middle" fill="currentColor">数据块…</text>
+    <rect x="124" y="289" width="39" height="20" rx="2" fill="#C18845" fill-opacity=".18" stroke="#C18845"/>
+    <text x="143.5" y="303" font-size="9" text-anchor="middle" fill="currentColor">索引</text>
+    <rect x="170" y="289" width="39" height="20" rx="2" fill="#C18845" fill-opacity=".18" stroke="#C18845"/>
+    <text x="189.5" y="303" font-size="9" text-anchor="middle" fill="currentColor">索引</text>
+    <path d="M109 299 H124" stroke="#8191A3"/>
+    <path d="M163 299 h7" stroke="#8191A3"/>
+    <path d="M209 299 H263" stroke="#8191A3"/>
+    <rect x="263" y="288" width="72" height="22" rx="2" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="299" y="303" font-size="10" text-anchor="middle" fill="currentColor">数据块…</text>
+    <rect x="124" y="313" width="39" height="20" rx="2" fill="#9270C2" fill-opacity=".18" stroke="#9270C2"/>
+    <text x="143.5" y="327" font-size="9" text-anchor="middle" fill="currentColor">索引</text>
+    <rect x="170" y="313" width="39" height="20" rx="2" fill="#9270C2" fill-opacity=".18" stroke="#9270C2"/>
+    <text x="189.5" y="327" font-size="9" text-anchor="middle" fill="currentColor">索引</text>
+    <rect x="216" y="313" width="39" height="20" rx="2" fill="#9270C2" fill-opacity=".18" stroke="#9270C2"/>
+    <text x="235.5" y="327" font-size="9" text-anchor="middle" fill="currentColor">索引</text>
+    <path d="M109 323 H124" stroke="#8191A3"/>
+    <path d="M163 323 h7" stroke="#8191A3"/>
+    <path d="M209 323 h7" stroke="#8191A3"/>
+    <path d="M255 323 H263" stroke="#8191A3"/>
+    <rect x="263" y="312" width="72" height="22" rx="2" stroke="#29966D" fill="#29966D" fill-opacity=".15"/>
+    <text x="299" y="327" font-size="10" text-anchor="middle" fill="currentColor">数据块…</text>
+  </svg>
+  <figcaption>PPT第447页结构简化：间接索引的多条分支已省略。</figcaption>
+</figure>
 
 核心思想是按需使用索引：
 
@@ -726,6 +846,25 @@ UNIX系统盘块大小1KB，每个盘块号占4B。求字节偏移9999、18000�
 整个技术演进过程可以归纳为：连续分配解决快速定位问题，链接分配解决空间不连续问题，FAT解决隐式链接需要频繁读盘的问题，索引分配进一步改善随机访问，而混合索引则解决大文件支持能力与小文件管理开销之间的矛盾。
 
 ---
+
+### 混合索引计算图例
+
+沿用直接地址 10 项、每个索引块存放 128 个块号的题设。140 个数据块之外还需要 3 个索引块，共占用 143 块。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 98" role="img" aria-label="140 个数据块用完 10 个直接地址与 128 个一次间接地址后，剩余 2 块需要二次间接索引。">
+    <rect x="5" y="33" width="85" height="32" rx="4" stroke="#8191A3" fill="#C18845" fill-opacity=".12"/>
+    <text x="47.5" y="53" font-size="12" text-anchor="middle" fill="currentColor">inode</text>
+    <rect x="115" y="33" width="85" height="32" rx="4" stroke="#8191A3" fill="#C18845" fill-opacity=".12"/>
+    <text x="157.5" y="53" font-size="12" text-anchor="middle" fill="currentColor">外层索引</text>
+    <rect x="225" y="33" width="105" height="32" rx="4" stroke="#8191A3" fill="#C18845" fill-opacity=".12"/>
+    <text x="277.5" y="53" font-size="12" text-anchor="middle" fill="currentColor">内层索引</text>
+    <path d="M90 49 H115 m-5 -4 l5 4 l-5 4 M200 49 H225 m-5 -4 l5 4 l-5 4" stroke="#8191A3" fill="none"/>
+    <path d="M115 72 V79 H330 V72" stroke="#C18845" fill="none"/>
+    <text x="222" y="93" font-size="11" text-anchor="middle" fill="currentColor">额外需要两个索引块</text>
+  </svg>
+  <figcaption>140 个数据块用完 10 个直接地址与 128 个一次间接地址后，剩余 2 块需要二次间接索引。</figcaption>
+</figure>
 
 ## 专项自测
 

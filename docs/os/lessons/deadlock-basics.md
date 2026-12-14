@@ -16,19 +16,91 @@ kind: knowledge
 
 课件列出了四种死锁实例：
 
-**交通死锁**
-车辆相互占据对方需要通过的位置。
+<figure class="lesson-visual">
+  <strong>交通死锁</strong>
+  <svg viewBox="0 0 150 125" role="img" aria-label="交通死锁">
+    <path d="M50 0 H100 V50 H150 V100 H100 V125 H50 V100 H0 V50 H50 Z" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".4"/>
+    <rect x="55" y="24" width="19" height="39" rx="4" transform="rotate(0 64.5 43.5)" fill="#4D85D4"/>
+    <rect x="87" y="55" width="19" height="39" rx="4" transform="rotate(90 96.5 74.5)" fill="#29966D"/>
+    <rect x="76" y="85" width="19" height="39" rx="4" transform="rotate(180 85.5 104.5)" fill="#C18845"/>
+    <rect x="24" y="67" width="19" height="39" rx="4" transform="rotate(90 33.5 86.5)" fill="#9270C2"/>
+    <text x="75" y="78" text-anchor="middle" font-size="10" fill="currentColor">互相等待</text>
+  </svg>
+  <figcaption>车辆相互占据对方需要通过的位置。</figcaption>
+</figure>
 
-**哲学家进餐死锁**
-每人持有一只筷子并等待另一只。
+<figure class="lesson-visual">
+  <strong>哲学家进餐死锁</strong>
+  <svg viewBox="0 0 150 125" role="img" aria-label="哲学家进餐死锁">
+    <circle cx="75" cy="62" r="36" fill="#888888" fill-opacity=".08" stroke="#888888"/>
+    <circle cx="75" cy="14" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="75" y="18" text-anchor="middle" font-size="9" fill="currentColor">P0</text>
+    <path d="M86.75570504584947 45.819660112501055 L94.98469857794409 34.49342219125179" stroke="#C18845" stroke-width="4"/>
+    <circle cx="120.65071278216737" cy="47.16718427000252" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="120.65071278216737" y="51.16718427000252" text-anchor="middle" font-size="9" fill="currentColor">P1</text>
+    <path d="M94.02113032590307 68.18033988749895 L107.33592155403522 72.5065778087482" stroke="#C18845" stroke-width="4"/>
+    <circle cx="103.2136921100387" cy="100.83281572999748" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="103.2136921100387" y="104.83281572999748" text-anchor="middle" font-size="9" fill="currentColor">P2</text>
+    <path d="M75 82 L75 96" stroke="#C18845" stroke-width="4"/>
+    <circle cx="46.78630788996129" cy="100.83281572999748" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="46.78630788996129" y="104.83281572999748" text-anchor="middle" font-size="9" fill="currentColor">P3</text>
+    <path d="M55.97886967409693 68.18033988749895 L42.66407844596478 72.50657780874822" stroke="#C18845" stroke-width="4"/>
+    <circle cx="29.349287217832632" cy="47.16718427000251" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="29.349287217832632" y="51.16718427000251" text-anchor="middle" font-size="9" fill="currentColor">P4</text>
+    <path d="M63.24429495415053 45.819660112501055 L55.01530142205591 34.493422191251796" stroke="#C18845" stroke-width="4"/>
+  </svg>
+  <figcaption>每人持有一只筷子并等待另一只。</figcaption>
+</figure>
 
-**两进程共享资源**
-各自持有一个资源，等待对方释放资源。
+<figure class="lesson-visual">
+  <strong>两进程共享资源</strong>
+  <svg viewBox="0 0 150 125" role="img" aria-label="两进程共享资源">
+    <defs>
+      <marker id="deadlock-basics-91-0-dl2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <circle cx="75" cy="15" r="14" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="75" y="19" text-anchor="middle" font-size="10" fill="currentColor">P1</text>
+    <circle cx="75" cy="110" r="14" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="75" y="114" text-anchor="middle" font-size="10" fill="currentColor">P2</text>
+    <rect x="12" y="48" width="30" height="30" rx="3" fill="#C18845" fill-opacity=".17" stroke="#C18845"/>
+    <text x="27" y="67" font-size="10" text-anchor="middle" fill="currentColor">R1</text>
+    <rect x="109" y="48" width="30" height="30" rx="3" fill="#C18845" fill-opacity=".17" stroke="#C18845"/>
+    <text x="124" y="67" font-size="10" text-anchor="middle" fill="currentColor">R2</text>
+    <g stroke="#8191A3" stroke-width="1.5" fill="none" marker-end="url(#deadlock-basics-91-0-dl2)">
+      <path d="M37 48 L64 25"/>
+      <path d="M86 25 L109 48"/>
+      <path d="M109 78 L86 100"/>
+      <path d="M64 100 L37 78"/>
+    </g>
+  </svg>
+  <figcaption>各自持有一个资源，等待对方释放资源。</figcaption>
+</figure>
 
-**消息通信死锁**
-三个进程都先等待接收消息，没有进程能够发送。
-
-依据PPT第225～226页的四类实例简化重绘。
+<figure class="lesson-visual">
+  <strong>消息通信死锁</strong>
+  <svg viewBox="0 0 150 125" role="img" aria-label="消息通信死锁">
+    <defs>
+      <marker id="deadlock-basics-109-0-dl3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <circle cx="75" cy="17" r="15" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="75" y="21" text-anchor="middle" font-size="10" fill="currentColor">P1</text>
+    <circle cx="126" cy="100" r="15" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="126" y="104" text-anchor="middle" font-size="10" fill="currentColor">P2</text>
+    <circle cx="24" cy="100" r="15" fill="#4D85D4" fill-opacity=".15" stroke="#4D85D4"/>
+    <text x="24" y="104" text-anchor="middle" font-size="10" fill="currentColor">P3</text>
+    <g stroke="#8191A3" stroke-width="1.5" fill="none" marker-end="url(#deadlock-basics-109-0-dl3)">
+      <path d="M83 31 L117 85"/>
+      <path d="M110 100 H40"/>
+      <path d="M33 85 L67 31"/>
+    </g>
+    <text x="75" y="72" font-size="10" text-anchor="middle" fill="currentColor">相互等待</text>
+  </svg>
+  <figcaption>三个进程都先等待接收消息。</figcaption>
+</figure>
 
 ### 死锁、阻塞与饥饿的区别
 
@@ -80,6 +152,26 @@ V(empty);
 | ② | 消费者 P(full) | 无产品，阻塞 |
 | ③ | 生产者 P(empty) | 获得空缓冲区 |
 | ④ | 生产者 P(mutex) | 无法获得互斥访问权，阻塞 |
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 137" role="img" aria-label="缓冲池为空时，消费者等待 full，生产者等待 mutex，形成闭环。">
+    <defs>
+      <marker id="deadlock-basics-188-0-dlpc" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C84646"/>
+      </marker>
+    </defs>
+    <rect x="10" y="43" width="100" height="45" rx="5" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <rect x="230" y="43" width="100" height="45" rx="5" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="60" y="70" text-anchor="middle" font-size="12" fill="currentColor">消费者</text>
+    <text x="280" y="70" text-anchor="middle" font-size="12" fill="currentColor">生产者</text>
+    <path d="M60 43 V20 H280 V43" stroke="#C84646" stroke-width="1.5" fill="none" marker-end="url(#deadlock-basics-188-0-dlpc)"/>
+    <path d="M280 88 V111 H60 V88" stroke="#C84646" stroke-width="1.5" fill="none" marker-end="url(#deadlock-basics-188-0-dlpc)"/>
+    <text x="170" y="14" font-size="11" text-anchor="middle" fill="currentColor">等待生产者 V(full)</text>
+    <text x="170" y="130" font-size="11" text-anchor="middle" fill="currentColor">等待消费者 V(mutex)</text>
+    <text x="170" y="69" font-size="13" font-weight="bold" text-anchor="middle" fill="#C84646">死锁</text>
+  </svg>
+  <figcaption>缓冲池为空时，消费者等待 full，生产者等待 mutex，形成闭环。</figcaption>
+</figure>
 
 结合你的历史错题，此时记录型信号量的值为：
 
@@ -181,6 +273,31 @@ $$
 | 典型方法 | 资源有序分配 | 银行家算法 | 资源分配图化简 |
 | 主要缺点 | 资源利用率较低 | 实现较复杂 | 检测和恢复存在开销 |
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 179" role="img" aria-label="预防、避免、检测和解除死锁的不同介入时机。">
+    <path d="M15 35 H325" stroke="#8191A3" stroke-width="1.5"/>
+    <circle cx="45" cy="35" r="4" fill="#8191A3"/>
+    <text x="45" y="20" font-size="11" text-anchor="middle" fill="currentColor">制定策略</text>
+    <circle cx="165" cy="35" r="4" fill="#8191A3"/>
+    <text x="165" y="20" font-size="11" text-anchor="middle" fill="currentColor">申请资源</text>
+    <circle cx="290" cy="35" r="4" fill="#8191A3"/>
+    <text x="290" y="20" font-size="11" text-anchor="middle" fill="currentColor">发生死锁</text>
+    <path d="M45 40 V59" stroke="#4D85D4" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <rect x="5" y="59" width="330" height="34" rx="4" fill="#4D85D4" fill-opacity=".11"/>
+    <text x="16" y="80" font-size="12" font-weight="bold" fill="currentColor">预防死锁</text>
+    <text x="324" y="80" font-size="11" text-anchor="end" fill="currentColor">事先限制申请规则</text>
+    <path d="M165 40 V100" stroke="#29966D" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <rect x="5" y="100" width="330" height="34" rx="4" fill="#29966D" fill-opacity=".11"/>
+    <text x="16" y="121" font-size="12" font-weight="bold" fill="currentColor">避免死锁</text>
+    <text x="324" y="121" font-size="11" text-anchor="end" fill="currentColor">分配前进行安全检查</text>
+    <path d="M290 40 V141" stroke="#C18845" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <rect x="5" y="141" width="330" height="34" rx="4" fill="#C18845" fill-opacity=".11"/>
+    <text x="16" y="162" font-size="12" font-weight="bold" fill="currentColor">检测与解除</text>
+    <text x="324" y="162" font-size="11" text-anchor="end" fill="currentColor">发现后进行恢复</text>
+  </svg>
+  <figcaption>预防、避免、检测和解除死锁的不同介入时机。</figcaption>
+</figure>
+
 预防与避免的区别尤其重要：
 
 - **预防：** 制定规则，使死锁产生的必要条件无法同时成立。
@@ -222,6 +339,40 @@ $$
 ??? note "展开讲解或参考解"
 
     考虑最坏情况：五个进程分别获得两个资源，且都在等待第三个资源。
+
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 340 105" role="img" aria-label="五个进程各占两个资源时，还需一个空闲资源才能保证有进程继续。">
+        <rect x="5" y="5" width="51" height="75" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+        <text x="30" y="20" font-size="11" text-anchor="middle" fill="currentColor">P0</text>
+        <circle cx="30" cy="33" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="30" cy="50" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="30" cy="67" r="6" fill="none" stroke="#4D85D4" stroke-dasharray="2 2"/>
+        <rect x="62" y="5" width="51" height="75" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+        <text x="87" y="20" font-size="11" text-anchor="middle" fill="currentColor">P1</text>
+        <circle cx="87" cy="33" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="87" cy="50" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="87" cy="67" r="6" fill="none" stroke="#4D85D4" stroke-dasharray="2 2"/>
+        <rect x="119" y="5" width="51" height="75" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+        <text x="144" y="20" font-size="11" text-anchor="middle" fill="currentColor">P2</text>
+        <circle cx="144" cy="33" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="144" cy="50" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="144" cy="67" r="6" fill="none" stroke="#4D85D4" stroke-dasharray="2 2"/>
+        <rect x="176" y="5" width="51" height="75" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+        <text x="201" y="20" font-size="11" text-anchor="middle" fill="currentColor">P3</text>
+        <circle cx="201" cy="33" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="201" cy="50" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="201" cy="67" r="6" fill="none" stroke="#4D85D4" stroke-dasharray="2 2"/>
+        <rect x="233" y="5" width="51" height="75" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+        <text x="258" y="20" font-size="11" text-anchor="middle" fill="currentColor">P4</text>
+        <circle cx="258" cy="33" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="258" cy="50" r="6" fill="#4D85D4" stroke="#4D85D4"/>
+        <circle cx="258" cy="67" r="6" fill="none" stroke="#4D85D4" stroke-dasharray="2 2"/>
+        <circle cx="310" cy="44" r="9" fill="#29966D"/>
+        <text x="310" y="70" font-size="10" text-anchor="middle" fill="currentColor">额外资源</text>
+        <text x="140" y="97" font-size="11" text-anchor="middle" fill="currentColor">10个已占有资源</text>
+      </svg>
+      <figcaption>五个进程各占两个资源时，还需一个空闲资源才能保证有进程继续。</figcaption>
+    </figure>
 
     此时如果再多一个资源，就至少能让一个进程取得全部所需资源，完成后释放资源，其他进程便能够继续执行。
 

@@ -166,6 +166,42 @@ $$
 
 页内偏移 W
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 168" role="img" aria-label="段页式地址转换依次经过段表、段内页表和物理页框。">
+    <text x="43" y="15" font-size="11" text-anchor="middle" fill="currentColor">段表</text>
+    <rect x="6" y="26" width="74" height="27" fill="#4D85D4" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="43" y="43" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <rect x="6" y="54" width="74" height="27" fill="#4D85D4" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="43" y="71" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <rect x="6" y="82" width="74" height="27" fill="#4D85D4" fill-opacity="0.5" stroke="#888888" stroke-width=".6"/>
+    <text x="43" y="99" text-anchor="middle" font-size="10" fill="currentColor">页表始址</text>
+    <rect x="6" y="110" width="74" height="27" fill="#4D85D4" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="43" y="127" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <text x="168" y="15" font-size="11" text-anchor="middle" fill="currentColor">该段的页表</text>
+    <rect x="131" y="26" width="74" height="27" fill="#9270C2" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="168" y="43" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <rect x="131" y="54" width="74" height="27" fill="#9270C2" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="168" y="71" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <rect x="131" y="82" width="74" height="27" fill="#9270C2" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="168" y="99" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <rect x="131" y="110" width="74" height="27" fill="#9270C2" fill-opacity="0.5" stroke="#888888" stroke-width=".6"/>
+    <text x="168" y="127" text-anchor="middle" font-size="10" fill="currentColor">页框号</text>
+    <text x="293" y="15" font-size="11" text-anchor="middle" fill="currentColor">物理页框</text>
+    <rect x="256" y="26" width="74" height="27" fill="#29966D" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="293" y="43" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <rect x="256" y="54" width="74" height="27" fill="#29966D" fill-opacity="0.5" stroke="#888888" stroke-width=".6"/>
+    <text x="293" y="71" text-anchor="middle" font-size="10" fill="currentColor">目标数据</text>
+    <rect x="256" y="82" width="74" height="27" fill="#29966D" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="293" y="99" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <rect x="256" y="110" width="74" height="27" fill="#29966D" fill-opacity="0.07" stroke="#888888" stroke-width=".6"/>
+    <text x="293" y="127" text-anchor="middle" font-size="10" fill="currentColor">…</text>
+    <path d="M80 95 H105 V26 H131 m-6 -4 l6 4 l-6 4" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <path d="M205 123 H231 V67 H256 m-6 -4 l6 4 l-6 4" stroke="#9270C2" stroke-width="1.5" fill="none"/>
+    <text x="170" y="159" font-size="10" text-anchor="middle" fill="currentColor">先查段表，再查页表，最后访问数据</text>
+  </svg>
+  <figcaption>段页式地址转换依次经过段表、段内页表和物理页框。</figcaption>
+</figure>
+
 段表主要记录各段的页表始址和页表长度；每个段拥有自己的页表。
 
 补充例题：页面大小4KB，逻辑地址由三部分组成：

@@ -48,9 +48,60 @@ $$
 
 意味着 $P_i$ 必须执行完成，$P_j$ 才能开始执行。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 142" role="img" aria-label="前趋边 Pi → Pj 要求 Pi 完成之后，Pj 才能开始。">
+    <text x="7" y="16" font-size="11" fill="#29966D" font-weight="bold">正确：满足前趋约束</text>
+    <rect x="35" y="26" width="110" height="24" rx="3" fill="#4D85D4"/>
+    <text x="90" y="42" font-size="11" text-anchor="middle" fill="white">Pi</text>
+    <rect x="145" y="26" width="110" height="24" rx="3" fill="#29966D"/>
+    <text x="200" y="42" font-size="11" text-anchor="middle" fill="white">Pj</text>
+    <line x1="145" y1="21" x2="145" y2="65" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/>
+    <text x="145" y="77" font-size="10" text-anchor="middle" fill="currentColor">Pi 完成</text>
+    <text x="7" y="96" font-size="11" fill="#C84646" font-weight="bold">错误：Pi 尚未完成，Pj 已经开始</text>
+    <rect x="35" y="105" width="110" height="15" rx="2" fill="#4D85D4"/>
+    <text x="90" y="116" font-size="10" text-anchor="middle" fill="white">Pi</text>
+    <rect x="90" y="124" width="110" height="15" rx="2" fill="#C84646"/>
+    <text x="145" y="135" font-size="10" text-anchor="middle" fill="white">Pj</text>
+  </svg>
+  <figcaption>前趋边 Pi → Pj 要求 Pi 完成之后，Pj 才能开始。</figcaption>
+</figure>
+
 ### 课件原图分析
 
-依据合订本第61页的前趋图重绘。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 205" role="img" aria-label="依据合订本第61页的前趋图重绘。">
+    <defs>
+      <marker id="process-concurrency-82-0-dagarr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6 Z" fill="#7790AC"/>
+      </marker>
+    </defs>
+    <line x1="49.64720248172123" y1="77.53771251305626" x2="102.7253305758653" y2="39.62476387438193" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <line x1="53" y1="88" x2="99" y2="88" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <line x1="48.82798303275276" y1="99.52331919396063" x2="103.63557440805249" y2="145.1963120067104" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <line x1="136.21159919913376" y1="33.26885689769401" x2="197.87600088985135" y2="52.14571455811777" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <line x1="136.21159919913376" y1="82.73114310230599" x2="197.87600088985135" y2="63.85428544188223" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <line x1="137" y1="158" x2="197" y2="158" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <line x1="232.65021803306982" y1="66.89216933697149" x2="287.6108688521446" y2="98.11981184780946" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <line x1="232.65021803306982" y1="149.1078306630285" x2="287.6108688521446" y2="117.88018815219054" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-82-0-dagarr)"/>
+    <circle cx="35" cy="88" r="17" fill="#4D85D4" stroke="#6384B0"/>
+    <text x="35" y="92" text-anchor="middle" font-size="12" fill="white">P1</text>
+    <circle cx="119" cy="28" r="17" fill="#7798BF" stroke="#6384B0"/>
+    <text x="119" y="32" text-anchor="middle" font-size="12" fill="white">P2</text>
+    <circle cx="119" cy="88" r="17" fill="#7798BF" stroke="#6384B0"/>
+    <text x="119" y="92" text-anchor="middle" font-size="12" fill="white">P3</text>
+    <circle cx="119" cy="158" r="17" fill="#7798BF" stroke="#6384B0"/>
+    <text x="119" y="162" text-anchor="middle" font-size="12" fill="white">P4</text>
+    <circle cx="217" cy="58" r="17" fill="#7798BF" stroke="#6384B0"/>
+    <text x="217" y="62" text-anchor="middle" font-size="12" fill="white">P5</text>
+    <circle cx="217" cy="158" r="17" fill="#7798BF" stroke="#6384B0"/>
+    <text x="217" y="162" text-anchor="middle" font-size="12" fill="white">P6</text>
+    <circle cx="305" cy="108" r="17" fill="#4D85D4" stroke="#6384B0"/>
+    <text x="305" y="112" text-anchor="middle" font-size="12" fill="white">P7</text>
+    <text x="35" y="120" font-size="10" text-anchor="middle" fill="currentColor">初始结点</text>
+    <text x="305" y="140" font-size="10" text-anchor="middle" fill="currentColor">终止结点</text>
+  </svg>
+  <figcaption>依据合订本第61页的前趋图重绘。</figcaption>
+</figure>
 
 从图中可以得到：
 
@@ -171,6 +222,58 @@ $$
 | 5–6 | 空闲 | 空闲 | 程序 4 |
 
 忽略调度开销，流水线共需 6 个时间单位，CPU 利用率从 4/12 提高到 4/6，整体吞吐量从 4/12 提高到 4/6 道程序每单位时间。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 350 158" role="img" aria-label="四道程序的输入、计算和打印阶段。流水执行时，不同程序可同时使用不同设备。">
+    <text x="58" y="31" text-anchor="end" font-size="10" fill="currentColor">输入设备</text>
+    <rect x="65" y="15" width="276" height="27" rx="3" fill="#888888" fill-opacity=".09"/>
+    <rect x="65" y="15" width="22" height="27" rx="2" fill="#4D85D4"/>
+    <text x="76" y="32" font-size="10" text-anchor="middle" fill="white">I1</text>
+    <rect x="88" y="15" width="22" height="27" rx="2" fill="#29966D"/>
+    <text x="99" y="32" font-size="10" text-anchor="middle" fill="white">I2</text>
+    <rect x="111" y="15" width="22" height="27" rx="2" fill="#9270C2"/>
+    <text x="122" y="32" font-size="10" text-anchor="middle" fill="white">I3</text>
+    <rect x="134" y="15" width="22" height="27" rx="2" fill="#C18845"/>
+    <text x="145" y="32" font-size="10" text-anchor="middle" fill="white">I4</text>
+    <text x="58" y="65" text-anchor="end" font-size="10" fill="currentColor">CPU</text>
+    <rect x="65" y="49" width="276" height="27" rx="3" fill="#888888" fill-opacity=".09"/>
+    <rect x="88" y="49" width="22" height="27" rx="2" fill="#4D85D4"/>
+    <text x="99" y="66" font-size="10" text-anchor="middle" fill="white">C1</text>
+    <rect x="111" y="49" width="22" height="27" rx="2" fill="#29966D"/>
+    <text x="122" y="66" font-size="10" text-anchor="middle" fill="white">C2</text>
+    <rect x="134" y="49" width="22" height="27" rx="2" fill="#9270C2"/>
+    <text x="145" y="66" font-size="10" text-anchor="middle" fill="white">C3</text>
+    <rect x="157" y="49" width="22" height="27" rx="2" fill="#C18845"/>
+    <text x="168" y="66" font-size="10" text-anchor="middle" fill="white">C4</text>
+    <text x="58" y="99" text-anchor="end" font-size="10" fill="currentColor">打印机</text>
+    <rect x="65" y="83" width="276" height="27" rx="3" fill="#888888" fill-opacity=".09"/>
+    <rect x="111" y="83" width="22" height="27" rx="2" fill="#4D85D4"/>
+    <text x="122" y="100" font-size="10" text-anchor="middle" fill="white">P1</text>
+    <rect x="134" y="83" width="22" height="27" rx="2" fill="#29966D"/>
+    <text x="145" y="100" font-size="10" text-anchor="middle" fill="white">P2</text>
+    <rect x="157" y="83" width="22" height="27" rx="2" fill="#9270C2"/>
+    <text x="168" y="100" font-size="10" text-anchor="middle" fill="white">P3</text>
+    <rect x="180" y="83" width="22" height="27" rx="2" fill="#C18845"/>
+    <text x="191" y="100" font-size="10" text-anchor="middle" fill="white">P4</text>
+    <line x1="65" y1="124" x2="341" y2="124" stroke="currentColor" opacity=".4"/>
+    <text x="65" y="138" text-anchor="middle" font-size="9" fill="currentColor">0</text>
+    <text x="88" y="138" text-anchor="middle" font-size="9" fill="currentColor">1</text>
+    <text x="111" y="138" text-anchor="middle" font-size="9" fill="currentColor">2</text>
+    <text x="134" y="138" text-anchor="middle" font-size="9" fill="currentColor">3</text>
+    <text x="157" y="138" text-anchor="middle" font-size="9" fill="currentColor">4</text>
+    <text x="180" y="138" text-anchor="middle" font-size="9" fill="currentColor">5</text>
+    <text x="203" y="138" text-anchor="middle" font-size="9" fill="currentColor">6</text>
+    <text x="226" y="138" text-anchor="middle" font-size="9" fill="currentColor">7</text>
+    <text x="249" y="138" text-anchor="middle" font-size="9" fill="currentColor">8</text>
+    <text x="272" y="138" text-anchor="middle" font-size="9" fill="currentColor">9</text>
+    <text x="295" y="138" text-anchor="middle" font-size="9" fill="currentColor">10</text>
+    <text x="318" y="138" text-anchor="middle" font-size="9" fill="currentColor">11</text>
+    <text x="341" y="138" text-anchor="middle" font-size="9" fill="currentColor">12</text>
+    <line x1="203" y1="7" x2="203" y2="124" stroke="#29966D" stroke-dasharray="4 3"/>
+    <text x="341" y="153" text-anchor="end" font-size="10" fill="currentColor">时间 t</text>
+  </svg>
+  <figcaption>四道程序的输入、计算和打印阶段。流水执行时，不同程序可同时使用不同设备。</figcaption>
+</figure>
 
 并发执行并没有减少每个程序所需要的实际计算量，而是通过不同资源之间的重叠工作，减少系统的空闲时间。
 
@@ -295,6 +398,29 @@ S4: w = c + 1;
     $$
     \{(S_1,S_3),(S_2,S_3),(S_3,S_4)\}
     $$
+
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 330 125" role="img" aria-label="S1 与 S2 都完成后才能执行 S3，S3 先于 S4。">
+        <defs>
+          <marker id="process-concurrency-445-0-arrHw" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6 Z" fill="#7790AC"/>
+          </marker>
+        </defs>
+        <line x1="75" y1="28" x2="138" y2="57" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-445-0-arrHw)"/>
+        <line x1="75" y1="98" x2="138" y2="68" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-445-0-arrHw)"/>
+        <line x1="182" y1="62" x2="263" y2="62" stroke="#7790AC" stroke-width="1.7" marker-end="url(#process-concurrency-445-0-arrHw)"/>
+        <circle cx="55" cy="22" r="20" fill="#4D85D4"/>
+        <text x="55" y="26" text-anchor="middle" font-size="12" fill="white">S1</text>
+        <circle cx="55" cy="103" r="20" fill="#4D85D4"/>
+        <text x="55" y="107" text-anchor="middle" font-size="12" fill="white">S2</text>
+        <circle cx="160" cy="62" r="20" fill="#4D85D4"/>
+        <text x="160" y="66" text-anchor="middle" font-size="12" fill="white">S3</text>
+        <circle cx="285" cy="62" r="20" fill="#4D85D4"/>
+        <text x="285" y="66" text-anchor="middle" font-size="12" fill="white">S4</text>
+      </svg>
+      <figcaption>S1 与 S2 都完成后才能执行 S3，S3 先于 S4。</figcaption>
+    </figure>
+
     S1、S2 可以并发执行，S3 必须等两者完成后才能执行，S4 必须在 S3 完成后执行。
     考试中如果只要求画出前趋图，正确画出结点及有向边即可。
 

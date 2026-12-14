@@ -195,10 +195,16 @@ $$
 
 多个进程可以使用不同段号、不同访问权限，共享同一个物理段。
 
-共享段的分配与回收
-
-系统共享段表
-count =
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>进程 P1</strong><small>段 2 · 只读</small></div>
+    <div class="lesson-flow-node"><strong>进程 P2</strong><small>段 4 · 读写</small></div>
+    <div class="lesson-flow-node"><strong>进程 P3</strong><small>段 1 · 只读</small></div>
+  </div>
+  <svg viewBox="0 0 300 22" aria-hidden="true"><path d="M50 0 V12 H150 M150 0 V12 H150 M250 0 V12 H150 M150 12 V22" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>
+  <div class="lesson-flow-node lesson-flow-focus"><strong>系统共享段表</strong><small>引用计数 count = 3</small></div>
+  <figcaption>不同进程可以使用不同的段号和权限来访问同一物理段。</figcaption>
+</figure>
 
 分配过程：检索共享段，若不存在则创建表项并调入；若已经存在则直接共享。记录进程信息，执行 `count++`，填写进程私有段表。
 

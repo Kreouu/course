@@ -16,6 +16,72 @@ kind: knowledge
 
 课件第 301 页给出的页表中，连续的逻辑页散布在不同页框中：
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 260" role="img" aria-label="依据PPT第301页的页表数据重绘。逻辑上连续的页面可以分散存放在不同页框中。">
+    <text x="38" y="15" font-size="12" text-anchor="middle" fill="currentColor">逻辑空间</text>
+    <text x="155" y="15" font-size="12" text-anchor="middle" fill="currentColor">页表</text>
+    <text x="293" y="15" font-size="12" text-anchor="middle" fill="currentColor">物理内存</text>
+    <rect x="8" y="30" width="62" height="29" fill="#4D85D4" fill-opacity=".75" stroke="#888888" stroke-width=".5"/>
+    <text x="39" y="48" font-size="11" text-anchor="middle" fill="white">页 0</text>
+    <rect x="117" y="30" width="75" height="29" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-width=".5"/>
+    <text x="154" y="48" font-size="11" text-anchor="middle" fill="currentColor">0 → 4</text>
+    <path d="M70 44 H117 M192 44 C220 44 226 119 260 119" stroke="#4D85D4" stroke-width="1.4" fill="none"/>
+    <rect x="8" y="60" width="62" height="29" fill="#29966D" fill-opacity=".75" stroke="#888888" stroke-width=".5"/>
+    <text x="39" y="78" font-size="11" text-anchor="middle" fill="white">页 1</text>
+    <rect x="117" y="60" width="75" height="29" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-width=".5"/>
+    <text x="154" y="78" font-size="11" text-anchor="middle" fill="currentColor">1 → 2</text>
+    <path d="M70 74 H117 M192 74 C220 74 226 79 260 79" stroke="#29966D" stroke-width="1.4" fill="none"/>
+    <rect x="8" y="90" width="62" height="29" fill="#9270C2" fill-opacity=".75" stroke="#888888" stroke-width=".5"/>
+    <text x="39" y="108" font-size="11" text-anchor="middle" fill="white">页 2</text>
+    <rect x="117" y="90" width="75" height="29" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-width=".5"/>
+    <text x="154" y="108" font-size="11" text-anchor="middle" fill="currentColor">2 → 10</text>
+    <path d="M70 104 H117 M192 104 C220 104 226 239 260 239" stroke="#9270C2" stroke-width="1.4" fill="none"/>
+    <rect x="8" y="120" width="62" height="29" fill="#C18845" fill-opacity=".75" stroke="#888888" stroke-width=".5"/>
+    <text x="39" y="138" font-size="11" text-anchor="middle" fill="white">页 3</text>
+    <rect x="117" y="120" width="75" height="29" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-width=".5"/>
+    <text x="154" y="138" font-size="11" text-anchor="middle" fill="currentColor">3 → 5</text>
+    <path d="M70 134 H117 M192 134 C220 134 226 139 260 139" stroke="#C18845" stroke-width="1.4" fill="none"/>
+    <rect x="8" y="150" width="62" height="29" fill="#5799A3" fill-opacity=".75" stroke="#888888" stroke-width=".5"/>
+    <text x="39" y="168" font-size="11" text-anchor="middle" fill="white">页 4</text>
+    <rect x="117" y="150" width="75" height="29" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-width=".5"/>
+    <text x="154" y="168" font-size="11" text-anchor="middle" fill="currentColor">4 → 8</text>
+    <path d="M70 164 H117 M192 164 C220 164 226 199 260 199" stroke="#5799A3" stroke-width="1.4" fill="none"/>
+    <rect x="8" y="180" width="62" height="29" fill="#B16E8B" fill-opacity=".75" stroke="#888888" stroke-width=".5"/>
+    <text x="39" y="198" font-size="11" text-anchor="middle" fill="white">页 5</text>
+    <rect x="117" y="180" width="75" height="29" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-width=".5"/>
+    <text x="154" y="198" font-size="11" text-anchor="middle" fill="currentColor">5 → 9</text>
+    <path d="M70 194 H117 M192 194 C220 194 226 219 260 219" stroke="#B16E8B" stroke-width="1.4" fill="none"/>
+    <rect x="8" y="210" width="62" height="29" fill="#8191A3" fill-opacity=".75" stroke="#888888" stroke-width=".5"/>
+    <text x="39" y="228" font-size="11" text-anchor="middle" fill="white">页 6</text>
+    <rect x="117" y="210" width="75" height="29" fill="#888888" fill-opacity=".06" stroke="#888888" stroke-width=".5"/>
+    <text x="154" y="228" font-size="11" text-anchor="middle" fill="currentColor">6 → 3</text>
+    <path d="M70 224 H117 M192 224 C220 224 226 99 260 99" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+    <rect x="260" y="29" width="66" height="19" fill="#888888" fill-opacity="0.08" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="42" text-anchor="middle" font-size="10" fill="currentColor">页框 0</text>
+    <rect x="260" y="49" width="66" height="19" fill="#888888" fill-opacity="0.08" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="62" text-anchor="middle" font-size="10" fill="currentColor">页框 1</text>
+    <rect x="260" y="69" width="66" height="19" fill="#29966D" fill-opacity="0.65" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="82" text-anchor="middle" font-size="10" fill="currentColor">页框 2</text>
+    <rect x="260" y="89" width="66" height="19" fill="#8191A3" fill-opacity="0.65" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="102" text-anchor="middle" font-size="10" fill="currentColor">页框 3</text>
+    <rect x="260" y="109" width="66" height="19" fill="#4D85D4" fill-opacity="0.65" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="122" text-anchor="middle" font-size="10" fill="currentColor">页框 4</text>
+    <rect x="260" y="129" width="66" height="19" fill="#C18845" fill-opacity="0.65" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="142" text-anchor="middle" font-size="10" fill="currentColor">页框 5</text>
+    <rect x="260" y="149" width="66" height="19" fill="#888888" fill-opacity="0.08" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="162" text-anchor="middle" font-size="10" fill="currentColor">页框 6</text>
+    <rect x="260" y="169" width="66" height="19" fill="#888888" fill-opacity="0.08" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="182" text-anchor="middle" font-size="10" fill="currentColor">页框 7</text>
+    <rect x="260" y="189" width="66" height="19" fill="#5799A3" fill-opacity="0.65" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="202" text-anchor="middle" font-size="10" fill="currentColor">页框 8</text>
+    <rect x="260" y="209" width="66" height="19" fill="#B16E8B" fill-opacity="0.65" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="222" text-anchor="middle" font-size="10" fill="currentColor">页框 9</text>
+    <rect x="260" y="229" width="66" height="19" fill="#9270C2" fill-opacity="0.65" stroke="#888888" stroke-width=".5"/>
+    <text x="293" y="242" text-anchor="middle" font-size="10" fill="currentColor">页框 10</text>
+  </svg>
+  <figcaption>依据PPT第301页的页表数据重绘。逻辑上连续的页面可以分散存放在不同页框中。</figcaption>
+</figure>
+
 | 逻辑页 | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 物理页框 | 4 | 2 | 10 | 5 | 8 | 9 | 3 |
@@ -179,6 +245,33 @@ $$
 页内偏移
 12位
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 166" role="img" aria-label="先用 P1 定位二级页表，再用 P2 查页框号，最后按 W 找到页内数据。">
+    <text x="46" y="15" font-size="11" text-anchor="middle" fill="currentColor">外层页表</text>
+    <rect x="12" y="27" width="68" height="24" fill="#4D85D4" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="12" y="51" width="68" height="24" fill="#4D85D4" fill-opacity="0.5" stroke="#888888" stroke-width=".6"/>
+    <rect x="12" y="75" width="68" height="24" fill="#4D85D4" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="12" y="99" width="68" height="24" fill="#4D85D4" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="12" y="123" width="68" height="24" fill="#4D85D4" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <text x="170" y="15" font-size="11" text-anchor="middle" fill="currentColor">二级页表</text>
+    <rect x="136" y="27" width="68" height="24" fill="#9270C2" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="136" y="51" width="68" height="24" fill="#9270C2" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="136" y="75" width="68" height="24" fill="#9270C2" fill-opacity="0.5" stroke="#888888" stroke-width=".6"/>
+    <rect x="136" y="99" width="68" height="24" fill="#9270C2" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="136" y="123" width="68" height="24" fill="#9270C2" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <text x="294" y="15" font-size="11" text-anchor="middle" fill="currentColor">目标页框</text>
+    <rect x="260" y="27" width="68" height="24" fill="#29966D" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="260" y="51" width="68" height="24" fill="#29966D" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="260" y="75" width="68" height="24" fill="#29966D" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <rect x="260" y="99" width="68" height="24" fill="#29966D" fill-opacity="0.5" stroke="#888888" stroke-width=".6"/>
+    <rect x="260" y="123" width="68" height="24" fill="#29966D" fill-opacity="0.08" stroke="#888888" stroke-width=".6"/>
+    <path d="M80 63 H108 V27 H136 m-6 -4 l6 4 l-6 4" fill="none" stroke="#4D85D4" stroke-width="1.5"/>
+    <path d="M204 87 H232 V27 H260 m-6 -4 l6 4 l-6 4" fill="none" stroke="#9270C2" stroke-width="1.5"/>
+    <text x="170" y="160" font-size="10" text-anchor="middle" fill="currentColor">P1定位二级页表，P2查找页框，W定位数据</text>
+  </svg>
+  <figcaption>先用 P1 定位二级页表，再用 P2 查页框号，最后按 W 找到页内数据。</figcaption>
+</figure>
+
 每个下级页表占一个4KB页框，因此每张页表可以存放：
 
 $$
@@ -222,6 +315,67 @@ $$
 ??? note "展开讲解或参考解"
 
     快表是具有高速并行查询能力的联想存储器，用来保存常用页表项。地址转换时首先查询快表，命中则直接进行地址转换；未命中则查询主存页表并更新快表，从而减少访存次数，提高地址转换速度。
+
+### 2 KB 页面如何拆分十六进制地址
+
+把 0x1DAB 写成二进制。2 KB = 2¹¹ B，所以末 11 位是页内偏移。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 105" role="img" aria-label="2 KB 页使用 11 位页内偏移。0x1DAB 对应页号 3、偏移 0x5AB。">
+    <rect x="10" y="29" width="19" height="32" rx="2" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="19.5" y="49" text-anchor="middle" font-size="13" fill="white">0</text>
+    <text x="19.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">15</text>
+    <rect x="30" y="29" width="19" height="32" rx="2" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="39.5" y="49" text-anchor="middle" font-size="13" fill="white">0</text>
+    <text x="39.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">14</text>
+    <rect x="50" y="29" width="19" height="32" rx="2" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="59.5" y="49" text-anchor="middle" font-size="13" fill="white">0</text>
+    <text x="59.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">13</text>
+    <rect x="70" y="29" width="19" height="32" rx="2" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="79.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="79.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">12</text>
+    <rect x="90" y="29" width="19" height="32" rx="2" fill="#4D85D4" fill-opacity=".8"/>
+    <text x="99.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="99.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">11</text>
+    <rect x="110" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="119.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="119.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">10</text>
+    <rect x="130" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="139.5" y="49" text-anchor="middle" font-size="13" fill="white">0</text>
+    <text x="139.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">9</text>
+    <rect x="150" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="159.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="159.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">8</text>
+    <rect x="170" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="179.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="179.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">7</text>
+    <rect x="190" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="199.5" y="49" text-anchor="middle" font-size="13" fill="white">0</text>
+    <text x="199.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">6</text>
+    <rect x="210" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="219.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="219.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">5</text>
+    <rect x="230" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="239.5" y="49" text-anchor="middle" font-size="13" fill="white">0</text>
+    <text x="239.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">4</text>
+    <rect x="250" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="259.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="259.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">3</text>
+    <rect x="270" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="279.5" y="49" text-anchor="middle" font-size="13" fill="white">0</text>
+    <text x="279.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">2</text>
+    <rect x="290" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="299.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="299.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">1</text>
+    <rect x="310" y="29" width="19" height="32" rx="2" fill="#29966D" fill-opacity=".8"/>
+    <text x="319.5" y="49" text-anchor="middle" font-size="13" fill="white">1</text>
+    <text x="319.5" y="23" text-anchor="middle" font-size="9" fill="currentColor">0</text>
+    <path d="M10 67 V74 H109 V67 M110 67 V74 H329 V67" stroke="currentColor" fill="none"/>
+    <text x="59" y="90" text-anchor="middle" font-size="11" fill="currentColor">页号 = 3</text>
+    <text x="219" y="90" text-anchor="middle" font-size="11" fill="currentColor">偏移 = 0x5AB</text>
+  </svg>
+  <figcaption>2 KB 页使用 11 位页内偏移。0x1DAB 对应页号 3、偏移 0x5AB。</figcaption>
+</figure>
 
 ## 考前速记
 

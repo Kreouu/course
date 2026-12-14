@@ -286,6 +286,63 @@ PCB 中记录的状态与操作系统中的队列关系出现了不一致，可�
 
 在课件介绍的模型中，如果撤销某个父进程，其所有子孙进程也需要被终止。
 
+<div class="lesson-lab" data-lesson-steps aria-label="课件模型中的级联终止">
+<div class="lesson-controls" hidden>
+  <button type="button" data-previous>上一步</button>
+  <button type="button" data-next>下一步</button>
+  <button type="button" data-play>播放</button>
+  <button type="button" data-reset>重置</button>
+  <output data-progress aria-live="polite"></output>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>撤销前：父进程和子孙进程均在进程树中</strong>
+  <svg viewBox="0 0 340 188" role="img" aria-label="撤销前：父进程和子孙进程均在进程树中">
+    <circle cx="170" cy="25" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="170" y="29" font-size="12" text-anchor="middle" fill="currentColor">P0</text>
+    <circle cx="90" cy="94" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="90" y="98" font-size="12" text-anchor="middle" fill="currentColor">P1</text>
+    <circle cx="254" cy="94" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="254" y="98" font-size="12" text-anchor="middle" fill="currentColor">P2</text>
+    <circle cx="42" cy="163" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="42" y="167" font-size="12" text-anchor="middle" fill="currentColor">P3</text>
+    <circle cx="138" cy="163" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="138" y="167" font-size="12" text-anchor="middle" fill="currentColor">P4</text>
+    <circle cx="254" cy="163" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="254" y="167" font-size="12" text-anchor="middle" fill="currentColor">P5</text>
+    <g stroke="#8191A3" stroke-width="1.4" fill="none">
+      <path d="M155 41 L105 78 M185 41 L239 78 M78 111 L54 146 M102 111 L126 146 M254 115 V142"/>
+    </g>
+  </svg>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>撤销后：课件模型将子孙进程一并终止</strong>
+  <svg viewBox="0 0 340 188" role="img" aria-label="撤销后：课件模型将子孙进程一并终止">
+    <circle cx="170" cy="25" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="170" y="29" font-size="12" text-anchor="middle" fill="currentColor">P0</text>
+    <circle cx="90" cy="94" r="21" fill="#C84646" fill-opacity=".16" stroke="#C84646" opacity="0.55"/>
+    <text x="90" y="98" font-size="12" text-anchor="middle" fill="currentColor">P1</text>
+    <path d="M75 79 l30 30 m0 -30 l-30 30" stroke="#C84646" stroke-width="1.5"/>
+    <circle cx="254" cy="94" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="254" y="98" font-size="12" text-anchor="middle" fill="currentColor">P2</text>
+    <circle cx="42" cy="163" r="21" fill="#C84646" fill-opacity=".16" stroke="#C84646" opacity="0.55"/>
+    <text x="42" y="167" font-size="12" text-anchor="middle" fill="currentColor">P3</text>
+    <path d="M27 148 l30 30 m0 -30 l-30 30" stroke="#C84646" stroke-width="1.5"/>
+    <circle cx="138" cy="163" r="21" fill="#C84646" fill-opacity=".16" stroke="#C84646" opacity="0.55"/>
+    <text x="138" y="167" font-size="12" text-anchor="middle" fill="currentColor">P4</text>
+    <path d="M123 148 l30 30 m0 -30 l-30 30" stroke="#C84646" stroke-width="1.5"/>
+    <circle cx="254" cy="163" r="21" fill="#4D85D4" fill-opacity=".16" stroke="#4D85D4" opacity="1"/>
+    <text x="254" y="167" font-size="12" text-anchor="middle" fill="currentColor">P5</text>
+    <g stroke="#8191A3" stroke-width="1.4" fill="none">
+      <path d="M155 41 L105 78 M185 41 L239 78 M78 111 L54 146 M102 111 L126 146 M254 115 V142"/>
+    </g>
+  </svg>
+</figure>
+</div>
+</div>
+
 **课堂资料辨析：**9 月 17 日课堂 AI 笔记将 Unix 描述为递归撤销子孙进程的系统，但这一表述不能作为真实 Unix/Linux 的通用规则。通常父进程退出后，仍然存活的子进程可以被重新托管，并不必然随父进程终止。Windows 默认结束一个进程时也不必然结束其子进程。
 
 期末若要求写出课件中的撤销流程，按第 84 页的五步模型回答；若问真实 Linux 的进程行为，则要区分实际实现。这里明确保留了课件的教学模型，没有把它等同于所有现代操作系统的行为。

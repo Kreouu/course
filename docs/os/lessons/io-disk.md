@@ -12,7 +12,43 @@ kind: knowledge
 
 课件这里讲的是机械硬盘 HDD，而不是固态硬盘 SSD。机械硬盘通过盘片旋转和磁头移动完成数据访问。
 
-依据PPT第402页磁道、扇区结构重绘。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 248" role="img" aria-label="依据PPT第402页磁道、扇区结构重绘。">
+    <circle cx="126" cy="119" r="103" fill="#6489B6" fill-opacity=".08" stroke="#8191A3"/>
+    <circle cx="126" cy="119" r="22" stroke="#8191A3" stroke-width=".8" fill="none"/>
+    <circle cx="126" cy="119" r="42" stroke="#8191A3" stroke-width=".8" fill="none"/>
+    <circle cx="126" cy="119" r="62" stroke="#8191A3" stroke-width=".8" fill="none"/>
+    <circle cx="126" cy="119" r="82" stroke="#8191A3" stroke-width=".8" fill="none"/>
+    <circle cx="126" cy="119" r="102" stroke="#8191A3" stroke-width=".8" fill="none"/>
+    <path d="M126 37 A82 82 0 0 1 167 48 L157 65.3 A62 62 0 0 0 126 57 Z" fill="#C18845" fill-opacity=".8"/>
+    <line x1="148" y1="119" x2="228" y2="119" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="145.05255888325766" y1="130" x2="214.33459118601274" y2="170" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="137" y1="138.05255888325766" x2="177" y2="207.33459118601274" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="126" y1="141" x2="126" y2="221" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="115" y1="138.05255888325766" x2="75.00000000000003" y2="207.33459118601274" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="106.94744111674234" y1="130" x2="37.665408813987256" y2="170" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="104" y1="119" x2="24" y2="119.00000000000001" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="106.94744111674234" y1="108" x2="37.66540881398724" y2="68.00000000000003" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="114.99999999999999" y1="99.94744111674235" x2="74.99999999999996" y2="30.66540881398727" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="126" y1="97" x2="125.99999999999999" y2="17" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="137" y1="99.94744111674235" x2="177" y2="30.66540881398727" stroke="#8191A3" stroke-width=".7"/>
+    <line x1="145.05255888325763" y1="107.99999999999999" x2="214.33459118601272" y2="67.99999999999996" stroke="#8191A3" stroke-width=".7"/>
+    <circle cx="126" cy="119" r="62" stroke="#4D85D4" stroke-width="3" fill="none"/>
+    <circle cx="126" cy="119" r="15" fill="#8191A3"/>
+    <circle cx="294" cy="180" r="19" fill="#8191A3" fill-opacity=".2" stroke="#8191A3"/>
+    <path d="M294 180 L182 145 L167 134" stroke="#8191A3" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <rect x="160" y="127" width="16" height="14" rx="2" fill="#29966D"/>
+    <path d="M176 49 H245 V30" stroke="#C18845" stroke-width="1.5" fill="none"/>
+    <text x="245" y="23" font-size="12" text-anchor="middle" fill="currentColor">扇区 Sector</text>
+    <path d="M67 139 L16 208" stroke="#4D85D4" stroke-width="1.5"/>
+    <text x="12" y="224" font-size="11" fill="currentColor">磁道 Track</text>
+    <path d="M166 134 L225 100 H268" stroke="#29966D" stroke-width="1.5" fill="none"/>
+    <text x="270" y="94" font-size="12" text-anchor="middle" fill="currentColor">磁头</text>
+    <path d="M45 43 A111 111 0 0 1 103 10" stroke="#8191A3" stroke-width="1.8" fill="none"/>
+    <path d="M95 7 L103 10 L98 17" stroke="#8191A3" stroke-width="1.8" fill="none"/>
+  </svg>
+  <figcaption>依据PPT第402页磁道、扇区结构重绘。</figcaption>
+</figure>
 
 磁盘由多个盘片（Platter）构成。每个可记录数据的盘面对应读写磁头。
 
@@ -37,6 +73,48 @@ $$
 $$
 
 这不是三个需要死记的量，而是一次磁盘读写依次经历的三个阶段。
+
+<figure class="lesson-visual">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node">
+      <strong>寻道</strong>
+      <svg viewBox="0 0 110 100" role="img" aria-label="寻道">
+        <circle cx="49" cy="50" r="15" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <circle cx="49" cy="50" r="27" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <circle cx="49" cy="50" r="39" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <path d="M49 23 A27 27 0 0 1 72.38 36.5" stroke="#C18845" stroke-width="6" fill="none"/>
+        <circle cx="49" cy="50" r="5" fill="#8191A3"/>
+        <rect x="84" y="46" width="9" height="9" rx="1" fill="#29966D"/>
+        <path d="M86 60 H76 m5 -4 l-5 4 l5 4" stroke="#29966D" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <div class="lesson-flow-node">
+      <strong>旋转延迟</strong>
+      <svg viewBox="0 0 110 100" role="img" aria-label="旋转延迟">
+        <circle cx="49" cy="50" r="15" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <circle cx="49" cy="50" r="27" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <circle cx="49" cy="50" r="39" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <path d="M49 23 A27 27 0 0 1 76 50" stroke="#C18845" stroke-width="6" fill="none"/>
+        <circle cx="49" cy="50" r="5" fill="#8191A3"/>
+        <rect x="45" y="19" width="9" height="9" rx="1" fill="#29966D"/>
+        <path d="M16 24 A43 43 0 0 1 49 7 m-5 -4 l5 4 l-5 4" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="lesson-flow-node">
+      <strong>数据传输</strong>
+      <svg viewBox="0 0 110 100" role="img" aria-label="数据传输">
+        <circle cx="49" cy="50" r="15" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <circle cx="49" cy="50" r="27" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <circle cx="49" cy="50" r="39" stroke="#8191A3" stroke-width="1" fill="none"/>
+        <path d="M49 23 A27 27 0 0 1 72.38 36.5" stroke="#C18845" stroke-width="6" fill="none"/>
+        <circle cx="49" cy="50" r="5" fill="#8191A3"/>
+        <rect x="45" y="19" width="9" height="9" rx="1" fill="#29966D"/>
+        <path d="M16 24 A43 43 0 0 1 49 7 m-5 -4 l5 4 l-5 4" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+  </div>
+  <figcaption>磁盘读写依次经历寻道、旋转等待和数据传输。</figcaption>
+</figure>
 
 **① 寻道**
 磁头沿径向移动到目标磁道。
@@ -209,10 +287,190 @@ CSCAN只在一个方向上处理请求。
     <button type="button" data-reset>重置</button>
     <output data-progress aria-live="polite"></output>
   </div>
-  <div class="lesson-step" data-step><p><strong>FCFS</strong>。完全按照请求到达的顺序访问。</p><p>磁道顺序：100 → 55 → 58 → 39 → 18 → 90 → 160 → 150 → 38 → 184</p><p>总移动 <strong>498</strong> 个磁道，平均 55.33 个。</p></div>
-  <div class="lesson-step" data-step><p><strong>SSTF</strong>。每次选择距离当前磁头最近的磁道。</p><p>磁道顺序：100 → 90 → 58 → 55 → 39 → 38 → 18 → 150 → 160 → 184</p><p>总移动 <strong>248</strong> 个磁道，平均 27.56 个。</p></div>
-  <div class="lesson-step" data-step><p><strong>SCAN</strong>。先沿磁道号增加方向处理，再反向处理。</p><p>磁道顺序：100 → 150 → 160 → 184 → 90 → 58 → 55 → 39 → 38 → 18</p><p>总移动 <strong>250</strong> 个磁道，平均 27.78 个。</p></div>
-  <div class="lesson-step" data-step><p><strong>CSCAN</strong>。只沿增加方向提供服务，返回低磁道时不处理请求。</p><p>磁道顺序：100 → 150 → 160 → 184 → 18 → 38 → 39 → 55 → 58 → 90</p><p>总移动 <strong>322</strong> 个磁道，平均 35.78 个。</p></div>
+  <div class="lesson-step" data-step><p><strong>FCFS</strong>。完全按照请求到达的顺序访问。</p><p>磁道顺序：100 → 55 → 58 → 39 → 18 → 90 → 160 → 150 → 38 → 184</p><p>总移动 <strong>498</strong> 个磁道，平均 55.33 个。</p>
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 258" role="img" aria-label="FCFS · 先来先服务">
+    <line x1="25" y1="24" x2="25" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="25" y="15" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <line x1="99" y1="24" x2="99" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="99" y="15" font-size="10" text-anchor="middle" fill="currentColor">50</text>
+    <line x1="173" y1="24" x2="173" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="173" y="15" font-size="10" text-anchor="middle" fill="currentColor">100</text>
+    <line x1="247" y1="24" x2="247" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="247" y="15" font-size="10" text-anchor="middle" fill="currentColor">150</text>
+    <line x1="321" y1="24" x2="321" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="321" y="15" font-size="10" text-anchor="middle" fill="currentColor">200</text>
+    <line x1="173" y1="30" x2="106.4" y2="53" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="106.4" y1="53" x2="110.84" y2="76" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="110.84" y1="76" x2="82.72" y2="99" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="82.72" y1="99" x2="51.64" y2="122" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="51.64" y1="122" x2="158.2" y2="145" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="158.2" y1="145" x2="261.8" y2="168" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="261.8" y1="168" x2="247" y2="191" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="247" y1="191" x2="81.24000000000001" y2="214" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="81.24000000000001" y1="214" x2="297.32" y2="237" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <circle cx="173" cy="30" r="4.5" fill="#29966D"/>
+    <text x="181" y="34" text-anchor="start" font-size="10" fill="currentColor">100</text>
+    <circle cx="106.4" cy="53" r="4.5" fill="#4D85D4"/>
+    <text x="114.4" y="57" text-anchor="start" font-size="10" fill="currentColor">55</text>
+    <circle cx="110.84" cy="76" r="4.5" fill="#4D85D4"/>
+    <text x="118.84" y="80" text-anchor="start" font-size="10" fill="currentColor">58</text>
+    <circle cx="82.72" cy="99" r="4.5" fill="#4D85D4"/>
+    <text x="90.72" y="103" text-anchor="start" font-size="10" fill="currentColor">39</text>
+    <circle cx="51.64" cy="122" r="4.5" fill="#4D85D4"/>
+    <text x="59.64" y="126" text-anchor="start" font-size="10" fill="currentColor">18</text>
+    <circle cx="158.2" cy="145" r="4.5" fill="#4D85D4"/>
+    <text x="166.2" y="149" text-anchor="start" font-size="10" fill="currentColor">90</text>
+    <circle cx="261.8" cy="168" r="4.5" fill="#4D85D4"/>
+    <text x="269.8" y="172" text-anchor="start" font-size="10" fill="currentColor">160</text>
+    <circle cx="247" cy="191" r="4.5" fill="#4D85D4"/>
+    <text x="255" y="195" text-anchor="start" font-size="10" fill="currentColor">150</text>
+    <circle cx="81.24000000000001" cy="214" r="4.5" fill="#4D85D4"/>
+    <text x="89.24000000000001" y="218" text-anchor="start" font-size="10" fill="currentColor">38</text>
+    <circle cx="297.32" cy="237" r="4.5" fill="#4D85D4"/>
+    <text x="289.32" y="241" text-anchor="end" font-size="10" fill="currentColor">184</text>
+  </svg>
+  <figcaption>横轴为磁道号，纵向为访问先后顺序，并非实际时间。</figcaption>
+</figure>
+</div>
+  <div class="lesson-step" data-step><p><strong>SSTF</strong>。每次选择距离当前磁头最近的磁道。</p><p>磁道顺序：100 → 90 → 58 → 55 → 39 → 38 → 18 → 150 → 160 → 184</p><p>总移动 <strong>248</strong> 个磁道，平均 27.56 个。</p>
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 258" role="img" aria-label="SSTF · 最短寻道时间优先">
+    <line x1="25" y1="24" x2="25" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="25" y="15" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <line x1="99" y1="24" x2="99" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="99" y="15" font-size="10" text-anchor="middle" fill="currentColor">50</text>
+    <line x1="173" y1="24" x2="173" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="173" y="15" font-size="10" text-anchor="middle" fill="currentColor">100</text>
+    <line x1="247" y1="24" x2="247" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="247" y="15" font-size="10" text-anchor="middle" fill="currentColor">150</text>
+    <line x1="321" y1="24" x2="321" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="321" y="15" font-size="10" text-anchor="middle" fill="currentColor">200</text>
+    <line x1="173" y1="30" x2="158.2" y2="53" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="158.2" y1="53" x2="110.84" y2="76" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="110.84" y1="76" x2="106.4" y2="99" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="106.4" y1="99" x2="82.72" y2="122" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="82.72" y1="122" x2="81.24000000000001" y2="145" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="81.24000000000001" y1="145" x2="51.64" y2="168" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="51.64" y1="168" x2="247" y2="191" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="247" y1="191" x2="261.8" y2="214" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="261.8" y1="214" x2="297.32" y2="237" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <circle cx="173" cy="30" r="4.5" fill="#29966D"/>
+    <text x="181" y="34" text-anchor="start" font-size="10" fill="currentColor">100</text>
+    <circle cx="158.2" cy="53" r="4.5" fill="#4D85D4"/>
+    <text x="166.2" y="57" text-anchor="start" font-size="10" fill="currentColor">90</text>
+    <circle cx="110.84" cy="76" r="4.5" fill="#4D85D4"/>
+    <text x="118.84" y="80" text-anchor="start" font-size="10" fill="currentColor">58</text>
+    <circle cx="106.4" cy="99" r="4.5" fill="#4D85D4"/>
+    <text x="114.4" y="103" text-anchor="start" font-size="10" fill="currentColor">55</text>
+    <circle cx="82.72" cy="122" r="4.5" fill="#4D85D4"/>
+    <text x="90.72" y="126" text-anchor="start" font-size="10" fill="currentColor">39</text>
+    <circle cx="81.24000000000001" cy="145" r="4.5" fill="#4D85D4"/>
+    <text x="89.24000000000001" y="149" text-anchor="start" font-size="10" fill="currentColor">38</text>
+    <circle cx="51.64" cy="168" r="4.5" fill="#4D85D4"/>
+    <text x="59.64" y="172" text-anchor="start" font-size="10" fill="currentColor">18</text>
+    <circle cx="247" cy="191" r="4.5" fill="#4D85D4"/>
+    <text x="255" y="195" text-anchor="start" font-size="10" fill="currentColor">150</text>
+    <circle cx="261.8" cy="214" r="4.5" fill="#4D85D4"/>
+    <text x="269.8" y="218" text-anchor="start" font-size="10" fill="currentColor">160</text>
+    <circle cx="297.32" cy="237" r="4.5" fill="#4D85D4"/>
+    <text x="289.32" y="241" text-anchor="end" font-size="10" fill="currentColor">184</text>
+  </svg>
+  <figcaption>横轴为磁道号，纵向为访问先后顺序，并非实际时间。</figcaption>
+</figure>
+</div>
+  <div class="lesson-step" data-step><p><strong>SCAN</strong>。先沿磁道号增加方向处理，再反向处理。</p><p>磁道顺序：100 → 150 → 160 → 184 → 90 → 58 → 55 → 39 → 38 → 18</p><p>总移动 <strong>250</strong> 个磁道，平均 27.78 个。</p>
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 258" role="img" aria-label="SCAN · 扫描">
+    <line x1="25" y1="24" x2="25" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="25" y="15" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <line x1="99" y1="24" x2="99" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="99" y="15" font-size="10" text-anchor="middle" fill="currentColor">50</text>
+    <line x1="173" y1="24" x2="173" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="173" y="15" font-size="10" text-anchor="middle" fill="currentColor">100</text>
+    <line x1="247" y1="24" x2="247" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="247" y="15" font-size="10" text-anchor="middle" fill="currentColor">150</text>
+    <line x1="321" y1="24" x2="321" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="321" y="15" font-size="10" text-anchor="middle" fill="currentColor">200</text>
+    <line x1="173" y1="30" x2="247" y2="53" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="247" y1="53" x2="261.8" y2="76" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="261.8" y1="76" x2="297.32" y2="99" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="297.32" y1="99" x2="158.2" y2="122" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="158.2" y1="122" x2="110.84" y2="145" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="110.84" y1="145" x2="106.4" y2="168" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="106.4" y1="168" x2="82.72" y2="191" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="82.72" y1="191" x2="81.24000000000001" y2="214" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="81.24000000000001" y1="214" x2="51.64" y2="237" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <circle cx="173" cy="30" r="4.5" fill="#29966D"/>
+    <text x="181" y="34" text-anchor="start" font-size="10" fill="currentColor">100</text>
+    <circle cx="247" cy="53" r="4.5" fill="#4D85D4"/>
+    <text x="255" y="57" text-anchor="start" font-size="10" fill="currentColor">150</text>
+    <circle cx="261.8" cy="76" r="4.5" fill="#4D85D4"/>
+    <text x="269.8" y="80" text-anchor="start" font-size="10" fill="currentColor">160</text>
+    <circle cx="297.32" cy="99" r="4.5" fill="#4D85D4"/>
+    <text x="289.32" y="103" text-anchor="end" font-size="10" fill="currentColor">184</text>
+    <circle cx="158.2" cy="122" r="4.5" fill="#4D85D4"/>
+    <text x="166.2" y="126" text-anchor="start" font-size="10" fill="currentColor">90</text>
+    <circle cx="110.84" cy="145" r="4.5" fill="#4D85D4"/>
+    <text x="118.84" y="149" text-anchor="start" font-size="10" fill="currentColor">58</text>
+    <circle cx="106.4" cy="168" r="4.5" fill="#4D85D4"/>
+    <text x="114.4" y="172" text-anchor="start" font-size="10" fill="currentColor">55</text>
+    <circle cx="82.72" cy="191" r="4.5" fill="#4D85D4"/>
+    <text x="90.72" y="195" text-anchor="start" font-size="10" fill="currentColor">39</text>
+    <circle cx="81.24000000000001" cy="214" r="4.5" fill="#4D85D4"/>
+    <text x="89.24000000000001" y="218" text-anchor="start" font-size="10" fill="currentColor">38</text>
+    <circle cx="51.64" cy="237" r="4.5" fill="#4D85D4"/>
+    <text x="59.64" y="241" text-anchor="start" font-size="10" fill="currentColor">18</text>
+  </svg>
+  <figcaption>横轴为磁道号，纵向为访问先后顺序，并非实际时间。</figcaption>
+</figure>
+</div>
+  <div class="lesson-step" data-step><p><strong>CSCAN</strong>。只沿增加方向提供服务，返回低磁道时不处理请求。</p><p>磁道顺序：100 → 150 → 160 → 184 → 18 → 38 → 39 → 55 → 58 → 90</p><p>总移动 <strong>322</strong> 个磁道，平均 35.78 个。</p>
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 258" role="img" aria-label="C-SCAN · 循环扫描">
+    <line x1="25" y1="24" x2="25" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="25" y="15" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <line x1="99" y1="24" x2="99" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="99" y="15" font-size="10" text-anchor="middle" fill="currentColor">50</text>
+    <line x1="173" y1="24" x2="173" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="173" y="15" font-size="10" text-anchor="middle" fill="currentColor">100</text>
+    <line x1="247" y1="24" x2="247" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="247" y="15" font-size="10" text-anchor="middle" fill="currentColor">150</text>
+    <line x1="321" y1="24" x2="321" y2="242" stroke="#888888" stroke-opacity=".2" stroke-dasharray="3 3"/>
+    <text x="321" y="15" font-size="10" text-anchor="middle" fill="currentColor">200</text>
+    <line x1="173" y1="30" x2="247" y2="53" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="247" y1="53" x2="261.8" y2="76" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="261.8" y1="76" x2="297.32" y2="99" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="297.32" y1="99" x2="51.64" y2="122" stroke="#C18845" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="51.64" y1="122" x2="81.24000000000001" y2="145" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="81.24000000000001" y1="145" x2="82.72" y2="168" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="82.72" y1="168" x2="106.4" y2="191" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="106.4" y1="191" x2="110.84" y2="214" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <line x1="110.84" y1="214" x2="158.2" y2="237" stroke="#4D85D4" stroke-width="2" stroke-dasharray="none"/>
+    <circle cx="173" cy="30" r="4.5" fill="#29966D"/>
+    <text x="181" y="34" text-anchor="start" font-size="10" fill="currentColor">100</text>
+    <circle cx="247" cy="53" r="4.5" fill="#4D85D4"/>
+    <text x="255" y="57" text-anchor="start" font-size="10" fill="currentColor">150</text>
+    <circle cx="261.8" cy="76" r="4.5" fill="#4D85D4"/>
+    <text x="269.8" y="80" text-anchor="start" font-size="10" fill="currentColor">160</text>
+    <circle cx="297.32" cy="99" r="4.5" fill="#4D85D4"/>
+    <text x="289.32" y="103" text-anchor="end" font-size="10" fill="currentColor">184</text>
+    <circle cx="51.64" cy="122" r="4.5" fill="#4D85D4"/>
+    <text x="59.64" y="126" text-anchor="start" font-size="10" fill="currentColor">18</text>
+    <circle cx="81.24000000000001" cy="145" r="4.5" fill="#4D85D4"/>
+    <text x="89.24000000000001" y="149" text-anchor="start" font-size="10" fill="currentColor">38</text>
+    <circle cx="82.72" cy="168" r="4.5" fill="#4D85D4"/>
+    <text x="90.72" y="172" text-anchor="start" font-size="10" fill="currentColor">39</text>
+    <circle cx="106.4" cy="191" r="4.5" fill="#4D85D4"/>
+    <text x="114.4" y="195" text-anchor="start" font-size="10" fill="currentColor">55</text>
+    <circle cx="110.84" cy="214" r="4.5" fill="#4D85D4"/>
+    <text x="118.84" y="218" text-anchor="start" font-size="10" fill="currentColor">58</text>
+    <circle cx="158.2" cy="237" r="4.5" fill="#4D85D4"/>
+    <text x="166.2" y="241" text-anchor="start" font-size="10" fill="currentColor">90</text>
+  </svg>
+  <figcaption>横轴为磁道号，纵向为访问先后顺序，并非实际时间。</figcaption>
+</figure>
+</div>
 </div>
 
 计算公式非常简单：每次用目标磁道号减去当前磁道号，再取绝对值。
@@ -409,6 +667,48 @@ PPT第410页采用缓冲池组织磁盘缓存，包括空缓冲队列、输入�
 
     **第二步：分析顺序存放的问题。**
 
+    <figure class="lesson-visual">
+      <strong>第二步：分析顺序存放的问题。</strong>
+      <svg viewBox="0 0 340 164" role="img" aria-label="第二步：分析顺序存放的问题。">
+        <rect x="8" y="26" width="35" height="35" fill="#4D85D4" fill-opacity="0.75" stroke="#888888" stroke-width=".5"/>
+        <text x="25.5" y="48" font-size="12" text-anchor="middle" fill="white">A</text>
+        <rect x="44" y="26" width="35" height="35" fill="#C18845" fill-opacity="0.75" stroke="#888888" stroke-width=".5"/>
+        <text x="61.5" y="48" font-size="12" text-anchor="middle" fill="white">B</text>
+        <rect x="80" y="26" width="35" height="35" fill="#888888" fill-opacity="0.12" stroke="#888888" stroke-width=".5"/>
+        <text x="97.5" y="48" font-size="12" text-anchor="middle" fill="currentColor">C</text>
+        <rect x="116" y="26" width="35" height="35" fill="#888888" fill-opacity="0.12" stroke="#888888" stroke-width=".5"/>
+        <text x="133.5" y="48" font-size="12" text-anchor="middle" fill="currentColor">D</text>
+        <rect x="152" y="26" width="35" height="35" fill="#888888" fill-opacity="0.12" stroke="#888888" stroke-width=".5"/>
+        <text x="169.5" y="48" font-size="12" text-anchor="middle" fill="currentColor">E</text>
+        <rect x="188" y="26" width="35" height="35" fill="#888888" fill-opacity="0.12" stroke="#888888" stroke-width=".5"/>
+        <text x="205.5" y="48" font-size="12" text-anchor="middle" fill="currentColor">F</text>
+        <rect x="224" y="26" width="35" height="35" fill="#888888" fill-opacity="0.12" stroke="#888888" stroke-width=".5"/>
+        <text x="241.5" y="48" font-size="12" text-anchor="middle" fill="currentColor">G</text>
+        <rect x="260" y="26" width="35" height="35" fill="#888888" fill-opacity="0.12" stroke="#888888" stroke-width=".5"/>
+        <text x="277.5" y="48" font-size="12" text-anchor="middle" fill="currentColor">H</text>
+        <rect x="296" y="26" width="35" height="35" fill="#888888" fill-opacity="0.12" stroke="#888888" stroke-width=".5"/>
+        <text x="313.5" y="48" font-size="12" text-anchor="middle" fill="currentColor">I</text>
+        <text x="8" y="18" font-size="9" text-anchor="middle" fill="currentColor">0</text>
+        <text x="44" y="18" font-size="9" text-anchor="middle" fill="currentColor">3</text>
+        <text x="80" y="18" font-size="9" text-anchor="middle" fill="currentColor">6</text>
+        <text x="116" y="18" font-size="9" text-anchor="middle" fill="currentColor">9</text>
+        <text x="152" y="18" font-size="9" text-anchor="middle" fill="currentColor">12</text>
+        <text x="188" y="18" font-size="9" text-anchor="middle" fill="currentColor">15</text>
+        <text x="224" y="18" font-size="9" text-anchor="middle" fill="currentColor">18</text>
+        <text x="260" y="18" font-size="9" text-anchor="middle" fill="currentColor">21</text>
+        <text x="296" y="18" font-size="9" text-anchor="middle" fill="currentColor">24</text>
+        <text x="332" y="18" font-size="9" text-anchor="middle" fill="currentColor">27</text>
+        <path d="M68 75 V61 m-5 6 l5 -6 l5 6" stroke="#C84646" stroke-width="2" fill="none"/>
+        <text x="68" y="91" text-anchor="middle" font-size="10" fill="currentColor">5ms时刻</text>
+        <rect x="8" y="105" width="36" height="21" rx="2" fill="#4D85D4"/>
+        <rect x="44" y="105" width="24" height="21" rx="2" fill="#29966D"/>
+        <text x="26" y="119" font-size="9" text-anchor="middle" fill="white">读A</text>
+        <text x="56" y="119" font-size="9" text-anchor="middle" fill="white">处理</text>
+        <text x="170" y="150" font-size="11" text-anchor="middle" fill="currentColor">CPU处理完成时，B的起始位置已经经过磁头</text>
+      </svg>
+      <figcaption>顺序存放时，A 处理完成的那一刻已经错过 B 的扇区起点。</figcaption>
+    </figure>
+
     读取记录A需要3ms，处理A又需要2ms，共5ms。
 
     然而在处理A的2ms期间，磁盘并没有停止旋转。原本紧挨着A的记录B已经有一部分经过磁头。
@@ -439,6 +739,68 @@ PPT第410页采用缓冲池组织磁盘缓存，包括空缓冲队列、输入�
     |---|---|---|---|---|---|---|---|---|---|
     | 记录 | A | F | B | G | C | H | D | I | E |
 
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 340 274" role="img" aria-label="交叉存放可以让下一条记录的起始位置在 CPU 处理结束后不久到达。">
+        <circle cx="170" cy="130" r="89" stroke="#8191A3" stroke-width="1.5" fill="#888888" fill-opacity=".04"/>
+        <g transform="translate(170 41)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">A</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块1</text>
+        </g>
+        <g transform="translate(227.208097262102 61.82204456241095)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">F</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块2</text>
+        </g>
+        <g transform="translate(257.6478900180865 114.54531218764319)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">B</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块3</text>
+        </g>
+        <g transform="translate(247.07626093681506 174.49999999999997)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">G</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块4</text>
+        </g>
+        <g transform="translate(200.43979275598454 213.63264324994583)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">C</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块5</text>
+        </g>
+        <g transform="translate(139.5602072440155 213.63264324994583)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">H</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块6</text>
+        </g>
+        <g transform="translate(92.92373906318497 174.50000000000006)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">D</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块7</text>
+        </g>
+        <g transform="translate(82.35210998191347 114.54531218764323)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">I</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块8</text>
+        </g>
+        <g transform="translate(112.79190273789797 61.82204456241098)">
+          <circle r="23" fill="#6489B6" fill-opacity=".18" stroke="#6489B6"/>
+          <text y="-3" font-size="14" text-anchor="middle" fill="currentColor" font-weight="bold">E</text>
+          <text y="12" font-size="9" text-anchor="middle" fill="currentColor">块9</text>
+        </g>
+        <path d="M170 71 A59 59 0 0 1 228.10365742772026 119.7547575176511" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <path d="M228.10365742772026 119.7547575176511 A59 59 0 0 1 190.17918845621446 185.44186462636858" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <path d="M190.17918845621446 185.44186462636858 A59 59 0 0 1 118.90450117671813 159.50000000000003" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <path d="M118.90450117671813 159.50000000000003 A59 59 0 0 1 132.07553102849417 84.8033778559803" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <path d="M132.07553102849417 84.8033778559803 A59 59 0 0 1 207.9244689715058 84.8033778559803" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <path d="M207.9244689715058 84.8033778559803 A59 59 0 0 1 221.0954988232819 159.5" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <path d="M221.0954988232819 159.5 A59 59 0 0 1 149.82081154378554 185.4418646263686" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <path d="M149.82081154378554 185.4418646263686 A59 59 0 0 1 111.89634257227972 119.75475751765113" stroke="#C18845" stroke-width="1.3" stroke-dasharray="3 2" fill="none"/>
+        <text x="170" y="125" font-size="12" text-anchor="middle" fill="currentColor">间隔存放</text>
+        <text x="170" y="143" font-size="11" text-anchor="middle" fill="currentColor">每次前进2块</text>
+      </svg>
+      <figcaption>交叉存放可以让下一条记录的起始位置在 CPU 处理结束后不久到达。</figcaption>
+    </figure>
+
     每两个相邻逻辑记录的开始读取时刻相隔6ms，最后一块只需要读取和处理的5ms。
 
     $$
@@ -462,6 +824,46 @@ PPT第410页采用缓冲池组织磁盘缓存，包括空缓冲队列、输入�
 这道题建议理解之后自己重新推导一次，容易失分的地方是认为顺序存放一定最快，忽略CPU处理期间盘片仍然在旋转。
 
 ---
+
+### 盘块起始位置与最短读取间隔
+
+盘片转一圈用 20 ms，每圈 10 个盘块，处理一条记录用 1 ms。读取记录用 2 ms，处理完还要等盘块起始位置对准磁头。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 145" role="img" aria-label="盘块通过磁头需要 2 ms，CPU 处理 1 ms，最早从第 4 ms 开始读取下一块。">
+    <text x="20" y="15" font-size="11" text-anchor="middle" fill="currentColor">0ms</text>
+    <line x1="20" y1="22" x2="20" y2="108" stroke="#888888" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <text x="70" y="15" font-size="11" text-anchor="middle" fill="currentColor">1ms</text>
+    <line x1="70" y1="22" x2="70" y2="108" stroke="#888888" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <text x="120" y="15" font-size="11" text-anchor="middle" fill="currentColor">2ms</text>
+    <line x1="120" y1="22" x2="120" y2="108" stroke="#888888" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <text x="170" y="15" font-size="11" text-anchor="middle" fill="currentColor">3ms</text>
+    <line x1="170" y1="22" x2="170" y2="108" stroke="#888888" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <text x="220" y="15" font-size="11" text-anchor="middle" fill="currentColor">4ms</text>
+    <line x1="220" y1="22" x2="220" y2="108" stroke="#888888" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <text x="270" y="15" font-size="11" text-anchor="middle" fill="currentColor">5ms</text>
+    <line x1="270" y1="22" x2="270" y2="108" stroke="#888888" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <text x="320" y="15" font-size="11" text-anchor="middle" fill="currentColor">6ms</text>
+    <line x1="320" y1="22" x2="320" y2="108" stroke="#888888" stroke-opacity=".35" stroke-dasharray="3 3"/>
+    <rect x="20" y="28" width="100" height="32" fill="#6489B6" fill-opacity=".2" stroke="#888888"/>
+    <text x="70" y="48" text-anchor="middle" font-size="12" fill="currentColor">盘块1</text>
+    <rect x="120" y="28" width="100" height="32" fill="#888888" fill-opacity=".2" stroke="#888888"/>
+    <text x="170" y="48" text-anchor="middle" font-size="12" fill="currentColor">盘块2</text>
+    <rect x="220" y="28" width="100" height="32" fill="#6489B6" fill-opacity=".2" stroke="#888888"/>
+    <text x="270" y="48" text-anchor="middle" font-size="12" fill="currentColor">盘块3</text>
+    <rect x="20" y="75" width="100" height="30" rx="2" fill="#4D85D4"/>
+    <text x="70" y="94" font-size="10" text-anchor="middle" fill="white">读取</text>
+    <rect x="120" y="75" width="50" height="30" rx="2" fill="#29966D"/>
+    <text x="145" y="94" font-size="10" text-anchor="middle" fill="white">处理</text>
+    <rect x="170" y="75" width="50" height="30" rx="2" fill="#C18845"/>
+    <text x="195" y="94" font-size="10" text-anchor="middle" fill="white">等待</text>
+    <rect x="220" y="75" width="100" height="30" rx="2" fill="#4D85D4"/>
+    <text x="270" y="94" font-size="10" text-anchor="middle" fill="white">下次读取</text>
+    <path d="M20 115 V121 H220 V115" stroke="currentColor" fill="none"/>
+    <text x="120" y="137" font-size="11" text-anchor="middle" fill="currentColor">最短读取间隔：4ms</text>
+  </svg>
+  <figcaption>盘块通过磁头需要 2 ms，CPU 处理 1 ms，最早从第 4 ms 开始读取下一块。</figcaption>
+</figure>
 
 ## 专项自测
 

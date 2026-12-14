@@ -43,6 +43,43 @@ kind: knowledge
 
 32字节FCB的字段布局
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 152" role="img" aria-label="MS-DOS 的 32 字节目录项字段布局。">
+    <rect x="10" y="26" width="160" height="36" stroke="#4D85D4" fill="#4D85D4" fill-opacity=".18"/>
+    <text x="90" y="48" font-size="10" text-anchor="middle" fill="currentColor">文件名</text>
+    <text x="10" y="19" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="170" y="26" width="60" height="36" stroke="#4D85D4" fill="#4D85D4" fill-opacity=".18"/>
+    <text x="200" y="48" font-size="10" text-anchor="middle" fill="currentColor">扩展名</text>
+    <text x="170" y="19" font-size="10" text-anchor="middle" fill="currentColor">8</text>
+    <rect x="230" y="26" width="20" height="36" stroke="#29966D" fill="#29966D" fill-opacity=".18"/>
+    <text x="240" y="48" font-size="10" text-anchor="middle" fill="currentColor"/>
+    <text x="230" y="19" font-size="10" text-anchor="middle" fill="currentColor">11</text>
+    <rect x="250" y="26" width="80" height="36" stroke="#888888" fill="#888888" fill-opacity=".18"/>
+    <text x="290" y="48" font-size="10" text-anchor="middle" fill="currentColor">备用</text>
+    <text x="250" y="19" font-size="10" text-anchor="middle" fill="currentColor">12</text>
+    <rect x="10" y="104" width="120" height="36" stroke="#888888" fill="#888888" fill-opacity=".18"/>
+    <text x="70" y="126" font-size="10" text-anchor="middle" fill="currentColor">备用</text>
+    <text x="10" y="97" font-size="10" text-anchor="middle" fill="currentColor">16</text>
+    <rect x="130" y="104" width="40" height="36" stroke="#9270C2" fill="#9270C2" fill-opacity=".18"/>
+    <text x="150" y="126" font-size="10" text-anchor="middle" fill="currentColor">时间</text>
+    <text x="130" y="97" font-size="10" text-anchor="middle" fill="currentColor">22</text>
+    <rect x="170" y="104" width="40" height="36" stroke="#9270C2" fill="#9270C2" fill-opacity=".18"/>
+    <text x="190" y="126" font-size="10" text-anchor="middle" fill="currentColor">日期</text>
+    <text x="170" y="97" font-size="10" text-anchor="middle" fill="currentColor">24</text>
+    <rect x="210" y="104" width="40" height="36" stroke="#C18845" fill="#C18845" fill-opacity=".18"/>
+    <text x="230" y="126" font-size="10" text-anchor="middle" fill="currentColor">首块</text>
+    <text x="210" y="97" font-size="10" text-anchor="middle" fill="currentColor">26</text>
+    <rect x="250" y="104" width="80" height="36" stroke="#29966D" fill="#29966D" fill-opacity=".18"/>
+    <text x="290" y="126" font-size="10" text-anchor="middle" fill="currentColor">文件尺寸</text>
+    <text x="250" y="97" font-size="10" text-anchor="middle" fill="currentColor">28</text>
+    <text x="330" y="19" font-size="10" text-anchor="end" fill="currentColor">15</text>
+    <text x="330" y="97" font-size="10" text-anchor="end" fill="currentColor">31</text>
+    <path d="M240 62 V77 H260" stroke="#29966D" fill="none"/>
+    <text x="263" y="80" font-size="10" fill="currentColor">属性</text>
+  </svg>
+  <figcaption>MS-DOS 的 32 字节目录项字段布局。</figcaption>
+</figure>
+
 其中三个字段需要重点理解。
 
 文件名与扩展名分别占8字节和3字节，形成早期DOS的8.3文件名格式。
@@ -197,6 +234,23 @@ UNIX将原来的FCB拆分为两部分：
 
 所有文件都放在同一张目录表中。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 96" role="img" aria-label="单级目录中，所有文件都挂在同一个根目录下。">
+    <rect x="125" y="5" width="90" height="30" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".15"/>
+    <text x="170" y="24" font-size="12" text-anchor="middle" fill="currentColor">根目录</text>
+    <path d="M170 35 V49 H43 V61 M43 49 H297 M127 49 V61 M212 49 V61 M297 49 V61" stroke="#8191A3" fill="none"/>
+    <rect x="5" y="61" width="75" height="29" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".08"/>
+    <text x="42.5" y="79" font-size="11" text-anchor="middle" fill="currentColor">A.c</text>
+    <rect x="90" y="61" width="75" height="29" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".08"/>
+    <text x="127.5" y="79" font-size="11" text-anchor="middle" fill="currentColor">B.c</text>
+    <rect x="175" y="61" width="75" height="29" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".08"/>
+    <text x="212.5" y="79" font-size="11" text-anchor="middle" fill="currentColor">C.txt</text>
+    <rect x="260" y="61" width="75" height="29" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".08"/>
+    <text x="297.5" y="79" font-size="11" text-anchor="middle" fill="currentColor">D.exe</text>
+  </svg>
+  <figcaption>单级目录中，所有文件都挂在同一个根目录下。</figcaption>
+</figure>
+
 文件数量较少时，这种方法简单有效。
 
 但如果两个用户都创建 `main.c`，系统就无法通过文件名区分它们。此外，文件越多，线性检索的效率越低。
@@ -205,6 +259,27 @@ UNIX将原来的FCB拆分为两部分：
 
 为了解决不同用户之间的重名问题，可以为每个用户建立一个独立目录。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 151" role="img" aria-label="二级目录为各用户保留独立的文件目录。">
+    <rect x="125" y="5" width="90" height="30" rx="3" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="170" y="24" font-size="11" text-anchor="middle" fill="currentColor">主文件目录</text>
+    <rect x="40" y="58" width="90" height="30" rx="3" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="85" y="77" font-size="11" text-anchor="middle" fill="currentColor">用户A目录</text>
+    <rect x="210" y="58" width="90" height="30" rx="3" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="255" y="77" font-size="11" text-anchor="middle" fill="currentColor">用户B目录</text>
+    <rect x="5" y="112" width="75" height="30" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".13"/>
+    <text x="42.5" y="131" font-size="11" text-anchor="middle" fill="currentColor">main.c</text>
+    <rect x="90" y="112" width="75" height="30" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".13"/>
+    <text x="127.5" y="131" font-size="11" text-anchor="middle" fill="currentColor">a.txt</text>
+    <rect x="175" y="112" width="75" height="30" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".13"/>
+    <text x="212.5" y="131" font-size="11" text-anchor="middle" fill="currentColor">main.c</text>
+    <rect x="260" y="112" width="75" height="30" rx="3" stroke="#8191A3" fill="#888888" fill-opacity=".13"/>
+    <text x="297.5" y="131" font-size="11" text-anchor="middle" fill="currentColor">b.txt</text>
+    <path d="M170 35 V45 H85 V58 M170 45 H255 V58 M85 88 V100 H42 V112 M85 100 H127 V112 M255 88 V100 H212 V112 M255 100 H297 V112" stroke="#8191A3" fill="none"/>
+  </svg>
+  <figcaption>二级目录为各用户保留独立的文件目录。</figcaption>
+</figure>
+
 现在用户A和用户B都可以创建 `main.c`，因为它们位于不同的目录。
 
 但对于同一个用户，如果文件数量很多，仍然缺少进一步分类的机制。
@@ -212,6 +287,31 @@ UNIX将原来的FCB拆分为两部分：
 ### 多级目录（树形目录）
 
 允许任意目录继续包含子目录，从而形成树形结构。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 230" role="img" aria-label="树形目录允许用户目录下面再分出多级子目录。">
+    <rect x="135" y="5" width="70" height="32" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="170" y="25" font-size="11" text-anchor="middle" fill="currentColor">/</text>
+    <rect x="50" y="60" width="90" height="32" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="95" y="80" font-size="11" text-anchor="middle" fill="currentColor">课程</text>
+    <rect x="225" y="60" width="90" height="32" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="270" y="80" font-size="11" text-anchor="middle" fill="currentColor">实验室</text>
+    <rect x="5" y="118" width="75" height="32" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="42.5" y="138" font-size="11" text-anchor="middle" fill="currentColor">OS</text>
+    <rect x="95" y="118" width="75" height="32" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="132.5" y="138" font-size="11" text-anchor="middle" fill="currentColor">计网</text>
+    <rect x="225" y="118" width="90" height="32" rx="4" stroke="#6489B6" fill="#6489B6" fill-opacity=".13"/>
+    <text x="270" y="138" font-size="11" text-anchor="middle" fill="currentColor">机器人</text>
+    <rect x="5" y="180" width="75" height="32" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".13"/>
+    <text x="42.5" y="200" font-size="11" text-anchor="middle" fill="currentColor">main.c</text>
+    <rect x="95" y="180" width="75" height="32" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".13"/>
+    <text x="132.5" y="200" font-size="11" text-anchor="middle" fill="currentColor">main.c</text>
+    <rect x="225" y="180" width="90" height="32" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".13"/>
+    <text x="270" y="200" font-size="11" text-anchor="middle" fill="currentColor">main.c</text>
+    <path d="M170 37 V48 H95 V60 M170 48 H270 V60 M95 92 V105 H42 V118 M95 105 H132 V118 M270 92 V118 M42 150 V180 M132 150 V180 M270 150 V180" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+  </svg>
+  <figcaption>树形目录允许用户目录下面再分出多级子目录。</figcaption>
+</figure>
 
 树形目录解决了文件分类与重名问题，还可以将检索范围缩小到某个子目录。
 
@@ -239,6 +339,24 @@ UNIX将原来的FCB拆分为两部分：
 
 绝对路径`/B/E/M`
 相对路径
+
+<figure class="lesson-visual">
+  <strong>当前目录为 /B，相对路径为 E/M</strong>
+  <svg viewBox="0 0 340 222" role="img" aria-label="当前目录为 /B，相对路径为 E/M">
+    <rect x="130" y="5" width="80" height="35" rx="4" stroke="#8191A3" stroke-width="1" fill="#888888" fill-opacity="0.1"/>
+    <text x="170" y="27" font-size="13" text-anchor="middle" fill="currentColor">/</text>
+    <path d="M170 40 V62" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="130" y="62" width="80" height="35" rx="4" stroke="#4D85D4" stroke-width="2" fill="#4D85D4" fill-opacity="0.22"/>
+    <text x="170" y="84" font-size="13" text-anchor="middle" fill="currentColor">B</text>
+    <text x="118" y="84" font-size="11" text-anchor="end" fill="currentColor">当前目录</text>
+    <path d="M170 97 V119" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="130" y="119" width="80" height="35" rx="4" stroke="#8191A3" stroke-width="1" fill="#888888" fill-opacity="0.1"/>
+    <text x="170" y="141" font-size="13" text-anchor="middle" fill="currentColor">E</text>
+    <path d="M170 154 V176" stroke="#8191A3" stroke-width="1.5"/>
+    <rect x="130" y="176" width="80" height="35" rx="4" stroke="#29966D" stroke-width="1" fill="#29966D" fill-opacity="0.1"/>
+    <text x="170" y="198" font-size="13" text-anchor="middle" fill="currentColor">M</text>
+  </svg>
+</figure>
 
 绝对路径从根目录开始，不受当前目录变化影响。
 
@@ -334,7 +452,35 @@ PPT第450～464页没有详细展开打开文件表，但2022年B卷考查了这
 
     将路径名分解为若干组成部分。绝对路径从根目录开始，相对路径从当前目录开始。逐级线性检索各目录项，找到对应子目录后继续查找下一分量，直到取得目标文件的目录项或索引结点。若任一分量不存在，则检索失败。
 
-    考试可以按照此简化流程图绘制。若中间分量不是目录，同样应返回失败。
+    <figure class="lesson-visual">
+      <svg viewBox="0 0 340 399" role="img" aria-label="考试可以按照此简化流程图绘制。若中间分量不是目录，同样应返回失败。">
+        <rect x="100" y="5" width="140" height="30" rx="3" fill="#6489B6" fill-opacity=".1" stroke="#8191A3"/>
+        <text x="170" y="24" font-size="11" text-anchor="middle" fill="currentColor">输入路径名</text>
+        <rect x="85" y="52" width="170" height="35" rx="3" fill="#6489B6" fill-opacity=".1" stroke="#8191A3"/>
+        <text x="170" y="73.5" font-size="11" text-anchor="middle" fill="currentColor">分解路径，确定起点</text>
+        <rect x="85" y="105" width="170" height="35" rx="3" fill="#6489B6" fill-opacity=".1" stroke="#8191A3"/>
+        <text x="170" y="126.5" font-size="11" text-anchor="middle" fill="currentColor">检索当前路径分量</text>
+        <rect x="5" y="216" width="77" height="32" rx="3" fill="#6489B6" fill-opacity=".1" stroke="#8191A3"/>
+        <text x="43.5" y="236" font-size="11" text-anchor="middle" fill="currentColor">返回失败</text>
+        <rect x="100" y="325" width="140" height="32" rx="3" fill="#6489B6" fill-opacity=".1" stroke="#8191A3"/>
+        <text x="170" y="345" font-size="11" text-anchor="middle" fill="currentColor">进入下一级目录</text>
+        <rect x="230" y="325" width="105" height="32" rx="3" fill="#6489B6" fill-opacity=".1" stroke="#8191A3"/>
+        <text x="282.5" y="345" font-size="11" text-anchor="middle" fill="currentColor">返回目录项</text>
+        <path d="M170 35 V52 M170 87 V105 M170 140 V158" stroke="#8191A3" fill="none"/>
+        <path d="M170 158 L235 190 L170 222 L105 190 Z" stroke="#8191A3" fill="#6489B6" fill-opacity=".1"/>
+        <text x="170" y="194" font-size="11" text-anchor="middle" fill="currentColor">找到分量？</text>
+        <path d="M105 190 H43 V216 M170 222 V245" stroke="#8191A3" fill="none"/>
+        <text x="73" y="183" font-size="10" fill="currentColor">否</text>
+        <text x="178" y="237" font-size="10" fill="currentColor">是</text>
+        <path d="M170 245 L241 279 L170 313 L99 279 Z" stroke="#8191A3" fill="#6489B6" fill-opacity=".1"/>
+        <text x="170" y="283" font-size="11" text-anchor="middle" fill="currentColor">最后分量？</text>
+        <path d="M170 313 V325 M241 279 H283 V325 M100 341 H88 V379 H17 V122 H85" stroke="#8191A3" stroke-width="1.4" fill="none"/>
+        <text x="178" y="321" font-size="10" fill="currentColor">否</text>
+        <text x="254" y="272" font-size="10" fill="currentColor">是</text>
+        <text x="50" y="394" font-size="10" text-anchor="middle" fill="currentColor">继续查找</text>
+      </svg>
+      <figcaption>考试可以按照此简化流程图绘制。若中间分量不是目录，同样应返回失败。</figcaption>
+    </figure>
 
 PPT第454～456页、11月19日课堂笔记
 **2. 为什么引入索引结点？磁盘索引结点与内存索引结点有什么区别？**

@@ -92,26 +92,25 @@ A
 
 因此，操作系统引入了逻辑设备的概念。
 
-**不具有设备独立性**
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-node"><strong>直接指定物理设备</strong></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-node"><strong>打印机 1</strong><small>忙碌，应用程序只能等待</small></div>
+  <figcaption>直接指定设备时，应用程序与具体打印机绑定。</figcaption>
+</figure>
 
-应用程序
-
-打印机1
-忙碌，必须等待
-
-**具有设备独立性**
-应用程序：申请打印设备
-
-操作系统选择可用设备
-
-**打印机**
-忙碌
-
-**打印机**
-已选中
-
-**打印机**
-空闲
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-node"><strong>应用程序申请打印设备</strong></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-node lesson-flow-focus"><strong>操作系统选择可用设备</strong><small>将逻辑设备映射到物理设备</small></div>
+  <svg viewBox="0 0 300 22" aria-hidden="true"><path d="M50 22 V12 H250 V22 M150 0 V22" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>打印机 1</strong><small>忙碌</small></div>
+    <div class="lesson-flow-node lesson-flow-focus"><strong>打印机 2</strong><small>已选中</small></div>
+    <div class="lesson-flow-node"><strong>打印机 3</strong><small>空闲</small></div>
+  </div>
+  <figcaption>应用程序申请的是逻辑打印设备，可用的物理设备由系统选择。</figcaption>
+</figure>
 
 设备独立性就是指用户程序独立于具体使用的物理设备，也称设备无关性。
 

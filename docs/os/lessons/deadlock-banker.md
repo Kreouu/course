@@ -82,6 +82,23 @@ kind: knowledge
 | 安全状态可能转化为不安全状态 | 正确 |
 | 不安全状态可能重新转化为安全状态 | 正确 |
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 176" role="img" aria-label="安全状态、不安全状态与死锁状态的包含关系。">
+    <rect x="5" y="5" width="330" height="153" rx="8" fill="#888888" fill-opacity=".04" stroke="#888888"/>
+    <path d="M170 5 V158" stroke="#888888" stroke-dasharray="4 3"/>
+    <rect x="9" y="9" width="157" height="145" rx="5" fill="#29966D" fill-opacity=".12"/>
+    <rect x="174" y="9" width="157" height="145" rx="5" fill="#C18845" fill-opacity=".12"/>
+    <text x="87" y="63" font-size="15" text-anchor="middle" font-weight="bold" fill="currentColor">安全状态</text>
+    <text x="87" y="85" font-size="11" text-anchor="middle" fill="currentColor">存在安全序列</text>
+    <text x="252" y="31" font-size="14" text-anchor="middle" font-weight="bold" fill="currentColor">不安全状态</text>
+    <text x="252" y="49" font-size="11" text-anchor="middle" fill="currentColor">不存在安全序列</text>
+    <ellipse cx="252" cy="108" rx="65" ry="35" fill="#C84646" fill-opacity=".18" stroke="#C84646"/>
+    <text x="252" y="112" font-size="13" text-anchor="middle" fill="currentColor">死锁状态</text>
+    <text x="170" y="172" font-size="10" text-anchor="middle" fill="currentColor">系统状态空间（示意）</text>
+  </svg>
+  <figcaption>安全状态、不安全状态与死锁状态的包含关系。</figcaption>
+</figure>
+
 安全状态意味着存在一种保证所有进程完成的资源分配顺序，并不是说以后任意分配资源都不会发生死锁。
 
 ### 课件原例：12台磁带机
@@ -99,6 +116,14 @@ PPT 第241页给出三个进程共享12台磁带机。
 $$
 Available=12-(5+2+2)=3
 $$
+
+| 当前 Work | 尚需 | 可完成进程 | 完成后的 Work |
+|---:|---:|---|---:|
+| 3 | 2 | P2 | 5 |
+| 5 | 5 | P1 | 10 |
+| 10 | 7 | P3 | 12 |
+
+如果先把一台空闲磁带机分给 P3，起始 Work 变为 2。P2 可以完成，释放 2 台，使 Work 变为 4；P1 尚需 5 台，P3 尚需 6 台，两个进程都无法接着完成。
 
 原状态是安全状态。但如果将一台空闲磁带机分配给 P3，就会进入不安全状态。这是 PPT 第242页展示的状态转换过程。
 

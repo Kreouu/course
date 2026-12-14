@@ -133,6 +133,121 @@ head
 
 为什么是整除和取余？
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 192" role="img" aria-label="每格上方为盘块号，下方为占用位。高亮位置给出了盘块号 20 的行和列。">
+    <text x="50" y="17" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+    <text x="85" y="17" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <text x="120" y="17" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <text x="155" y="17" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <text x="190" y="17" font-size="11" text-anchor="middle" fill="currentColor">4</text>
+    <text x="225" y="17" font-size="11" text-anchor="middle" fill="currentColor">5</text>
+    <text x="260" y="17" font-size="11" text-anchor="middle" fill="currentColor">6</text>
+    <text x="295" y="17" font-size="11" text-anchor="middle" fill="currentColor">7</text>
+    <text x="15" y="46" font-size="11" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="33" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="50" y="39" font-size="9" text-anchor="middle" fill="currentColor">0</text>
+    <text x="50" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="68" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="85" y="39" font-size="9" text-anchor="middle" fill="currentColor">1</text>
+    <text x="85" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="103" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="120" y="39" font-size="9" text-anchor="middle" fill="currentColor">2</text>
+    <text x="120" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="138" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="155" y="39" font-size="9" text-anchor="middle" fill="currentColor">3</text>
+    <text x="155" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="173" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="190" y="39" font-size="9" text-anchor="middle" fill="currentColor">4</text>
+    <text x="190" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="208" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="225" y="39" font-size="9" text-anchor="middle" fill="currentColor">5</text>
+    <text x="225" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="243" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="260" y="39" font-size="9" text-anchor="middle" fill="currentColor">6</text>
+    <text x="260" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="278" y="25" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="295" y="39" font-size="9" text-anchor="middle" fill="currentColor">7</text>
+    <text x="295" y="53" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <text x="15" y="82" font-size="11" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="33" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="50" y="75" font-size="9" text-anchor="middle" fill="currentColor">8</text>
+    <text x="50" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="68" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="85" y="75" font-size="9" text-anchor="middle" fill="currentColor">9</text>
+    <text x="85" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="103" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="120" y="75" font-size="9" text-anchor="middle" fill="currentColor">10</text>
+    <text x="120" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="138" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="155" y="75" font-size="9" text-anchor="middle" fill="currentColor">11</text>
+    <text x="155" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="173" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="190" y="75" font-size="9" text-anchor="middle" fill="currentColor">12</text>
+    <text x="190" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="208" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="225" y="75" font-size="9" text-anchor="middle" fill="currentColor">13</text>
+    <text x="225" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="243" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="260" y="75" font-size="9" text-anchor="middle" fill="currentColor">14</text>
+    <text x="260" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="278" y="61" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="295" y="75" font-size="9" text-anchor="middle" fill="currentColor">15</text>
+    <text x="295" y="89" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <text x="15" y="118" font-size="11" text-anchor="middle" fill="currentColor">2</text>
+    <rect x="33" y="97" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="50" y="111" font-size="9" text-anchor="middle" fill="currentColor">16</text>
+    <text x="50" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="68" y="97" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="85" y="111" font-size="9" text-anchor="middle" fill="currentColor">17</text>
+    <text x="85" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="103" y="97" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="120" y="111" font-size="9" text-anchor="middle" fill="currentColor">18</text>
+    <text x="120" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="138" y="97" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="155" y="111" font-size="9" text-anchor="middle" fill="currentColor">19</text>
+    <text x="155" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="173" y="97" width="34" height="35" rx="2" fill="#4D85D4" fill-opacity="0.85" stroke="#8191A3" stroke-width=".6"/>
+    <text x="190" y="111" font-size="9" text-anchor="middle" fill="white">20</text>
+    <text x="190" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="white">0</text>
+    <rect x="208" y="97" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="225" y="111" font-size="9" text-anchor="middle" fill="currentColor">21</text>
+    <text x="225" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="243" y="97" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="260" y="111" font-size="9" text-anchor="middle" fill="currentColor">22</text>
+    <text x="260" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="278" y="97" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="295" y="111" font-size="9" text-anchor="middle" fill="currentColor">23</text>
+    <text x="295" y="125" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <text x="15" y="154" font-size="11" text-anchor="middle" fill="currentColor">3</text>
+    <rect x="33" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="50" y="147" font-size="9" text-anchor="middle" fill="currentColor">24</text>
+    <text x="50" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="68" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="85" y="147" font-size="9" text-anchor="middle" fill="currentColor">25</text>
+    <text x="85" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="103" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="120" y="147" font-size="9" text-anchor="middle" fill="currentColor">26</text>
+    <text x="120" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="138" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="155" y="147" font-size="9" text-anchor="middle" fill="currentColor">27</text>
+    <text x="155" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="173" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="190" y="147" font-size="9" text-anchor="middle" fill="currentColor">28</text>
+    <text x="190" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="208" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="225" y="147" font-size="9" text-anchor="middle" fill="currentColor">29</text>
+    <text x="225" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="243" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="260" y="147" font-size="9" text-anchor="middle" fill="currentColor">30</text>
+    <text x="260" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">1</text>
+    <rect x="278" y="133" width="34" height="35" rx="2" fill="#888888" fill-opacity="0.07" stroke="#8191A3" stroke-width=".6"/>
+    <text x="295" y="147" font-size="9" text-anchor="middle" fill="currentColor">31</text>
+    <text x="295" y="161" font-size="11" font-weight="bold" text-anchor="middle" fill="currentColor">0</text>
+    <text x="170" y="185" font-size="10" text-anchor="middle" fill="currentColor">每格上方为盘块号，下方为占用状态</text>
+  </svg>
+  <figcaption>每格上方为盘块号，下方为占用位。高亮位置给出了盘块号 20 的行和列。</figcaption>
+</figure>
+
 因为每一行有n个位，前面完整的i行一共有 i×n 个盘块，再加上当前行的j个位，就得到目标盘块号。
 
 因此，PPT第468页给出的公式为：
@@ -203,6 +318,33 @@ UNIX的解决方案是：**将一个大栈拆成多个小组，只把栈顶的�
 ### 各组之间如何连接？
 
 以下简化例子设每组最多存放4个块号。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 231" role="img" aria-label="35 号空闲块记录下一组块号，直到上一组耗尽时才被弹出。">
+    <text x="60" y="15" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">内存栈</text>
+    <rect x="15" y="31" width="90" height="36" stroke="#6489B6" fill="#6489B6" fill-opacity=".15"/>
+    <text x="60" y="53" text-anchor="middle" font-size="13" fill="currentColor">17</text>
+    <rect x="15" y="67" width="90" height="36" stroke="#6489B6" fill="#6489B6" fill-opacity=".15"/>
+    <text x="60" y="89" text-anchor="middle" font-size="13" fill="currentColor">35</text>
+    <text x="60" y="120" text-anchor="middle" font-size="10" fill="currentColor">35最后出栈</text>
+    <text x="185" y="15" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">35号盘块</text>
+    <rect x="140" y="31" width="90" height="36" stroke="#29966D" fill="#29966D" fill-opacity=".13"/>
+    <text x="185" y="53" text-anchor="middle" font-size="13" fill="currentColor">23</text>
+    <rect x="140" y="67" width="90" height="36" stroke="#29966D" fill="#29966D" fill-opacity=".13"/>
+    <text x="185" y="89" text-anchor="middle" font-size="13" fill="currentColor">21</text>
+    <rect x="140" y="103" width="90" height="36" stroke="#29966D" fill="#29966D" fill-opacity=".13"/>
+    <text x="185" y="125" text-anchor="middle" font-size="13" fill="currentColor">20</text>
+    <rect x="140" y="139" width="90" height="36" stroke="#29966D" fill="#29966D" fill-opacity=".13"/>
+    <text x="185" y="161" text-anchor="middle" font-size="13" fill="currentColor">18</text>
+    <text x="290" y="110" text-anchor="middle" font-size="11" fill="currentColor">18号盘块</text>
+    <rect x="248" y="121" width="84" height="60" rx="4" stroke="#29966D" fill="#29966D" fill-opacity=".12"/>
+    <text x="290" y="145" text-anchor="middle" font-size="11" fill="currentColor">下一组</text>
+    <text x="290" y="163" text-anchor="middle" font-size="11" fill="currentColor">空闲块号</text>
+    <path d="M105 85 H122 V49 H140 m-5 -4 l5 4 l-5 4 M230 157 H248 m-5 -4 l5 4 l-5 4" stroke="#C18845" stroke-width="2" fill="none"/>
+    <text x="170" y="213" text-anchor="middle" font-size="11" fill="currentColor">每组最后出栈的盘块保存下一组信息</text>
+  </svg>
+  <figcaption>35 号空闲块记录下一组块号，直到上一组耗尽时才被弹出。</figcaption>
+</figure>
 
 这里最巧妙的设计是：35号块既是一个可以分配给文件的空闲盘块，同时暂时保存了下一组的空闲块号。
 
@@ -406,6 +548,32 @@ PPT第475页举了一个成绩处理程序的例子。
 
 因此，操作系统设置检查点（Checkpoint），定期将日志和被修改的数据刷新到稳定存储器。
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 190" role="img" aria-label="按检查点与提交时刻判断崩溃后哪些事务要撤销或重做。">
+    <path d="M40 156 H326 m-7 -5 l7 5 l-7 5" stroke="#8191A3" fill="none" stroke-width="1.5"/>
+    <path d="M151 24 V156" stroke="#29966D" stroke-dasharray="5 3" stroke-width="1.8"/>
+    <text x="151" y="16" font-size="11" text-anchor="middle" fill="#29966D">检查点</text>
+    <path d="M298 24 V156" stroke="#C84646" stroke-dasharray="5 3" stroke-width="1.8"/>
+    <text x="298" y="16" font-size="11" text-anchor="middle" fill="#C84646">崩溃</text>
+    <text x="9" y="48" font-size="12" fill="currentColor">T1</text>
+    <path d="M48 44 H115" stroke="#8191A3" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="48" cy="44" r="4" fill="#8191A3"/>
+    <circle cx="115" cy="44" r="5" fill="#8191A3"/>
+    <text x="81.5" y="34" font-size="11" text-anchor="middle" fill="currentColor">跳过</text>
+    <text x="9" y="88" font-size="12" fill="currentColor">T2</text>
+    <path d="M99 84 H251" stroke="#4D85D4" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="99" cy="84" r="4" fill="#4D85D4"/>
+    <circle cx="251" cy="84" r="5" fill="#4D85D4"/>
+    <text x="175" y="74" font-size="11" text-anchor="middle" fill="currentColor">Redo</text>
+    <text x="9" y="128" font-size="12" fill="currentColor">T3</text>
+    <path d="M185 124 H298" stroke="#C18845" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="185" cy="124" r="4" fill="#C18845"/>
+    <text x="241.5" y="114" font-size="11" text-anchor="middle" fill="currentColor">Undo</text>
+    <text x="170" y="177" font-size="11" text-anchor="middle" fill="currentColor">时间</text>
+  </svg>
+  <figcaption>按检查点与提交时刻判断崩溃后哪些事务要撤销或重做。</figcaption>
+</figure>
+
 按照课堂采用的简化检查点模型：
 
 | 事务情况 | 恢复操作 |
@@ -413,6 +581,34 @@ PPT第475页举了一个成绩处理程序的例子。
 | 检查点之前已经托付 | 无需Redo |
 | 检查点之后托付 | Redo |
 | 崩溃时尚未托付 | Undo |
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 205" role="img" aria-label="根据检查点、托付与崩溃的相对时刻，判断各事务是否需要恢复。">
+    <path d="M40 176 H330 m-6 -4 l6 4 l-6 4" stroke="#8191A3" fill="none"/>
+    <path d="M155 28 V176" stroke="#29966D" stroke-dasharray="4 3" stroke-width="1.6"/>
+    <text x="155" y="17" text-anchor="middle" font-size="11" fill="currentColor">检查点</text>
+    <path d="M302 28 V176" stroke="#C84646" stroke-dasharray="4 3" stroke-width="1.6"/>
+    <text x="302" y="17" text-anchor="middle" font-size="11" fill="currentColor">崩溃</text>
+    <text x="8" y="51" font-size="12" fill="currentColor">T1</text>
+    <path d="M43 47 H109" stroke="#6489B6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="43" cy="47" r="4" fill="#6489B6"/>
+    <circle cx="109" cy="47" r="5" fill="#6489B6"/>
+    <text x="109" y="38" font-size="10" text-anchor="middle" fill="currentColor">托付</text>
+    <text x="8" y="87" font-size="12" fill="currentColor">T2</text>
+    <path d="M80 83 H225" stroke="#6489B6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="80" cy="83" r="4" fill="#6489B6"/>
+    <circle cx="225" cy="83" r="5" fill="#6489B6"/>
+    <text x="225" y="74" font-size="10" text-anchor="middle" fill="currentColor">托付</text>
+    <text x="8" y="123" font-size="12" fill="currentColor">T3</text>
+    <path d="M108 119 H302" stroke="#6489B6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="108" cy="119" r="4" fill="#6489B6"/>
+    <text x="8" y="159" font-size="12" fill="currentColor">T4</text>
+    <path d="M184 155 H302" stroke="#6489B6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="184" cy="155" r="4" fill="#6489B6"/>
+    <text x="170" y="196" font-size="11" text-anchor="middle" fill="currentColor">时间</text>
+  </svg>
+  <figcaption>根据检查点、托付与崩溃的相对时刻，判断各事务是否需要恢复。</figcaption>
+</figure>
 
 检查点的价值是缩小恢复范围，提高系统故障后的恢复速度。
 

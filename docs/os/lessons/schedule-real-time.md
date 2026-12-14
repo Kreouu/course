@@ -55,6 +55,18 @@ CPU 负载为160%，超过单处理机的处理能力，不可调度。
   <p><output aria-live="polite">CPU 总负载：16.00%。</output></p>
 </div>
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 62" role="img" aria-label="负载条以 100% 为单处理机的容量上限。">
+    <rect x="5" y="10" width="320" height="25" rx="3" fill="#888888" fill-opacity=".13"/>
+    <rect x="5" y="10" width="11.200000000000001" height="25" rx="2" fill="#4D85D4"/>
+    <rect x="16.200000000000003" y="10" width="14.399999999999999" height="25" rx="2" fill="#C18845"/>
+    <path d="M165 5 V42" stroke="currentColor" stroke-dasharray="3 2"/>
+    <text x="5" y="55" font-size="10" fill="currentColor">0%</text>
+    <text x="165" y="55" font-size="10" text-anchor="middle" fill="currentColor">100%</text>
+  </svg>
+  <figcaption>负载条以 100% 为单处理机的容量上限。</figcaption>
+</figure>
+
 **补充辨析：** 严格来说，U ≤ 1 并不能保证任意实时调度算法都能满足所有截止时间。对于独立周期任务、截止时间等于周期、单核且允许抢占的 EDF 理想模型，它才是充分必要条件。考试若直接考查课件第212页公式，按该公式计算即可。
 
 ## 实时调度算法的分类
@@ -163,6 +175,24 @@ $$
 | L = 0 | 必须立即执行 |
 | L < 0 | 已经无法满足截止时间 |
 
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 85" role="img" aria-label="截止前的可用时间减去任务剩余执行时间，就是该时刻的松弛度。">
+    <path d="M10 51 H320" stroke="currentColor" opacity=".4"/>
+    <rect x="70" y="22" width="36" height="25" rx="2" fill="#4D85D4"/>
+    <text x="88" y="38" font-size="10" text-anchor="middle" fill="white">执行</text>
+    <rect x="106" y="22" width="24" height="25" rx="2" fill="#29966D" fill-opacity=".3" stroke="#29966D"/>
+    <path d="M130 5 V57" stroke="#C18845" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="130" y="12" font-size="10" text-anchor="middle" fill="currentColor">截止</text>
+    <text x="10" y="68" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="70" y="68" font-size="10" text-anchor="middle" fill="currentColor">10</text>
+    <text x="130" y="68" font-size="10" text-anchor="middle" fill="currentColor">20</text>
+    <text x="190" y="68" font-size="10" text-anchor="middle" fill="currentColor">30</text>
+    <text x="250" y="68" font-size="10" text-anchor="middle" fill="currentColor">40</text>
+    <text x="310" y="68" font-size="10" text-anchor="middle" fill="currentColor">50</text>
+  </svg>
+  <figcaption>截止前的可用时间减去任务剩余执行时间，就是该时刻的松弛度。</figcaption>
+</figure>
+
 LLF 应选择**松弛度最小**的就绪任务。
 
 注意：PPT 第219页写的是“紧急程度（松弛度）最大任务”，这里表述有误。紧急程度越大，松弛度应越小。结合算法名称及下一页计算例题，应以最小松弛度优先为准。
@@ -212,7 +242,27 @@ $$
 
 课件的执行过程及其后续推演如下：
 
-按照课件第220页所示调度时刻整理，40ms以后的执行区间为继续推演的结果。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 86" role="img" aria-label="按照课件第220页所示调度时刻整理，40ms以后的执行区间为继续推演的结果。">
+    <rect x="12" y="10" width="57" height="36" rx="2" fill="#4D85D4"/>
+    <text x="40.5" y="32" font-size="11" text-anchor="middle" fill="white">A1</text>
+    <text x="12" y="62" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <rect x="69" y="10" width="114" height="36" rx="2" fill="#29966D"/>
+    <text x="126" y="32" font-size="11" text-anchor="middle" fill="white">B1</text>
+    <text x="69" y="62" font-size="10" text-anchor="middle" fill="currentColor">10</text>
+    <rect x="183" y="10" width="57" height="36" rx="2" fill="#4D85D4"/>
+    <text x="211.5" y="32" font-size="11" text-anchor="middle" fill="white">A2</text>
+    <text x="183" y="62" font-size="10" text-anchor="middle" fill="currentColor">30</text>
+    <rect x="240" y="10" width="28.5" height="36" rx="2" fill="#29966D"/>
+    <text x="254.25" y="32" font-size="11" text-anchor="middle" fill="white">B1</text>
+    <text x="240" y="62" font-size="10" text-anchor="middle" fill="currentColor">40</text>
+    <rect x="268.5" y="10" width="57" height="36" rx="2" fill="#4D85D4"/>
+    <text x="297" y="32" font-size="11" text-anchor="middle" fill="white">A3</text>
+    <text x="268.5" y="62" font-size="10" text-anchor="middle" fill="currentColor">45</text>
+    <text x="325.5" y="62" font-size="10" text-anchor="middle" fill="currentColor">55</text>
+  </svg>
+  <figcaption>按照课件第220页所示调度时刻整理，40ms以后的执行区间为继续推演的结果。</figcaption>
+</figure>
 
 ### 课件例题与严格 LLF 的差异
 
@@ -230,7 +280,40 @@ $$
 
 此时 A2 的松弛度更小，应当立即抢占 B1。
 
-两种执行安排都满足图示期间的截止时间，但严格 LLF 应在新任务到达并具有更小松弛度时重新调度。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 138" role="img" aria-label="两种执行安排都满足图示期间的截止时间，但严格 LLF 应在新任务到达并具有更小松弛度时重新调度。">
+    <text x="12" y="13" font-size="11" font-weight="bold" fill="currentColor">课件推演</text>
+    <rect x="12" y="21" width="57" height="27" rx="2" fill="#4D85D4"/>
+    <text x="40.5" y="38" font-size="10" text-anchor="middle" fill="white">A1</text>
+    <rect x="69" y="21" width="114" height="27" rx="2" fill="#29966D"/>
+    <text x="126" y="38" font-size="10" text-anchor="middle" fill="white">B1</text>
+    <rect x="183" y="21" width="57" height="27" rx="2" fill="#4D85D4"/>
+    <text x="211.5" y="38" font-size="10" text-anchor="middle" fill="white">A2</text>
+    <rect x="240" y="21" width="28.5" height="27" rx="2" fill="#29966D"/>
+    <text x="254.25" y="38" font-size="10" text-anchor="middle" fill="white">B1</text>
+    <rect x="268.5" y="21" width="57" height="27" rx="2" fill="#4D85D4"/>
+    <text x="297" y="38" font-size="10" text-anchor="middle" fill="white">A3</text>
+    <text x="12" y="77" font-size="11" font-weight="bold" fill="currentColor">严格抢占式 LLF</text>
+    <rect x="12" y="85" width="57" height="27" rx="2" fill="#4D85D4"/>
+    <text x="40.5" y="102" font-size="10" text-anchor="middle" fill="white">A1</text>
+    <rect x="69" y="85" width="57" height="27" rx="2" fill="#29966D"/>
+    <text x="97.5" y="102" font-size="10" text-anchor="middle" fill="white">B1</text>
+    <rect x="126" y="85" width="57" height="27" rx="2" fill="#4D85D4"/>
+    <text x="154.5" y="102" font-size="10" text-anchor="middle" fill="white">A2</text>
+    <rect x="183" y="85" width="85.5" height="27" rx="2" fill="#29966D"/>
+    <text x="225.75" y="102" font-size="10" text-anchor="middle" fill="white">B1</text>
+    <rect x="268.5" y="85" width="57" height="27" rx="2" fill="#4D85D4"/>
+    <text x="297" y="102" font-size="10" text-anchor="middle" fill="white">A3</text>
+    <text x="12" y="133" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="69" y="133" font-size="10" text-anchor="middle" fill="currentColor">10</text>
+    <text x="126" y="133" font-size="10" text-anchor="middle" fill="currentColor">20</text>
+    <text x="183" y="133" font-size="10" text-anchor="middle" fill="currentColor">30</text>
+    <text x="240" y="133" font-size="10" text-anchor="middle" fill="currentColor">40</text>
+    <text x="268.5" y="133" font-size="10" text-anchor="middle" fill="currentColor">45</text>
+    <text x="325.5" y="133" font-size="10" text-anchor="middle" fill="currentColor">55</text>
+  </svg>
+  <figcaption>两种执行安排都满足图示期间的截止时间，但严格 LLF 应在新任务到达并具有更小松弛度时重新调度。</figcaption>
+</figure>
 
 考试主要掌握松弛度公式、剩余执行时间的计算以及选择松弛度最小的就绪任务，不要机械背诵这个例题的执行顺序。
 

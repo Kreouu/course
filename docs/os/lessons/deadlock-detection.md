@@ -109,6 +109,210 @@ kind: knowledge
 | 例 3 | (3,2) | P1 (2,0)，P2 (1,1)，P3 (0,1) | P1 (0,1)，P2 (1,0)，P3 (0,0) |
 | 例 4 | (1,1,2) | P1 (0,0,1)，P2 (1,0,1)，P3 (0,1,0) | P1 (1,0,0)，P2 (0,1,0)，P3 (0,0,1) |
 
+<div class="lesson-lab" data-lesson-steps aria-label="资源分配图例题">
+<div class="lesson-controls" hidden>
+  <button type="button" data-previous>上一步</button>
+  <button type="button" data-next>下一步</button>
+  <button type="button" data-play>播放</button>
+  <button type="button" data-reset>重置</button>
+  <output data-progress aria-live="polite"></output>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>例 1 · PPT 第 255 页</strong>
+  <svg viewBox="0 0 340 248" role="img" aria-label="例 1 · PPT 第 255 页">
+    <defs>
+      <marker id="deadlock-detection-174-0-allocEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#4D85D4"/>
+      </marker>
+      <marker id="deadlock-detection-174-0-reqEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C18845"/>
+      </marker>
+    </defs>
+    <rect x="253" y="41" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="34" font-size="12" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="267" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="313" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <rect x="253" y="119" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="112" font-size="12" text-anchor="middle" fill="currentColor">R2</text>
+    <circle cx="267" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="140" r="5" fill="none" stroke="#888888"/>
+    <circle cx="34" cy="31" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="35" font-size="12" text-anchor="middle" fill="currentColor">P1</text>
+    <path d="M54 24 C125 4 188 118 253 126" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-0-reqEx9)"/>
+    <circle cx="34" cy="91" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="95" font-size="12" text-anchor="middle" fill="currentColor">P2</text>
+    <path d="M54 84 C125 64 188 40 253 48" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-0-reqEx9)"/>
+    <path d="M267 62 C237 88 122 54 55 37" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-0-allocEx9)"/>
+    <path d="M290 62 C237 96 122 58 55 40" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-0-allocEx9)"/>
+    <path d="M313 62 C237 104 122 122 55 103" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-0-allocEx9)"/>
+    <path d="M267 140 C237 166 122 114 55 97" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-0-allocEx9)"/>
+  </svg>
+  <figcaption>蓝色为分配边，棕色为申请边，空心圆表示尚未分配的资源实例。</figcaption>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>例 2 · PPT 第 256 页</strong>
+  <svg viewBox="0 0 340 248" role="img" aria-label="例 2 · PPT 第 256 页">
+    <defs>
+      <marker id="deadlock-detection-174-1-allocEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#4D85D4"/>
+      </marker>
+      <marker id="deadlock-detection-174-1-reqEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C18845"/>
+      </marker>
+    </defs>
+    <rect x="253" y="41" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="34" font-size="12" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="267" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="313" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <rect x="253" y="119" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="112" font-size="12" text-anchor="middle" fill="currentColor">R2</text>
+    <circle cx="267" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="34" cy="31" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="35" font-size="12" text-anchor="middle" fill="currentColor">P1</text>
+    <path d="M54 24 C125 4 188 118 253 126" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-1-reqEx9)"/>
+    <circle cx="34" cy="91" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="95" font-size="12" text-anchor="middle" fill="currentColor">P2</text>
+    <path d="M54 84 C125 64 188 40 253 48" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-1-reqEx9)"/>
+    <path d="M267 62 C237 88 122 54 55 37" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-1-allocEx9)"/>
+    <path d="M290 62 C237 96 122 58 55 40" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-1-allocEx9)"/>
+    <path d="M313 62 C237 104 122 122 55 103" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-1-allocEx9)"/>
+    <path d="M267 140 C237 166 122 114 55 97" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-1-allocEx9)"/>
+    <path d="M290 140 C237 174 122 118 55 100" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-1-allocEx9)"/>
+  </svg>
+  <figcaption>蓝色为分配边，棕色为申请边，空心圆表示尚未分配的资源实例。</figcaption>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>例 3 · PPT 第 256 页</strong>
+  <svg viewBox="0 0 340 248" role="img" aria-label="例 3 · PPT 第 256 页">
+    <defs>
+      <marker id="deadlock-detection-174-2-allocEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#4D85D4"/>
+      </marker>
+      <marker id="deadlock-detection-174-2-reqEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C18845"/>
+      </marker>
+    </defs>
+    <rect x="253" y="41" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="34" font-size="12" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="267" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="313" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <rect x="253" y="119" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="112" font-size="12" text-anchor="middle" fill="currentColor">R2</text>
+    <circle cx="267" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="34" cy="31" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="35" font-size="12" text-anchor="middle" fill="currentColor">P1</text>
+    <path d="M54 24 C125 4 188 118 253 126" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-2-reqEx9)"/>
+    <circle cx="34" cy="91" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="95" font-size="12" text-anchor="middle" fill="currentColor">P2</text>
+    <path d="M54 84 C125 64 188 40 253 48" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-2-reqEx9)"/>
+    <circle cx="34" cy="151" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="155" font-size="12" text-anchor="middle" fill="currentColor">P3</text>
+    <path d="M267 62 C237 88 122 54 55 37" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-2-allocEx9)"/>
+    <path d="M290 62 C237 96 122 58 55 40" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-2-allocEx9)"/>
+    <path d="M313 62 C237 104 122 122 55 103" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-2-allocEx9)"/>
+    <path d="M267 140 C237 166 122 114 55 97" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-2-allocEx9)"/>
+    <path d="M290 140 C237 174 122 178 55 160" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-2-allocEx9)"/>
+  </svg>
+  <figcaption>蓝色为分配边，棕色为申请边，空心圆表示尚未分配的资源实例。</figcaption>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>例 4 · PPT 第 257 页</strong>
+  <svg viewBox="0 0 340 248" role="img" aria-label="例 4 · PPT 第 257 页">
+    <defs>
+      <marker id="deadlock-detection-174-3-allocEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#4D85D4"/>
+      </marker>
+      <marker id="deadlock-detection-174-3-reqEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C18845"/>
+      </marker>
+    </defs>
+    <rect x="253" y="41" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="34" font-size="12" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="267" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <rect x="253" y="119" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="112" font-size="12" text-anchor="middle" fill="currentColor">R2</text>
+    <circle cx="267" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <rect x="253" y="197" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="190" font-size="12" text-anchor="middle" fill="currentColor">R3</text>
+    <circle cx="267" cy="218" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="218" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="34" cy="31" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="35" font-size="12" text-anchor="middle" fill="currentColor">P1</text>
+    <path d="M54 24 C125 4 188 40 253 48" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-3-reqEx9)"/>
+    <circle cx="34" cy="91" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="95" font-size="12" text-anchor="middle" fill="currentColor">P2</text>
+    <path d="M54 84 C125 64 188 118 253 126" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-3-reqEx9)"/>
+    <circle cx="34" cy="151" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="155" font-size="12" text-anchor="middle" fill="currentColor">P3</text>
+    <path d="M54 144 C125 124 188 196 253 204" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-3-reqEx9)"/>
+    <path d="M267 62 C237 88 122 114 55 97" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-3-allocEx9)"/>
+    <path d="M267 140 C237 166 122 174 55 157" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-3-allocEx9)"/>
+    <path d="M267 218 C237 244 122 54 55 37" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-3-allocEx9)"/>
+    <path d="M290 218 C237 252 122 118 55 100" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-3-allocEx9)"/>
+  </svg>
+  <figcaption>蓝色为分配边，棕色为申请边，空心圆表示尚未分配的资源实例。</figcaption>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>2014—2015 学年 A 卷简答题 4</strong>
+  <svg viewBox="0 0 340 248" role="img" aria-label="2014—2015 学年 A 卷简答题 4">
+    <defs>
+      <marker id="deadlock-detection-174-4-allocEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#4D85D4"/>
+      </marker>
+      <marker id="deadlock-detection-174-4-reqEx9" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#C18845"/>
+      </marker>
+    </defs>
+    <rect x="253" y="41" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="34" font-size="12" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="267" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="62" r="5" fill="#4D85D4" stroke="#888888"/>
+    <rect x="253" y="119" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="112" font-size="12" text-anchor="middle" fill="currentColor">R2</text>
+    <circle cx="267" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="140" r="5" fill="#4D85D4" stroke="#888888"/>
+    <rect x="253" y="197" width="77" height="42" rx="4" fill="#888888" fill-opacity=".06" stroke="#888888"/>
+    <text x="291" y="190" font-size="12" text-anchor="middle" fill="currentColor">R3</text>
+    <circle cx="267" cy="218" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="290" cy="218" r="5" fill="#4D85D4" stroke="#888888"/>
+    <circle cx="313" cy="218" r="5" fill="none" stroke="#888888"/>
+    <circle cx="34" cy="31" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="35" font-size="12" text-anchor="middle" fill="currentColor">P1</text>
+    <path d="M54 24 C125 4 188 40 253 48" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-4-reqEx9)"/>
+    <circle cx="34" cy="91" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="95" font-size="12" text-anchor="middle" fill="currentColor">P2</text>
+    <path d="M54 84 C125 64 188 118 253 126" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-4-reqEx9)"/>
+    <circle cx="34" cy="151" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="155" font-size="12" text-anchor="middle" fill="currentColor">P3</text>
+    <circle cx="34" cy="211" r="22" fill="#4D85D4" fill-opacity=".12" stroke="#4D85D4"/>
+    <text x="34" y="215" font-size="12" text-anchor="middle" fill="currentColor">P4</text>
+    <path d="M54 204 C125 184 188 196 253 204" stroke="#C18845" stroke-width="1.5" fill="none" marker-end="url(#deadlock-detection-174-4-reqEx9)"/>
+    <path d="M267 62 C237 88 122 114 55 97" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-4-allocEx9)"/>
+    <path d="M290 62 C237 96 122 178 55 160" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-4-allocEx9)"/>
+    <path d="M267 140 C237 166 122 54 55 37" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-4-allocEx9)"/>
+    <path d="M290 140 C237 174 122 238 55 220" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-4-allocEx9)"/>
+    <path d="M267 218 C237 244 122 54 55 37" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-4-allocEx9)"/>
+    <path d="M290 218 C237 252 122 178 55 160" stroke="#4D85D4" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-174-4-allocEx9)"/>
+  </svg>
+  <figcaption>蓝色为分配边，棕色为申请边，空心圆表示尚未分配的资源实例。</figcaption>
+</figure>
+</div>
+</div>
+
 ### 四道课件例题总结
 
 | 例题 | 初始空闲资源 | 化简顺序 | 结论 |
@@ -124,6 +328,34 @@ kind: knowledge
 
 这是本节最重要的概念辨析。
 
+<figure class="lesson-visual">
+  <strong>单实例资源</strong>
+  <svg viewBox="0 0 160 150" role="img" aria-label="单实例资源">
+    <defs>
+      <marker id="deadlock-detection-261-0-cycle9a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <circle cx="80" cy="19" r="16" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="80" y="23" font-size="10" text-anchor="middle" fill="currentColor">P1</text>
+    <circle cx="80" cy="130" r="16" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="80" y="134" font-size="10" text-anchor="middle" fill="currentColor">P2</text>
+    <rect x="8" y="54" width="33" height="42" fill="#888888" fill-opacity=".07" stroke="#888888"/>
+    <text x="24.5" y="66" font-size="10" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="24.5" cy="81" r="4" fill="#4D85D4"/>
+    <rect x="119" y="54" width="33" height="42" fill="#888888" fill-opacity=".07" stroke="#888888"/>
+    <text x="135.5" y="66" font-size="10" text-anchor="middle" fill="currentColor">R2</text>
+    <circle cx="135.5" cy="81" r="4" fill="#4D85D4"/>
+    <g stroke="#8191A3" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-261-0-cycle9a)">
+      <path d="M25 81 Q24 24 65 19"/>
+      <path d="M96 19 Q135 25 135 54"/>
+      <path d="M135 81 Q135 130 96 130"/>
+      <path d="M64 130 Q24 130 24 96"/>
+    </g>
+  </svg>
+  <figcaption>单实例资源图。有环时，进程互相等待。</figcaption>
+</figure>
+
 如果 P1 持有 R1 并等待 R2，P2 持有 R2 并等待 R1，从边的方向就能看出一个环。若 R1、R2 各只有一个实例，两者都无法继续；若 R2 还有空闲实例，则可以分配给 P1，让它先完成并释放 R1。
 
 | 情况 | 结论 |
@@ -131,6 +363,36 @@ kind: knowledge
 | 资源分配图无环 | 一定没有资源死锁 |
 | 每类资源只有一个实例，且存在环路 | 一定发生死锁 |
 | 存在多实例资源，且存在环路 | 可能发生死锁，需要进一步化简 |
+
+<figure class="lesson-visual">
+  <strong>多实例资源</strong>
+  <svg viewBox="0 0 160 150" role="img" aria-label="多实例资源">
+    <defs>
+      <marker id="deadlock-detection-285-0-cycle9b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6Z" fill="#8191A3"/>
+      </marker>
+    </defs>
+    <circle cx="80" cy="19" r="16" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="80" y="23" font-size="10" text-anchor="middle" fill="currentColor">P1</text>
+    <circle cx="80" cy="130" r="16" fill="#4D85D4" fill-opacity=".14" stroke="#4D85D4"/>
+    <text x="80" y="134" font-size="10" text-anchor="middle" fill="currentColor">P2</text>
+    <rect x="8" y="54" width="33" height="42" fill="#888888" fill-opacity=".07" stroke="#888888"/>
+    <text x="24.5" y="66" font-size="10" text-anchor="middle" fill="currentColor">R1</text>
+    <circle cx="18" cy="81" r="4" fill="#4D85D4"/>
+    <rect x="119" y="54" width="33" height="42" fill="#888888" fill-opacity=".07" stroke="#888888"/>
+    <text x="135.5" y="66" font-size="10" text-anchor="middle" fill="currentColor">R2</text>
+    <circle cx="129" cy="81" r="4" fill="#4D85D4"/>
+    <circle cx="142" cy="81" r="4" fill="none" stroke="#29966D" stroke-width="2"/>
+    <g stroke="#8191A3" stroke-width="1.4" fill="none" marker-end="url(#deadlock-detection-285-0-cycle9b)">
+      <path d="M18 81 Q24 24 65 19"/>
+      <path d="M96 19 Q135 25 135 54"/>
+      <path d="M129 81 Q135 130 96 130"/>
+      <path d="M64 130 Q24 130 24 96"/>
+    </g>
+    <text x="80" y="75" font-size="9" text-anchor="middle" fill="#29966D">R2尚有空闲</text>
+  </svg>
+  <figcaption>多实例资源图。R2 仍有一个空闲实例，环可能被打破。</figcaption>
+</figure>
 
 对于一般的资源分配图，存在环路是死锁的必要条件，但不是充分条件。
 

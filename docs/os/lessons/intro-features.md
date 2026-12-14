@@ -77,7 +77,44 @@ Asynchronism
 
 ### 并发与并行的区别
 
-横轴为时间。不同颜色代表不同任务。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 218" role="img" aria-label="横轴为时间。不同颜色代表不同任务。">
+    <text x="7" y="18" font-size="13" font-weight="bold" fill="currentColor">并发（Concurrency）</text>
+    <text x="7" y="48" font-size="11" fill="currentColor">CPU</text>
+    <rect x="48" y="29" width="29" height="28" rx="3" fill="#4D85D4"/>
+    <text x="62.5" y="47" text-anchor="middle" font-size="11" fill="white">A</text>
+    <rect x="79" y="29" width="29" height="28" rx="3" fill="#29966D"/>
+    <text x="93.5" y="47" text-anchor="middle" font-size="11" fill="white">B</text>
+    <rect x="110" y="29" width="29" height="28" rx="3" fill="#9270C2"/>
+    <text x="124.5" y="47" text-anchor="middle" font-size="11" fill="white">C</text>
+    <rect x="141" y="29" width="29" height="28" rx="3" fill="#4D85D4"/>
+    <text x="155.5" y="47" text-anchor="middle" font-size="11" fill="white">A</text>
+    <rect x="172" y="29" width="29" height="28" rx="3" fill="#29966D"/>
+    <text x="186.5" y="47" text-anchor="middle" font-size="11" fill="white">B</text>
+    <rect x="203" y="29" width="29" height="28" rx="3" fill="#9270C2"/>
+    <text x="217.5" y="47" text-anchor="middle" font-size="11" fill="white">C</text>
+    <rect x="234" y="29" width="29" height="28" rx="3" fill="#4D85D4"/>
+    <text x="248.5" y="47" text-anchor="middle" font-size="11" fill="white">A</text>
+    <rect x="265" y="29" width="29" height="28" rx="3" fill="#29966D"/>
+    <text x="279.5" y="47" text-anchor="middle" font-size="11" fill="white">B</text>
+    <rect x="296" y="29" width="29" height="28" rx="3" fill="#9270C2"/>
+    <text x="310.5" y="47" text-anchor="middle" font-size="11" fill="white">C</text>
+    <text x="48" y="75" font-size="11" fill="currentColor">微观交替执行，宏观同时推进</text>
+    <line x1="7" y1="87" x2="330" y2="87" stroke="currentColor" opacity=".15"/>
+    <text x="7" y="109" font-size="13" font-weight="bold" fill="currentColor">并行（Parallelism）</text>
+    <text x="7" y="139" font-size="10" fill="currentColor">CPU 1</text>
+    <rect x="48" y="124" width="277" height="20" rx="3" fill="#4D85D4"/>
+    <text x="186" y="138" text-anchor="middle" font-size="11" fill="white">A</text>
+    <text x="7" y="164" font-size="10" fill="currentColor">CPU 2</text>
+    <rect x="48" y="149" width="277" height="20" rx="3" fill="#29966D"/>
+    <text x="186" y="163" text-anchor="middle" font-size="11" fill="white">B</text>
+    <text x="7" y="189" font-size="10" fill="currentColor">CPU 3</text>
+    <rect x="48" y="174" width="277" height="20" rx="3" fill="#9270C2"/>
+    <text x="186" y="188" text-anchor="middle" font-size="11" fill="white">C</text>
+    <text x="48" y="209" font-size="11" fill="currentColor">多个CPU核心在同一时刻执行任务</text>
+  </svg>
+  <figcaption>横轴为时间。不同颜色代表不同任务。</figcaption>
+</figure>
 
 | 比较项 | 并发 | 并行 |
 |---|---|---|
@@ -118,9 +155,48 @@ Asynchronism
 
 一段时间内只允许一个进程占用资源，其他进程必须等待。
 
+<figure class="lesson-visual">
+  <strong>互斥共享方式</strong>
+  <svg viewBox="0 0 320 107" role="img" aria-label="互斥共享方式">
+    <rect x="5" y="5" width="82" height="27" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".5"/>
+    <text x="46" y="22" text-anchor="middle" font-size="11" fill="currentColor">进程 A</text>
+    <path d="M87 18 L221 52" stroke="#29966D" stroke-width="2" stroke-dasharray="" fill="none"/>
+    <rect x="5" y="39" width="82" height="27" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".5"/>
+    <text x="46" y="56" text-anchor="middle" font-size="11" fill="currentColor">进程 B</text>
+    <path d="M87 52 L221 52" stroke="#888888" stroke-width="1.3" stroke-dasharray="4 4" fill="none"/>
+    <rect x="5" y="73" width="82" height="27" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".5"/>
+    <text x="46" y="90" text-anchor="middle" font-size="11" fill="currentColor">进程 C</text>
+    <path d="M87 86 L221 52" stroke="#888888" stroke-width="1.3" stroke-dasharray="4 4" fill="none"/>
+    <rect x="222" y="30" width="92" height="45" rx="5" fill="#29966D" fill-opacity=".13" stroke="#29966D"/>
+    <text x="268" y="48" text-anchor="middle" font-size="12" fill="currentColor">打印机</text>
+    <text x="268" y="64" text-anchor="middle" font-size="10" fill="#29966D">A 正在使用</text>
+    <text x="139" y="89" font-size="10" fill="currentColor" opacity=".65">B、C 等待</text>
+  </svg>
+  <figcaption>互斥共享：A 使用打印机时，B 和 C 等待。</figcaption>
+</figure>
+
 同时访问方式
 
 多个进程可以在同一时间段内访问资源，微观上也可能是交替访问。
+
+<figure class="lesson-visual">
+  <strong>同时访问方式</strong>
+  <svg viewBox="0 0 320 107" role="img" aria-label="同时访问方式">
+    <rect x="5" y="5" width="82" height="27" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".5"/>
+    <text x="46" y="22" text-anchor="middle" font-size="11" fill="currentColor">进程 A</text>
+    <path d="M87 18 L221 52" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <rect x="5" y="39" width="82" height="27" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".5"/>
+    <text x="46" y="56" text-anchor="middle" font-size="11" fill="currentColor">进程 B</text>
+    <path d="M87 52 L221 52" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <rect x="5" y="73" width="82" height="27" rx="4" fill="#888888" fill-opacity=".12" stroke="#888888" stroke-opacity=".5"/>
+    <text x="46" y="90" text-anchor="middle" font-size="11" fill="currentColor">进程 C</text>
+    <path d="M87 86 L221 52" stroke="#4D85D4" stroke-width="1.5" fill="none"/>
+    <rect x="222" y="30" width="92" height="45" rx="5" fill="#4D85D4" fill-opacity=".13" stroke="#4D85D4"/>
+    <text x="268" y="48" text-anchor="middle" font-size="12" fill="currentColor">共享资源</text>
+    <text x="268" y="64" text-anchor="middle" font-size="10" fill="currentColor">DLL 代码等</text>
+  </svg>
+  <figcaption>同时访问：A、B、C 都能在同一时间段使用共享资源。</figcaption>
+</figure>
 
 | 共享方式 | 典型资源 |
 |---|---|
@@ -152,22 +228,18 @@ Asynchronism
 
 ### 虚拟处理机——时分复用
 
-**进程 A**
-
-逻辑 CPU
-
-**进程 B**
-
-逻辑 CPU
-
-**进程 C**
-
-逻辑 CPU
-
-**操作系统调度**
-时分复用
-
-**一个物理 CPU**
+<figure class="lesson-visual lesson-flow">
+  <div class="lesson-flow-row">
+    <div class="lesson-flow-node"><strong>进程 A</strong><small>逻辑 CPU</small></div>
+    <div class="lesson-flow-node"><strong>进程 B</strong><small>逻辑 CPU</small></div>
+    <div class="lesson-flow-node"><strong>进程 C</strong><small>逻辑 CPU</small></div>
+  </div>
+  <svg viewBox="0 0 300 22" aria-hidden="true"><path d="M50 0 V12 H250 V0 M150 0 V22" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/></svg>
+  <div class="lesson-flow-node lesson-flow-focus"><strong>操作系统调度</strong><small>时分复用</small></div>
+  <div class="lesson-flow-arrow"><span aria-hidden="true">↓</span></div>
+  <div class="lesson-flow-node"><strong>一个物理 CPU</strong></div>
+  <figcaption>多个进程通过时分复用轮流使用同一个物理 CPU。</figcaption>
+</figure>
 
 不同进程轮流占用物理CPU，形成多个逻辑处理机的效果。
 
@@ -251,10 +323,32 @@ $$
 
 由于资源有限，进程通常以“执行—暂停—继续执行”的方式向前推进，具体的执行速度和执行时机不可预知，这就是异步性。
 
-执行
-暂停或等待
-
 两次运行的有效执行时间相同，但资源等待时间和调度时机不同，导致完成时间不同。
+
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 114" role="img" aria-label="蓝色表示执行，灰色表示等待。同一程序的两次运行可以有不同的执行和等待时序。">
+    <text x="5" y="16" font-size="11" font-weight="bold" fill="currentColor">同一个程序的两次运行</text>
+    <text x="50" y="45" font-size="10" text-anchor="end" fill="currentColor">运行1</text>
+    <rect x="58" y="29" width="270" height="24" rx="3" fill="#888888" fill-opacity=".13"/>
+    <rect x="58" y="29" width="59" height="24" rx="3" fill="#4D85D4"/>
+    <text x="88" y="45" font-size="10" text-anchor="middle" fill="white">执行</text>
+    <rect x="178" y="29" width="59" height="24" rx="3" fill="#4D85D4"/>
+    <text x="208" y="45" font-size="10" text-anchor="middle" fill="white">执行</text>
+    <rect x="298" y="29" width="29" height="24" rx="3" fill="#4D85D4"/>
+    <text x="313" y="45" font-size="10" text-anchor="middle" fill="white">执行</text>
+    <text x="50" y="80" font-size="10" text-anchor="end" fill="currentColor">运行2</text>
+    <rect x="58" y="64" width="210" height="24" rx="3" fill="#888888" fill-opacity=".13"/>
+    <rect x="58" y="64" width="29" height="24" rx="3" fill="#4D85D4"/>
+    <text x="73" y="80" font-size="10" text-anchor="middle" fill="white">执行</text>
+    <rect x="118" y="64" width="89" height="24" rx="3" fill="#4D85D4"/>
+    <text x="163" y="80" font-size="10" text-anchor="middle" fill="white">执行</text>
+    <rect x="238" y="64" width="29" height="24" rx="3" fill="#4D85D4"/>
+    <text x="253" y="80" font-size="10" text-anchor="middle" fill="white">执行</text>
+    <line x1="58" y1="96" x2="328" y2="96" stroke="currentColor" opacity=".4"/>
+    <text x="328" y="110" text-anchor="end" font-size="10" fill="currentColor">时间 t</text>
+  </svg>
+  <figcaption>蓝色表示执行，灰色表示等待。同一程序的两次运行可以有不同的执行和等待时序。</figcaption>
+</figure>
 
 导致进程暂停的典型原因包括时间片用完、等待 I/O、等待其他进程释放资源等。
 
@@ -427,7 +521,39 @@ $$
 
 没有明确的程序结构划分，设计者主要关注功能实现与执行效率。
 
-代码之间存在复杂的依赖和跳转关系。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 145" role="img" aria-label="代码之间存在复杂的依赖和跳转关系。">
+    <rect x="15" y="5" width="300" height="132" rx="6" fill="#888888" fill-opacity=".08" stroke="#888888" stroke-opacity=".5"/>
+    <line x1="46" y1="31" x2="163" y2="25" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="46" y1="31" x2="279" y2="40" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="46" y1="31" x2="65" y2="104" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="46" y1="31" x2="178" y2="94" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="46" y1="31" x2="270" y2="116" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="163" y1="25" x2="279" y2="40" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="163" y1="25" x2="65" y2="104" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="163" y1="25" x2="178" y2="94" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="163" y1="25" x2="270" y2="116" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="279" y1="40" x2="65" y2="104" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="279" y1="40" x2="178" y2="94" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="279" y1="40" x2="270" y2="116" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="65" y1="104" x2="178" y2="94" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="65" y1="104" x2="270" y2="116" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <line x1="178" y1="94" x2="270" y2="116" stroke="#B76A57" stroke-width="1.4" opacity=".55"/>
+    <circle cx="46" cy="31" r="17" fill="#D1D5DB" stroke="#888888"/>
+    <text x="46" y="35" text-anchor="middle" font-size="11" fill="#28303B">S1</text>
+    <circle cx="163" cy="25" r="17" fill="#D1D5DB" stroke="#888888"/>
+    <text x="163" y="29" text-anchor="middle" font-size="11" fill="#28303B">S2</text>
+    <circle cx="279" cy="40" r="17" fill="#D1D5DB" stroke="#888888"/>
+    <text x="279" y="44" text-anchor="middle" font-size="11" fill="#28303B">S3</text>
+    <circle cx="65" cy="104" r="17" fill="#D1D5DB" stroke="#888888"/>
+    <text x="65" y="108" text-anchor="middle" font-size="11" fill="#28303B">S4</text>
+    <circle cx="178" cy="94" r="17" fill="#D1D5DB" stroke="#888888"/>
+    <text x="178" y="98" text-anchor="middle" font-size="11" fill="#28303B">S5</text>
+    <circle cx="270" cy="116" r="17" fill="#D1D5DB" stroke="#888888"/>
+    <text x="270" y="120" text-anchor="middle" font-size="11" fill="#28303B">S6</text>
+  </svg>
+  <figcaption>代码之间存在复杂的依赖和跳转关系。</figcaption>
+</figure>
 
 这种结构的问题是修改一处代码可能影响其他大量代码，系统庞大杂乱，难以保证正确性。
 
@@ -625,6 +751,36 @@ Kernel（内核）是操作系统中最接近硬件的核心部分，通常常�
   <div class="lesson-step" data-step><p>文件服务进程把数据或结果以消息交回微内核。</p></div>
   <div class="lesson-step" data-step><p>微内核把结果交给请求进程，进程继续执行。</p></div>
 </div>
+
+<figure class="lesson-visual">
+  <strong>文件请求和结果通过微内核转发</strong>
+  <svg viewBox="0 0 330 220" role="img" aria-label="文件请求和结果通过微内核转发">
+    <rect x="3" y="3" width="324" height="126" rx="5" fill="#888888" fill-opacity=".06"/>
+    <text x="12" y="18" font-size="10" fill="currentColor">用户态</text>
+    <rect x="10" y="35" width="130" height="55" rx="5" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4" stroke-width="1"/>
+    <text x="75" y="58" text-anchor="middle" font-size="12" fill="currentColor">用户进程</text>
+    <text x="75" y="76" text-anchor="middle" font-size="10" fill="currentColor">Client</text>
+    <rect x="190" y="35" width="130" height="55" rx="5" fill="#29966D" fill-opacity=".3" stroke="#29966D" stroke-width="2"/>
+    <text x="255" y="58" text-anchor="middle" font-size="12" fill="currentColor">文件服务进程</text>
+    <text x="255" y="76" text-anchor="middle" font-size="10" fill="currentColor">Server</text>
+    <line x1="0" y1="129" x2="330" y2="129" stroke="currentColor" stroke-dasharray="4 4" opacity=".45"/>
+    <text x="10" y="142" font-size="10" fill="currentColor">内核态</text>
+    <rect x="10" y="160" width="310" height="45" rx="5" fill="#7296CC" fill-opacity=".12" stroke="#7296CC" stroke-width="1"/>
+    <text x="165" y="187" text-anchor="middle" font-size="12" fill="currentColor">Microkernel</text>
+    <path d="M65 90 V160 m-4 -6 l4 6 l4 -6" fill="none" stroke="#888888" stroke-width="1.2" opacity="0.35"/>
+    <circle cx="57" cy="115" r="8" fill="#888888" fill-opacity="0.5"/>
+    <text x="57" y="118.5" text-anchor="middle" font-size="10" fill="white">1</text>
+    <path d="M245 160 V90 m-4 6 l4 -6 l4 6" fill="none" stroke="#4D85D4" stroke-width="2.6" opacity="1"/>
+    <circle cx="234" cy="115" r="8" fill="#4D85D4" fill-opacity="1"/>
+    <text x="234" y="118.5" text-anchor="middle" font-size="10" fill="white">2</text>
+    <path d="M265 90 V160 m-4 -6 l4 6 l4 -6" fill="none" stroke="#888888" stroke-width="1.2" opacity="0.35"/>
+    <circle cx="277" cy="115" r="8" fill="#888888" fill-opacity="0.5"/>
+    <text x="277" y="118.5" text-anchor="middle" font-size="10" fill="white">3</text>
+    <path d="M85 160 V90 m-4 6 l4 -6 l4 6" fill="none" stroke="#888888" stroke-width="1.2" opacity="0.35"/>
+    <circle cx="97" cy="115" r="8" fill="#888888" fill-opacity="0.5"/>
+    <text x="97" y="118.5" text-anchor="middle" font-size="10" fill="white">4</text>
+  </svg>
+</figure>
 
 在传统内核结构中，内核中的不同功能模块通常可以直接通过函数调用协作。
 

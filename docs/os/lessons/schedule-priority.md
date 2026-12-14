@@ -59,7 +59,45 @@ kind: knowledge
 
 C 执行结束后，重新比较就绪队列中各进程的优先级，依次执行 B、A、D。
 
-同一组进程在两种调度方式下的甘特图。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 340 150" role="img" aria-label="同一组进程在两种调度方式下的甘特图。">
+    <text x="8" y="13" font-size="12" font-weight="bold" fill="currentColor">非抢占式</text>
+    <rect x="14" y="22" width="130" height="29" rx="2" fill="#4D85D4"/>
+    <text x="79" y="41" text-anchor="middle" font-size="12" fill="white">A</text>
+    <text x="14" y="65" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+    <rect x="144" y="22" width="52" height="29" rx="2" fill="#9270C2"/>
+    <text x="170" y="41" text-anchor="middle" font-size="12" fill="white">C</text>
+    <text x="144" y="65" text-anchor="middle" font-size="11" fill="currentColor">5</text>
+    <rect x="196" y="22" width="78" height="29" rx="2" fill="#29966D"/>
+    <text x="235" y="41" text-anchor="middle" font-size="12" fill="white">B</text>
+    <text x="196" y="65" text-anchor="middle" font-size="11" fill="currentColor">7</text>
+    <rect x="274" y="22" width="52" height="29" rx="2" fill="#C18845"/>
+    <text x="300" y="41" text-anchor="middle" font-size="12" fill="white">D</text>
+    <text x="274" y="65" text-anchor="middle" font-size="11" fill="currentColor">10</text>
+    <text x="326" y="65" font-size="11" text-anchor="middle" fill="currentColor">12</text>
+    <text x="8" y="86" font-size="12" font-weight="bold" fill="currentColor">抢占式</text>
+    <rect x="14" y="95" width="26" height="29" rx="2" fill="#4D85D4"/>
+    <text x="27" y="114" text-anchor="middle" font-size="12" fill="white">A</text>
+    <text x="14" y="138" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+    <rect x="40" y="95" width="26" height="29" rx="2" fill="#29966D"/>
+    <text x="53" y="114" text-anchor="middle" font-size="12" fill="white">B</text>
+    <text x="40" y="138" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+    <rect x="66" y="95" width="52" height="29" rx="2" fill="#9270C2"/>
+    <text x="92" y="114" text-anchor="middle" font-size="12" fill="white">C</text>
+    <text x="66" y="138" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+    <rect x="118" y="95" width="52" height="29" rx="2" fill="#29966D"/>
+    <text x="144" y="114" text-anchor="middle" font-size="12" fill="white">B</text>
+    <text x="118" y="138" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+    <rect x="170" y="95" width="104" height="29" rx="2" fill="#4D85D4"/>
+    <text x="222" y="114" text-anchor="middle" font-size="12" fill="white">A</text>
+    <text x="170" y="138" text-anchor="middle" font-size="11" fill="currentColor">6</text>
+    <rect x="274" y="95" width="52" height="29" rx="2" fill="#C18845"/>
+    <text x="300" y="114" text-anchor="middle" font-size="12" fill="white">D</text>
+    <text x="274" y="138" text-anchor="middle" font-size="11" fill="currentColor">10</text>
+    <text x="326" y="138" font-size="11" text-anchor="middle" fill="currentColor">12</text>
+  </svg>
+  <figcaption>同一组进程在两种调度方式下的甘特图。</figcaption>
+</figure>
 
 ### 计算周转时间与带权周转时间
 
@@ -115,7 +153,50 @@ C 执行结束后，重新比较就绪队列中各进程的优先级，依次执
 
 对应 PPT 第201～202页，了解即可。
 
-依据PPT第202页简化重绘：按照优先级组织多个线程队列，优先选择最高的非空队列。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 330 175" role="img" aria-label="依据PPT第202页简化重绘：按照优先级组织多个线程队列，优先选择最高的非空队列。">
+    <rect x="70" y="9" width="78" height="76" fill="#4D85D4" fill-opacity=".18" stroke="#4D85D4"/>
+    <rect x="70" y="85" width="78" height="69" fill="#29966D" fill-opacity=".15" stroke="#29966D"/>
+    <rect x="70" y="154" width="78" height="12" fill="#888888" fill-opacity=".15" stroke="#888888"/>
+    <path d="M70 14 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 24 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 34 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 44 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 54 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 64 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 74 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 84 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 94 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 104 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 114 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 124 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 134 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 144 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <path d="M70 154 H148" stroke="currentColor" stroke-opacity=".13"/>
+    <text x="60" y="17" font-size="10" text-anchor="end" fill="currentColor">31</text>
+    <text x="60" y="46" font-size="10" text-anchor="end" fill="currentColor">25</text>
+    <text x="60" y="82" font-size="10" text-anchor="end" fill="currentColor">16</text>
+    <text x="60" y="122" font-size="10" text-anchor="end" fill="currentColor">8</text>
+    <text x="60" y="150" font-size="10" text-anchor="end" fill="currentColor">1</text>
+    <text x="60" y="165" font-size="10" text-anchor="end" fill="currentColor">0</text>
+    <path d="M148 42 H195" stroke="#8191A3"/>
+    <circle cx="176" cy="42" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <path d="M148 67 H225" stroke="#8191A3"/>
+    <circle cx="176" cy="67" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <circle cx="206" cy="67" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <path d="M148 116 H285" stroke="#8191A3"/>
+    <circle cx="176" cy="116" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <circle cx="206" cy="116" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <circle cx="236" cy="116" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <circle cx="266" cy="116" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <path d="M148 145 H225" stroke="#8191A3"/>
+    <circle cx="176" cy="145" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <circle cx="206" cy="145" r="9" fill="#888888" fill-opacity=".13" stroke="#8191A3"/>
+    <text x="197" y="25" font-size="11" fill="#4D85D4">下一执行线程</text>
+    <path d="M211 30 L186 38" stroke="#4D85D4" stroke-width="1.5"/>
+  </svg>
+  <figcaption>依据PPT第202页简化重绘：按照优先级组织多个线程队列，优先选择最高的非空队列。</figcaption>
+</figure>
 
 课件介绍的 Windows 2000 支持32级线程优先级：
 
@@ -186,6 +267,58 @@ L 仍有可能在 M 执行结束后继续运行并释放锁。因此，优先级
 解决思想：**当高优先级进程等待低优先级进程持有的锁时，临时提高持锁进程的优先级。**
 
 具体过程为：H 请求锁并阻塞，L 临时继承 H 的优先级，M 无法再抢占 L。L 尽快完成临界区操作并释放锁，随后恢复原优先级，H 获得锁后继续运行。
+
+<figure class="lesson-visual">
+  <strong>不使用优先级继承：H 等待 6 个时间单位</strong>
+  <svg viewBox="0 0 340 103" role="img" aria-label="不使用优先级继承：H 等待 6 个时间单位">
+    <rect x="14" y="17" width="68" height="33" rx="2" fill="#29966D" opacity="1"/>
+    <text x="48" y="38" text-anchor="middle" font-size="13" fill="currentColor">L</text>
+    <rect x="82" y="17" width="102" height="33" rx="2" fill="#C18845" opacity="1"/>
+    <text x="133" y="38" text-anchor="middle" font-size="13" fill="currentColor">M</text>
+    <rect x="184" y="17" width="68" height="33" rx="2" fill="#29966D" opacity="1"/>
+    <text x="218" y="38" text-anchor="middle" font-size="13" fill="currentColor">L</text>
+    <rect x="252" y="17" width="68" height="33" rx="2" fill="#4D85D4" opacity="1"/>
+    <text x="286" y="38" text-anchor="middle" font-size="13" fill="currentColor">H</text>
+    <text x="14" y="65" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="48" y="65" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="82" y="65" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="116" y="65" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="150" y="65" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <text x="184" y="65" font-size="10" text-anchor="middle" fill="currentColor">5</text>
+    <text x="218" y="65" font-size="10" text-anchor="middle" fill="currentColor">6</text>
+    <text x="252" y="65" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <text x="286" y="65" font-size="10" text-anchor="middle" fill="currentColor">8</text>
+    <text x="320" y="65" font-size="10" text-anchor="middle" fill="currentColor">9</text>
+    <path d="M320 7 V74" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <rect x="48" y="79" width="204" height="16" rx="3" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="150" y="90" font-size="10" text-anchor="middle" fill="currentColor">H 等待锁</text>
+  </svg>
+</figure>
+
+<figure class="lesson-visual">
+  <strong>使用优先级继承：H 等待 3 个时间单位</strong>
+  <svg viewBox="0 0 340 103" role="img" aria-label="使用优先级继承：H 等待 3 个时间单位">
+    <rect x="14" y="17" width="136" height="33" rx="2" fill="#29966D" opacity="1"/>
+    <text x="82" y="38" text-anchor="middle" font-size="13" fill="currentColor">L</text>
+    <rect x="150" y="17" width="68" height="33" rx="2" fill="#4D85D4" opacity="1"/>
+    <text x="184" y="38" text-anchor="middle" font-size="13" fill="currentColor">H</text>
+    <rect x="218" y="17" width="102" height="33" rx="2" fill="#C18845" opacity="1"/>
+    <text x="269" y="38" text-anchor="middle" font-size="13" fill="currentColor">M</text>
+    <text x="14" y="65" font-size="10" text-anchor="middle" fill="currentColor">0</text>
+    <text x="48" y="65" font-size="10" text-anchor="middle" fill="currentColor">1</text>
+    <text x="82" y="65" font-size="10" text-anchor="middle" fill="currentColor">2</text>
+    <text x="116" y="65" font-size="10" text-anchor="middle" fill="currentColor">3</text>
+    <text x="150" y="65" font-size="10" text-anchor="middle" fill="currentColor">4</text>
+    <text x="184" y="65" font-size="10" text-anchor="middle" fill="currentColor">5</text>
+    <text x="218" y="65" font-size="10" text-anchor="middle" fill="currentColor">6</text>
+    <text x="252" y="65" font-size="10" text-anchor="middle" fill="currentColor">7</text>
+    <text x="286" y="65" font-size="10" text-anchor="middle" fill="currentColor">8</text>
+    <text x="320" y="65" font-size="10" text-anchor="middle" fill="currentColor">9</text>
+    <path d="M320 7 V74" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <rect x="48" y="79" width="102" height="16" rx="3" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="99" y="90" font-size="10" text-anchor="middle" fill="currentColor">H 等待锁</text>
+  </svg>
+</figure>
 
 ### 顺着 H、M、L 验证优先级继承
 

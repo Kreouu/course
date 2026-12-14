@@ -426,6 +426,97 @@ mutex.value
 
 假定所有等待者按FIFO顺序获得过桥权限，动画省略实际过桥耗时。
 
+<div class="lesson-lab" data-lesson-steps aria-label="独木桥的三个状态">
+<div class="lesson-controls" hidden>
+  <button type="button" data-previous>上一步</button>
+  <button type="button" data-next>下一步</button>
+  <button type="button" data-play>播放</button>
+  <button type="button" data-reset>重置</button>
+  <output data-progress aria-live="polite"></output>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>空桥</strong>
+  <svg viewBox="0 0 340 193" role="img" aria-label="空桥">
+    <rect x="0" y="48" width="340" height="96" rx="4" fill="#4D85D4" fill-opacity=".16"/>
+    <path d="M0 65 Q18 59 36 65 T72 65 T108 65 T144 65 M196 65 Q214 59 232 65 T268 65 T304 65 T340 65" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 86 Q18 80 36 86 T72 86 T108 86 T144 86 M196 86 Q214 80 232 86 T268 86 T304 86 T340 86" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 107 Q18 101 36 107 T72 107 T108 107 T144 107 M196 107 Q214 101 232 107 T268 107 T304 107 T340 107" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 128 Q18 122 36 128 T72 128 T108 128 T144 128 M196 128 Q214 122 232 128 T268 128 T304 128 T340 128" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <rect x="0" y="4" width="340" height="44" rx="4" fill="#29966D" fill-opacity=".13"/>
+    <rect x="0" y="144" width="340" height="44" rx="4" fill="#29966D" fill-opacity=".13"/>
+    <rect x="145" y="39" width="50" height="113" rx="3" fill="#C18845" fill-opacity=".5" stroke="#C18845"/>
+    <line x1="145" y1="50" x2="195" y2="50" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="64" x2="195" y2="64" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="78" x2="195" y2="78" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="92" x2="195" y2="92" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="106" x2="195" y2="106" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="120" x2="195" y2="120" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="134" x2="195" y2="134" stroke="#9D703E" stroke-opacity=".6"/>
+    <text x="170" y="29" text-anchor="middle" font-size="12" fill="currentColor">北岸 N</text>
+    <text x="170" y="173" text-anchor="middle" font-size="12" fill="currentColor">南岸 S</text>
+    <text x="205" y="100" font-size="11" fill="currentColor">桥上无人</text>
+  </svg>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>由南向北通行</strong>
+  <svg viewBox="0 0 340 193" role="img" aria-label="由南向北通行">
+    <rect x="0" y="48" width="340" height="96" rx="4" fill="#4D85D4" fill-opacity=".16"/>
+    <path d="M0 65 Q18 59 36 65 T72 65 T108 65 T144 65 M196 65 Q214 59 232 65 T268 65 T304 65 T340 65" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 86 Q18 80 36 86 T72 86 T108 86 T144 86 M196 86 Q214 80 232 86 T268 86 T304 86 T340 86" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 107 Q18 101 36 107 T72 107 T108 107 T144 107 M196 107 Q214 101 232 107 T268 107 T304 107 T340 107" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 128 Q18 122 36 128 T72 128 T108 128 T144 128 M196 128 Q214 122 232 128 T268 128 T304 128 T340 128" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <rect x="0" y="4" width="340" height="44" rx="4" fill="#29966D" fill-opacity=".13"/>
+    <rect x="0" y="144" width="340" height="44" rx="4" fill="#29966D" fill-opacity=".13"/>
+    <rect x="145" y="39" width="50" height="113" rx="3" fill="#C18845" fill-opacity=".5" stroke="#C18845"/>
+    <line x1="145" y1="50" x2="195" y2="50" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="64" x2="195" y2="64" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="78" x2="195" y2="78" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="92" x2="195" y2="92" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="106" x2="195" y2="106" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="120" x2="195" y2="120" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="134" x2="195" y2="134" stroke="#9D703E" stroke-opacity=".6"/>
+    <text x="170" y="29" text-anchor="middle" font-size="12" fill="currentColor">北岸 N</text>
+    <text x="170" y="173" text-anchor="middle" font-size="12" fill="currentColor">南岸 S</text>
+    <circle cx="170" cy="88" r="9" fill="#4D85D4"/>
+    <path d="M170 99 V113 M160 106 H180 M170 113 L161 126 M170 113 L179 126" stroke="#4D85D4" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <text x="206" y="101" font-size="11" fill="currentColor">向北通行</text>
+    <path d="M220 86 V59 m-5 7 l5 -7 l5 7" stroke="#4D85D4" stroke-width="1.6" fill="none"/>
+  </svg>
+</figure>
+</div>
+<div class="lesson-step" data-step>
+<figure class="lesson-visual">
+  <strong>由北向南通行</strong>
+  <svg viewBox="0 0 340 193" role="img" aria-label="由北向南通行">
+    <rect x="0" y="48" width="340" height="96" rx="4" fill="#4D85D4" fill-opacity=".16"/>
+    <path d="M0 65 Q18 59 36 65 T72 65 T108 65 T144 65 M196 65 Q214 59 232 65 T268 65 T304 65 T340 65" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 86 Q18 80 36 86 T72 86 T108 86 T144 86 M196 86 Q214 80 232 86 T268 86 T304 86 T340 86" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 107 Q18 101 36 107 T72 107 T108 107 T144 107 M196 107 Q214 101 232 107 T268 107 T304 107 T340 107" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <path d="M0 128 Q18 122 36 128 T72 128 T108 128 T144 128 M196 128 Q214 122 232 128 T268 128 T304 128 T340 128" fill="none" stroke="#4D85D4" opacity=".5"/>
+    <rect x="0" y="4" width="340" height="44" rx="4" fill="#29966D" fill-opacity=".13"/>
+    <rect x="0" y="144" width="340" height="44" rx="4" fill="#29966D" fill-opacity=".13"/>
+    <rect x="145" y="39" width="50" height="113" rx="3" fill="#C18845" fill-opacity=".5" stroke="#C18845"/>
+    <line x1="145" y1="50" x2="195" y2="50" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="64" x2="195" y2="64" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="78" x2="195" y2="78" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="92" x2="195" y2="92" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="106" x2="195" y2="106" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="120" x2="195" y2="120" stroke="#9D703E" stroke-opacity=".6"/>
+    <line x1="145" y1="134" x2="195" y2="134" stroke="#9D703E" stroke-opacity=".6"/>
+    <text x="170" y="29" text-anchor="middle" font-size="12" fill="currentColor">北岸 N</text>
+    <text x="170" y="173" text-anchor="middle" font-size="12" fill="currentColor">南岸 S</text>
+    <circle cx="170" cy="88" r="9" fill="#4D85D4"/>
+    <path d="M170 99 V113 M160 106 H180 M170 113 L161 126 M170 113 L179 126" stroke="#4D85D4" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <text x="206" y="101" font-size="11" fill="currentColor">向南通行</text>
+    <path d="M220 109 V136 m-5 -7 l5 7 l5 -7" stroke="#4D85D4" stroke-width="1.6" fill="none"/>
+  </svg>
+</figure>
+</div>
+</div>
+
 南向北、北向南两个方向使用完全相同的互斥信号量。
 
 ```c
@@ -779,6 +870,20 @@ while (true) {
 
 练习1 · 前趋关系与 PV 操作
 **有三个进程 A、B、C。要求 A、B 均执行完成后，C 才允许执行。请利用信号量实现同步。**
+
+<figure class="lesson-visual">
+  <strong>有三个进程 A、B、C。要求 A、B 均执行完成后，C 才允许执行。请利用信号量实现同步。</strong>
+  <svg viewBox="0 0 320 108" role="img" aria-label="有三个进程 A、B、C。要求 A、B 均执行完成后，C 才允许执行。请利用信号量实现同步。">
+    <circle cx="55" cy="27" r="22" fill="#4D85D4" fill-opacity=".17" stroke="#4D85D4"/>
+    <text x="55" y="31" text-anchor="middle" font-size="13" fill="currentColor">A</text>
+    <circle cx="55" cy="81" r="22" fill="#4D85D4" fill-opacity=".17" stroke="#4D85D4"/>
+    <text x="55" y="85" text-anchor="middle" font-size="13" fill="currentColor">B</text>
+    <circle cx="255" cy="54" r="22" fill="#4D85D4" fill-opacity=".17" stroke="#4D85D4"/>
+    <text x="255" y="58" text-anchor="middle" font-size="13" fill="currentColor">C</text>
+    <path d="M77 27 L232 51 m-7 -5 l7 5 l-8 3 M77 81 L232 58 m-8 -3 l8 3 l-7 6" stroke="#8191A3" stroke-width="1.5" fill="none"/>
+  </svg>
+  <figcaption>A、B 可以并行，C 必须等到 A 和 B 都已完成。</figcaption>
+</figure>
 
 ??? note "展开讲解或参考解"
 

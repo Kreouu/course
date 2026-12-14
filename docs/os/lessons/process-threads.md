@@ -45,10 +45,55 @@ kind: knowledge
 
 对应课件第 166 页。
 
-进程共享资源
-线程独立资源
-
-依据 PPT 第166页的单线程、多线程进程结构图重绘。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 350 235" role="img" aria-label="线程共享所属进程的资源，同时各自保留程序计数器、寄存器和运行栈。">
+    <text x="85" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">单线程进程</text>
+    <rect x="3" y="26" width="164" height="198" rx="5" fill="#888888" fill-opacity=".05" stroke="#888888"/>
+    <rect x="9" y="35" width="47" height="30" rx="3" fill="#29966D" fill-opacity=".17" stroke="#29966D"/>
+    <text x="32.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">代码</text>
+    <rect x="60" y="35" width="47" height="30" rx="3" fill="#29966D" fill-opacity=".17" stroke="#29966D"/>
+    <text x="83.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">数据</text>
+    <rect x="111" y="35" width="47" height="30" rx="3" fill="#29966D" fill-opacity=".17" stroke="#29966D"/>
+    <text x="134.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">文件</text>
+    <rect x="14" y="80" width="142" height="132" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+    <rect x="22" y="88" width="126" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="85" y="104" text-anchor="middle" font-size="10" fill="currentColor">寄存器</text>
+    <rect x="22" y="118" width="126" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="85" y="134" text-anchor="middle" font-size="10" fill="currentColor">栈</text>
+    <path d="M85 148 q-10 8 0 15 t0 15 t0 15" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <text x="85" y="205" text-anchor="middle" font-size="10" fill="currentColor">T1</text>
+    <text x="265" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">多线程进程</text>
+    <rect x="183" y="26" width="164" height="198" rx="5" fill="#888888" fill-opacity=".05" stroke="#888888"/>
+    <rect x="189" y="35" width="47" height="30" rx="3" fill="#29966D" fill-opacity=".17" stroke="#29966D"/>
+    <text x="212.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">代码</text>
+    <rect x="240" y="35" width="47" height="30" rx="3" fill="#29966D" fill-opacity=".17" stroke="#29966D"/>
+    <text x="263.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">数据</text>
+    <rect x="291" y="35" width="47" height="30" rx="3" fill="#29966D" fill-opacity=".17" stroke="#29966D"/>
+    <text x="314.5" y="54" font-size="10" text-anchor="middle" fill="currentColor">文件</text>
+    <rect x="189" y="80" width="47" height="132" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+    <rect x="192" y="88" width="41" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="212.5" y="104" text-anchor="middle" font-size="10" fill="currentColor">寄存器</text>
+    <rect x="192" y="118" width="41" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="212.5" y="134" text-anchor="middle" font-size="10" fill="currentColor">栈</text>
+    <path d="M212 148 q-10 8 0 15 t0 15 t0 15" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <text x="212" y="205" text-anchor="middle" font-size="10" fill="currentColor">T1</text>
+    <rect x="240" y="80" width="47" height="132" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+    <rect x="243" y="88" width="41" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="263.5" y="104" text-anchor="middle" font-size="10" fill="currentColor">寄存器</text>
+    <rect x="243" y="118" width="41" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="263.5" y="134" text-anchor="middle" font-size="10" fill="currentColor">栈</text>
+    <path d="M263 148 q-10 8 0 15 t0 15 t0 15" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <text x="263" y="205" text-anchor="middle" font-size="10" fill="currentColor">T2</text>
+    <rect x="291" y="80" width="47" height="132" rx="4" fill="#4D85D4" fill-opacity=".08" stroke="#4D85D4"/>
+    <rect x="294" y="88" width="41" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="314.5" y="104" text-anchor="middle" font-size="10" fill="currentColor">寄存器</text>
+    <rect x="294" y="118" width="41" height="25" rx="2" fill="#4D85D4" fill-opacity=".15"/>
+    <text x="314.5" y="134" text-anchor="middle" font-size="10" fill="currentColor">栈</text>
+    <path d="M314 148 q-10 8 0 15 t0 15 t0 15" stroke="#4D85D4" stroke-width="2" fill="none"/>
+    <text x="314" y="205" text-anchor="middle" font-size="10" fill="currentColor">T3</text>
+  </svg>
+  <figcaption>线程共享所属进程的资源，同时各自保留程序计数器、寄存器和运行栈。</figcaption>
+</figure>
 
 ### 哪些资源共享，哪些资源独立？
 
@@ -153,7 +198,72 @@ void func() {
 | 用户级线程 | ULT | 用户空间线程库 |
 | 两者结合 | 混合方式 | 线程库与内核共同管理 |
 
-三种典型映射模型：多对一、一对一、多对多。K 表示内核可调度实体，图中 CPU 调度框不代表只有一颗 CPU。
+<figure class="lesson-visual">
+  <svg viewBox="0 0 345 224" role="img" aria-label="三种典型映射模型：多对一、一对一、多对多。K 表示内核可调度实体，图中 CPU 调度框不代表只有一颗 CPU。">
+    <text x="57" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">用户级线程</text>
+    <rect x="4" y="26" width="106" height="75" rx="4" fill="#4D85D4" fill-opacity=".07" stroke="#4D85D4" stroke-opacity=".5"/>
+    <circle cx="24" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="24" y="51" font-size="9" text-anchor="middle" fill="currentColor">T1</text>
+    <path d="M24 59 L57 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <circle cx="57" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="57" y="51" font-size="9" text-anchor="middle" fill="currentColor">T2</text>
+    <path d="M57 59 L57 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <circle cx="90" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="90" y="51" font-size="9" text-anchor="middle" fill="currentColor">T3</text>
+    <path d="M90 59 L57 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <text x="57" y="90" text-anchor="middle" font-size="10" fill="currentColor">线程库</text>
+    <circle cx="57" cy="136" r="12" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="57" y="140" text-anchor="middle" font-size="9" fill="currentColor">K</text>
+    <path d="M57 148 L57 188" stroke="#8191A3" fill="none"/>
+    <rect x="21" y="188" width="72" height="28" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="57" y="206" text-anchor="middle" font-size="10" fill="currentColor">CPU 调度</text>
+    <text x="172" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">内核支持线程</text>
+    <rect x="119" y="26" width="106" height="75" rx="4" fill="#4D85D4" fill-opacity=".07" stroke="#4D85D4" stroke-opacity=".5"/>
+    <circle cx="139" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="139" y="51" font-size="9" text-anchor="middle" fill="currentColor">T1</text>
+    <path d="M139 59 L139 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <circle cx="172" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="172" y="51" font-size="9" text-anchor="middle" fill="currentColor">T2</text>
+    <path d="M172 59 L172 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <circle cx="205" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="205" y="51" font-size="9" text-anchor="middle" fill="currentColor">T3</text>
+    <path d="M205 59 L205 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <text x="172" y="90" text-anchor="middle" font-size="10" fill="currentColor">应用程序</text>
+    <circle cx="139" cy="136" r="12" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="139" y="140" text-anchor="middle" font-size="9" fill="currentColor">K</text>
+    <path d="M139 148 L172 188" stroke="#8191A3" fill="none"/>
+    <circle cx="172" cy="136" r="12" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="172" y="140" text-anchor="middle" font-size="9" fill="currentColor">K</text>
+    <path d="M172 148 L172 188" stroke="#8191A3" fill="none"/>
+    <circle cx="205" cy="136" r="12" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="205" y="140" text-anchor="middle" font-size="9" fill="currentColor">K</text>
+    <path d="M205 148 L172 188" stroke="#8191A3" fill="none"/>
+    <rect x="136" y="188" width="72" height="28" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="172" y="206" text-anchor="middle" font-size="10" fill="currentColor">CPU 调度</text>
+    <text x="287" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">混合方式</text>
+    <rect x="234" y="26" width="106" height="75" rx="4" fill="#4D85D4" fill-opacity=".07" stroke="#4D85D4" stroke-opacity=".5"/>
+    <circle cx="254" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="254" y="51" font-size="9" text-anchor="middle" fill="currentColor">T1</text>
+    <path d="M254 59 L262 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <circle cx="287" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="287" y="51" font-size="9" text-anchor="middle" fill="currentColor">T2</text>
+    <path d="M287 59 L295 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <circle cx="320" cy="47" r="12" fill="#4D85D4" fill-opacity=".2" stroke="#4D85D4"/>
+    <text x="320" y="51" font-size="9" text-anchor="middle" fill="currentColor">T3</text>
+    <path d="M320 59 L295 124" stroke="#8191A3" stroke-width="1.3" fill="none"/>
+    <text x="287" y="90" text-anchor="middle" font-size="10" fill="currentColor">线程库</text>
+    <circle cx="262" cy="136" r="12" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="262" y="140" text-anchor="middle" font-size="9" fill="currentColor">K</text>
+    <path d="M262 148 L287 188" stroke="#8191A3" fill="none"/>
+    <circle cx="295" cy="136" r="12" fill="#29966D" fill-opacity=".2" stroke="#29966D"/>
+    <text x="295" y="140" text-anchor="middle" font-size="9" fill="currentColor">K</text>
+    <path d="M295 148 L287 188" stroke="#8191A3" fill="none"/>
+    <rect x="251" y="188" width="72" height="28" rx="4" fill="#888888" fill-opacity=".1" stroke="#888888"/>
+    <text x="287" y="206" text-anchor="middle" font-size="10" fill="currentColor">CPU 调度</text>
+    <path d="M0 110 H345 M0 169 H345" stroke="#888888" stroke-dasharray="4 3" opacity=".6"/>
+  </svg>
+  <figcaption>三种典型映射模型：多对一、一对一、多对多。K 表示内核可调度实体，图中 CPU 调度框不代表只有一颗 CPU。</figcaption>
+</figure>
 
 课件中列举了 Windows 2000/XP、Macintosh、OS/2、Solaris、Linux 等历史系统实例。复习时以实现原理为主，不需要记忆这些较早的系统版本分类。
 
