@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block announce %}{% endblock %}
+{% block header %}
+  {{ super() }}
+  <button class="course-search-toggle" type="button" data-open-search aria-label="搜索知识点和题目" hidden>
+    <span class="course-search-icon" aria-hidden="true"></span>
+    <span>搜索</span>
+    <kbd>/</kbd>
+  </button>
+{% endblock %}
+{% block container %}
+  {{ super() }}
+  <dialog id="course-search" class="course-search" aria-labelledby="course-search-title">
+    <form method="dialog" class="course-search-head">
+      <h2 id="course-search-title">站内搜索</h2>
+      <button type="submit" class="course-search-close" aria-label="关闭搜索">×</button>
+    </form>
+    <label for="course-query" class="course-screen-reader">输入知识点、缩写或题目关键词</label>
+    <input id="course-query" type="search" placeholder="试试 P/V、TLB、2022 B卷 位示图" autocomplete="off">
+    <div class="course-search-filters">
+      <label for="course-filter">范围</label>
+      <select id="course-filter">
+        <option value="">全部内容</option>
+        <option value="knowledge">知识点</option>
+        <option value="homework">作业</option>
+        <option value="exam">历年题</option>
+        <option value="practice">专项练习</option>
+      </select>
+      <label for="course-subject">科目</label>
+      <select id="course-subject"><option value="">全部科目</option></select>
+    </div>
+    <p id="course-search-status" role="status"></p>
+    <ol id="course-search-results" class="course-search-results"></ol>
+  </dialog>
+{% endblock %}

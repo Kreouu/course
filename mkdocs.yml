@@ -1,0 +1,143 @@
+site_name: 课程复习站
+site_description: 按课程查知识点、作业与往年题
+use_directory_urls: false
+theme:
+  name: material
+  language: zh
+  custom_dir: overrides
+  font: false
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - toc.follow
+  icon:
+    logo: material/book-open-page-variant-outline
+validation:
+  links:
+    anchors: warn
+plugins: []
+hooks:
+  - search_index.py
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra:
+  generator: false
+extra_css:
+  - assets/katex/katex.min.css
+  - assets/site.css
+extra_javascript:
+  - assets/katex/katex.min.js
+  - assets/math.js
+  - assets/search-index.js
+  - assets/search.js
+nav:
+  - 课程首页: index.md
+  - 操作系统:
+      - os/index.md
+      - 知识点:
+          - 1 · 引论:
+              - 章速查: os/intro.md
+              - os/lessons/intro-development.md
+              - os/lessons/intro-features.md
+              - os/lessons/practice-intro.md
+          - 2 · 进程管理:
+              - 章速查: os/process.md
+              - os/lessons/process-modes.md
+              - os/lessons/process-concurrency.md
+              - os/lessons/process-states.md
+              - os/lessons/process-pcb.md
+              - os/lessons/process-primitives.md
+              - os/lessons/process-mutual-exclusion.md
+              - os/lessons/process-semaphores.md
+              - os/lessons/process-producer.md
+              - os/lessons/process-readers.md
+              - os/lessons/process-philosophers.md
+              - os/lessons/process-and-semaphore.md
+              - os/lessons/process-ipc.md
+              - os/lessons/process-threads.md
+              - os/lessons/practice-process.md
+          - 3 · 调度与死锁:
+              - 章速查: os/scheduling.md
+              - os/lessons/schedule-basics.md
+              - os/lessons/schedule-fcfs-sjf-hrrn.md
+              - os/lessons/schedule-priority.md
+              - os/lessons/schedule-rr-mfq.md
+              - os/lessons/schedule-real-time.md
+              - os/lessons/deadlock-basics.md
+              - os/lessons/deadlock-prevention.md
+              - os/lessons/deadlock-banker.md
+              - os/lessons/deadlock-detection.md
+              - os/lessons/practice-scheduling.md
+          - 4 · 存储器管理:
+              - 章速查: os/memory.md
+              - os/lessons/memory-loading.md
+              - os/lessons/memory-contiguous.md
+              - os/lessons/memory-paging.md
+              - os/lessons/memory-segmentation.md
+              - os/lessons/memory-virtual.md
+              - os/lessons/memory-replacement.md
+              - os/lessons/memory-demand-segments.md
+              - os/lessons/practice-memory.md
+          - 5 · 设备管理:
+              - 章速查: os/io.md
+              - os/lessons/io-controls.md
+              - os/lessons/io-spooling.md
+              - os/lessons/io-disk.md
+              - os/lessons/practice-io.md
+          - 6 · 文件管理:
+              - 章速查: os/files.md
+              - os/lessons/files-logical.md
+              - os/lessons/files-allocation.md
+              - os/lessons/files-directory.md
+              - os/lessons/files-space.md
+              - os/lessons/practice-files.md
+          - 7 · 操作系统接口:
+              - 章速查: os/interfaces.md
+              - os/lessons/interfaces-calls.md
+      - 做题:
+          - 专项复习与错题: os/review.md
+          - 课后与拓展作业:
+              - os/homework/index.md
+              - os/homework/book-1.md
+              - os/homework/book-2.md
+              - os/homework/book-3.md
+              - os/homework/book-4.md
+              - os/homework/book-5.md
+              - os/homework/book-6.md
+              - os/homework/book-7.md
+              - os/homework/book-8.md
+              - os/homework/book-9.md
+              - 拓展作业:
+                  - os/homework/extra-1.md
+                  - os/homework/extra-2.md
+                  - os/homework/extra-3.md
+                  - os/homework/extra-4.md
+                  - os/homework/extra-5.md
+                  - os/homework/extra-6.md
+          - 往年题:
+              - os/exams/index.md
+              - os/exams/paper-1.md
+              - os/exams/paper-2.md
+              - os/exams/paper-3.md
+              - os/exams/paper-4.md
+              - os/exams/paper-5.md
+      - 资料与覆盖: os/sources.md
